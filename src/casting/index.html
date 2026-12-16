@@ -93,6 +93,9 @@
   #castBtn { background:#7a2d12; border-color:#ff9a5c; }
   #castBtn:active { background:#ff7a33; color:#1a0d04; }
   .util { flex:1 1 auto; max-width:200px; font-size:13px; }
+  #candidateRow { display:none; }
+  .candBtn { flex:1 1 30%; max-width:280px; font-size:16px; padding:12px; font-weight:800;
+             border-color:#7fe0d4; background:rgba(14,44,44,.92); }
   #deck.min .collapsible { display:none; }
   #version { position:fixed; right:10px; bottom:calc(4px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
              font-size:11px; color:rgba(200,212,230,.55); z-index:4; pointer-events:none; }
@@ -163,15 +166,16 @@
     <li><b>1 · Choose mana BEFORE gathering (each hand separately):</b> pinch a type rune with that hand, trace its symbol, or tap <b>thumb-tip to pinky-tip</b> with the other fingers extended to cycle quick types (Water → Lightning → Fire → Frost → Nature → Air → Light → Gravity → Arcane → Shadow). Types are grouped by archetype — Elemental △ (Water, Fire, Frost, Nature, Air, Lightning, Acid), Ethereal ☆ (Spirit, Disease, Blood, Shadow, Death, Dream), Cosmic ○ (Light, Time, Gravity, Arcane, Space), Order □ (Sound, Metal, Seal, Force, Protection). The chosen type is <b>locked</b> for that gather and shown by the orb colour + HUD (left hand starts on Water, right on Lightning). <b>Water leaves targets Wet; Lightning hitting a Wet target deals +60% and chains harder</b> — so a quick small Water area cast, then a bigger Lightning bolt, stacks.</li>
     <li><b>2 · Gather:</b> bring your <b>fingertips close to touching</b> in a closed claw and hold them there — mana gathers continuously at that hand. There is no decay and no backlash: full charge (flashing orb) is only an indicator, never a gate, and you may sit at full safely.</li>
     <li><b>3 · Release at ANY amount:</b> <b>open / extend your fingers</b> and whatever you have gathered casts immediately — a tiny quick spell or a full one. Power, radius, effect duration and shard count scale with the amount. No thrust is needed. Close the claw again straight away to gather the next spell; there is no cooldown.</li>
-    <li><b>Palm orientation at release = form</b> (predicted form is shown in the HUD while you gather): <b>palm facing the target + open fully = Shard/Bolt</b> projectile · <b>palm down + fingers opening down = Area</b> on the ground under the enemies · <b>palm up + fingers opening = rising Column</b> · <b>palm to the side + flick the wrist while opening = Arc</b>, a sweeping wave in front of you (flick direction sets the sweep direction; width/range scale with charge) · <b>hand above your head, palm to the sky + fingers opening = Rain</b>, a top-down rain over the target area (radius/duration scale with charge; Water rain wets, Fire rain burns, Frost hail slows). Palm-up at normal height is still the rising Column — Rain is palm-to-sky <i>overhead</i> · <b>palm to your chest + fingers opening toward you = Ring/Nova</b>, energy emits from your center and explodes outward in an expanding ring (radius/damage scale with charge).</li>
-    <li><b>Symbol-drawing pose</b> (type-change gesture): <b>thumb out, pointer + middle fingers extended and close together, ring + pinky closed</b> — a subtle light appears at those fingertips; move your hand to draw the symbol in the air with that light, then end the pose (or pause) and the recognized symbol selects that hand's mana type before gathering. Re-form the pose quickly to add an accent stroke. The pose never gathers or releases. Flat/controller equivalent: Trace a shape button / T key, drag the symbol; rune panels are always the fallback if recognition fails.</li>
-    <li><b>Trace symbols</b>: archetype shape first, then an accent stroke — ▽+wave Water, △ Fire, ▽ Frost, ▽+bar Nature, △+bar Air, △+bolt Lightning, ▽+dot Acid; ☆ Spirit, ☆+dot Disease, ☆+arc Shadow, ☆+wave Dream, ☆+X Death; ○+dot Light, ○+slash Time, ○+down-line Gravity, ○+☆ Arcane; □ Protection, □+bar Metal, □+line Force, □+wave Sound, □+cross Seal. Overlapping triangles = Aether, raw mana. Plain zigzag / circle / vertical line / arc pick Bolt / Area / Column / Arc (Rain is overhead palm-to-sky and Ring is palm-to-chest, or their runes/buttons). Rune panels always work if a trace isn't recognized.</li>
+    <li><b>Palm orientation at release = form</b> (predicted form is shown in the HUD while you gather): <b>palm facing the target + open fully = Shard/Bolt</b> projectile · <b>palm down + fingers opening down = Area</b> on the ground under the enemies · <b>palm up + fingers opening = rising Column</b> · <b>palm to the side + open your fingers while sweeping the hand horizontally = Arc</b>, a fan of individual horizontal shards side by side across the angle you sweep (up to ~150° in front of you; a wider/faster sweep spreads the shards wider, a short sweep concentrates them; shard count and damage scale with charge; HUD shows live sweep width while gathering) · <b>hand above your head, palm to the sky + fingers opening = Rain</b>, a top-down rain over the target area (radius/duration scale with charge; Water rain wets, Fire rain burns, Frost hail slows). Palm-up at normal height is still the rising Column — Rain is palm-to-sky <i>overhead</i> · <b>palm to your chest + fingers opening toward you = Ring/Nova</b>, energy emits from your center and explodes outward in an expanding ring (radius/damage scale with charge).</li>
+    <li><b>Symbol-drawing pose</b> (type-change gesture): <b>thumb out, pointer + middle fingers extended and close together, ring + pinky closed</b> — a light appears at those fingertips; move your hand to draw the symbol in the air, leaving a glowing ribbon about as thick as the fingertip orb, with a marker where you started. Draw the <b>archetype shape first</b> (△/▽ elemental · ☆ ethereal · ○ cosmic · □ order), then <b>pause briefly or drop the pose</b> to end that stroke, then draw the <b>accent stroke</b> (bar / dot / wave / bolt / arc…) in the same pose or by re-forming it — you have a couple of seconds. The HUD shows the live best match and confidence while you draw, and the top 3 candidates with scores when you finish. If confidence is low it will <b>not</b> silently pick a wrong type: it shows the candidates and you pinch one (or a type rune) to confirm; your previous type stays until you choose. The pose never gathers or releases. Flat/controller equivalent: Trace a shape button / T key, drag the symbol, lift between strokes; rune panels are always the fallback.</li>
+    <li><b>Trace symbols</b>: archetype shape first, then an accent stroke — ▽+wave Water, △ Fire, ▽ Frost, ▽+bar Nature, △+bar Air, △+bolt Lightning, ▽+dot Acid; ☆ Spirit, ☆+dot Disease, ☆+drop/small circle Blood, ☆+arc Shadow, ☆+wave Dream, ☆+X Death; ○+dot Light, ○+slash Time, ○+down-line Gravity, ○+☆ Arcane, ○+inner ○ Space; □ Protection, □+wide bar Metal, □+short line Force, □+wave Sound, □+cross Seal. Overlapping triangles = Aether, raw mana. Plain zigzag / circle / vertical line / arc pick Bolt / Area / Column / Arc (Rain is overhead palm-to-sky and Ring is palm-to-chest, or their runes/buttons). Rune panels always work if a trace isn't recognized.</li>
   </ol>
   <p><b>Accent legend</b> (planetary glyph grammar): dot = source/light · crescent = shadow/dream · cross = matter/seal · arrow = force/direction · bar = bound/stable · bolt = discharge · rays = radiance/holy · X = death/negation · drop = blood · eye/centre circle = spirit. Historical basis: alchemy triangles, planetary glyph accents, Platonic solids, tattva/godai shapes, pentagram spirit/matter, wuxing blending cycles.</p>
+  <li><b>Cancel a cast:</b> while gathering, <b>close that hand into a full fist</b> (all fingertips curled to your palm) and hold it a beat — the gathered mana fizzles out with no cast and no cooldown, and <b>95% returns to your pool</b> (5% lost; HUD shows “+N returned (5% lost)”). Fallbacks: pinch the <b>Cancel</b> rune, controller grip or B/Y while gathering, or flat <b>Esc / C</b> key or the Cancel charge button. Fist-cancel never triggers Ring/Nova or a release.</li>
   <li><b>Head-gaze targeting (Quest 3 has no eye-tracking hardware — this is head direction):</b> a subtle center reticle shows where your head is looking. The dummy under the reticle is highlighted and a marker sits at the gaze point on the ground. While you gather, the predicted form + target preview follow your gaze live until release: <b>Area / Rain / Column</b> show a radius ring centered on the gaze ground point, scaling with charge; <b>Shard/Bolt</b> aim-assists toward the gazed dummy; <b>Arc</b> centers on your gaze direction; <b>Ring</b> stays centered on you. Release uses the current gaze target/point, so look at the cluster, gather Water, open palm-down to wet them, then look again and bolt Lightning into them. Toggle it off with the <b>Gaze</b> rune (bottom panel), a controller thumbstick click, the flat <b>Gaze</b> button, or <b>G</b> — off falls back to pinch/click dummy targeting.</li>
-  <p><b>In VR:</b> floating rune panels sit left (types, badges show L/R hand selections) and right (orientation forms); pinch while pointing at a rune to select it for that hand. Claw fingertips together to gather, open fingers to release. Both hands gather independently, so you can hold Water in one and Lightning in the other. Controllers mirror it: hold trigger to gather, release trigger to cast at any charge, squeeze cycles orientation form (Bolt/Area/Column/Arc/Rain/Ring), A/X cycles mana type, thumbstick click toggles head-gaze targeting. No walking needed — seated or standing.</p>
+  <p><b>In VR:</b> floating rune panels sit left (types, badges show L/R hand selections) and right (orientation forms); pinch while pointing at a rune to select it for that hand. Claw fingertips together to gather, open fingers to release. Both hands gather independently, so you can hold Water in one and Lightning in the other. Controllers mirror it: hold trigger to gather, release trigger to cast at any charge, squeeze or B/Y cycles orientation form (Bolt/Area/Column/Arc/Rain/Ring) — or cancels the gather while gathering — A/X cycles mana type, thumbstick click toggles head-gaze targeting. For Arc on controllers, sweep the controller sideways while releasing the trigger. No walking needed — seated or standing.</p>
   <p><b>On Quest:</b> WebXR needs a <b>secure (HTTPS) page running top-level</b> in the Quest Browser. A wrapper frame (e.g. muse.ai around this page) can withhold XR permission, and a <b>downloaded HTML file opened from storage (file://) may never show the hand-tracking permission prompt at all</b> — the session request is refused by the file origin before any prompt. If Enter VR fails, a large red banner stays on screen with the exact diagnosis: secure context, protocol/origin, navigator.xr, the isSessionSupported('immersive-vr') result, and the exact requestSession error from both attempts (first with hand-tracking/local-floor/bounded-floor as optional features, then a bare retry with no features). Recovery: open the <b>HTTPS-hosted copy directly / top-level in the Quest Browser address bar</b>, tap the gold <b>Enter VR</b> button, allow hand tracking, and put the controllers down. There is no Save/Open step on this page — a screen asking about experiencing something in MR, offering Save or Open, or saying it will open within 10 minutes is Meta's send-to-headset queue, before this page has loaded.</p>
-  <p>Flat mirror: the <b>mouse pointer is the gaze reticle</b> — move it over the yard to aim (it locks cyan on a dummy; the ground marker + preview ring follow it). Pick a type chip + orientation chip (Bolt palm-forward · Area palm-down · Column palm-up · Arc palm-side · Rain overhead palm-to-sky · Ring palm-to-chest), then <b>hold Gather (or Space) and let go to cast at any charge</b> — while holding Space you can keep moving the mouse to aim; the reticle freezes while the pointer is over the panels so button presses don't steal your aim. Keys: Q/W/E/R/Y/U = Bolt/Area/Column/Arc/Rain/Ring · hold Space gather, release Space to cast · C cycle mana · G toggle gaze · F release now · T trace · Esc cancel. With gaze off, click a dummy to target it.</p>
+  <p>Flat mirror: the <b>mouse pointer is the gaze reticle</b> — move it over the yard to aim (it locks cyan on a dummy; the ground marker + preview ring follow it). Pick a type chip + orientation chip (Bolt palm-forward · Area palm-down · Column palm-up · Arc palm-side · Rain overhead palm-to-sky · Ring palm-to-chest), then <b>hold Gather (or Space) and let go to cast at any charge</b> — while holding Space you can keep moving the mouse to aim; the reticle freezes while the pointer is over the panels so button presses don't steal your aim. Keys: Q/W/E/R/Y/U = Bolt/Area/Column/Arc/Rain/Ring · hold Space gather, release Space to cast · C cycle mana (while gathering: C cancels, 95% returned) · G toggle gaze · F release now · T trace · Esc cancel. Flat Arc: pick the Arc chip, hold Gather, drag the mouse sideways to sweep (or release for a fixed fan scaled by charge). With gaze off, click a dummy to target it.</p>
 </div>
 
 <div id="toast"></div>
@@ -184,6 +188,7 @@
   </div>
   <div id="typeRows" class="collapsible"></div>
   <div class="row collapsible" id="formRow"><span class="lbl">Palm</span></div>
+  <div class="row" id="candidateRow" role="group" aria-label="Symbol candidates"></div>
   <div class="row">
     <button id="drawBtn" type="button">Hold · Gather</button>
     <button id="gatherBtn" type="button">Cycle mana</button>
@@ -197,7 +202,7 @@
     <button class="util" id="deckToggle" type="button">Hide runes</button>
   </div>
 </div>
-<div id="version">v1.0 · Dec 16, 2026</div>
+<div id="version">v1.1 · Dec 16, 2026</div>
 <div id="errBox"></div>
 
 <script>
@@ -4934,7 +4939,7 @@ var FORMS = {
   bolt:  {name:'Shard/Bolt', short:'Bolt',   base:11, palm:'palm forward', desc:'palm → target'},
   area:  {name:'Area',       short:'Area',   base:16, palm:'palm down',    desc:'palm ↓ ground'},
   column:{name:'Column',     short:'Column', base:24, palm:'palm up',      desc:'palm ↑ rising'},
-  arc:   {name:'Arc',        short:'Arc',    base:15, palm:'palm side',    desc:'palm side + flick'},
+  arc:   {name:'Arc',        short:'Arc',    base:15, palm:'palm side, sweep', desc:'palm side + sweep'},
   rain:  {name:'Rain',       short:'Rain',   base:14, palm:'palm to sky, overhead', desc:'overhead palm ↑ sky'},
   ring:  {name:'Ring/Nova',  short:'Ring',   base:18, palm:'palm to chest', desc:'palm → chest, nova'}
 };
@@ -4948,7 +4953,8 @@ var FORM_KEYS = Object.keys(FORMS);
    amount is gathered. Flat preview uses the 'flat' hand. */
 function makeHandState(key,type){
   return {key:key,type:type,charge:0,gathering:false,form:'bolt',palmForm:'bolt',
-          palm:'forward',flick:0,flickAt:0,origin:null};
+          palm:'forward',flick:0,flickAt:0,origin:null,
+          sweepSamples:[],flatSweepDeg:0,gatherStartedAt:0,fistSince:0};
 }
 var HANDS={
   left:makeHandState('left','water'),
@@ -4962,7 +4968,7 @@ var S = {
   inputLabel:'Flat preview · mouse / touch', inVR:false,
   traceReturn:'idle', lastRecognized:'', message:'',
   gazeEnabled:true, gazeDummy:null, gazePoint:null, gazeDir:null, gazeBlocked:false,
-  lastCast:null
+  lastCast:null, manaPool:0, lastCancel:null, traceStatus:'', confirm:null
 };
 function handOf(x){
   if(!x) return HANDS.flat;
@@ -4971,7 +4977,7 @@ function handOf(x){
   return HANDS.flat;
 }
 function anyGathering(){ return HANDS.left.gathering||HANDS.right.gathering||HANDS.flat.gathering; }
-function syncMode(){ if(S.mode!=='tracing') S.mode=anyGathering()?'gathering':'idle'; }
+function syncMode(){ if(S.mode!=='tracing'&&S.mode!=='confirm') S.mode=anyGathering()?'gathering':'idle'; }
 
 /* ---------- renderer / scene ---------- */
 var container=document.getElementById('scene');
@@ -5182,21 +5188,25 @@ function tone(f,dur,type,gain,slideTo){ var ac=audio(); if(!ac) return;
 var toastEl=document.getElementById('toast'), toastTimer=0;
 function toast(html,ms){ toastEl.innerHTML=html; toastEl.classList.add('show');
   clearTimeout(toastTimer); toastTimer=setTimeout(function(){toastEl.classList.remove('show');},ms||2200); }
-var bannerCanvas=document.createElement('canvas'); bannerCanvas.width=512; bannerCanvas.height=256;
+var bannerCanvas=document.createElement('canvas'); bannerCanvas.width=512; bannerCanvas.height=320;
 var bannerTex=new THREE.CanvasTexture(bannerCanvas);
-var banner=new THREE.Mesh(new THREE.PlaneGeometry(1.15,0.575),
+var banner=new THREE.Mesh(new THREE.PlaneGeometry(1.15,0.72),
   new THREE.MeshBasicMaterial({map:bannerTex,transparent:true,depthWrite:false}));
 banner.position.set(0,2.0,-2.1); banner.visible=false; scene.add(banner);
 var bannerUntil=0;
-function showSymbolBanner(key,label,colorCss){
-  var ctx=bannerCanvas.getContext('2d'); ctx.clearRect(0,0,512,256);
-  ctx.fillStyle='rgba(10,16,28,0.72)'; ctx.beginPath();
-  if(ctx.roundRect) ctx.roundRect(56,18,400,220,26); else ctx.rect(56,18,400,220); ctx.fill();
+function showSymbolBanner(key,label,colorCss,sub){
+  var ctx=bannerCanvas.getContext('2d'); ctx.clearRect(0,0,512,320);
+  ctx.fillStyle='rgba(10,16,28,0.78)'; ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(36,14,440,292,26); else ctx.rect(36,14,440,292); ctx.fill();
   ctx.strokeStyle=colorCss; ctx.lineWidth=4; ctx.stroke();
-  drawGlyph(ctx,key,256,105,120,colorCss,9);
-  ctx.fillStyle='#fff'; ctx.font='800 44px Cinzel, Georgia, serif'; ctx.textAlign='center';
-  ctx.fillText(label,256,215);
-  bannerTex.needsUpdate=true; banner.visible=true; bannerUntil=performance.now()+2400;
+  drawGlyph(ctx,key,256,92,104,colorCss,9);
+  ctx.fillStyle='#fff'; ctx.font='800 40px Cinzel, Georgia, serif'; ctx.textAlign='center';
+  ctx.fillText(label,256,182);
+  var lines=!sub?[]:(Array.isArray(sub)?sub:[sub]);
+  ctx.font='700 27px Inter, sans-serif'; ctx.fillStyle='#c9d4e6';
+  lines.slice(0,3).forEach(function(line,i){ ctx.fillText(line,256,226+i*36); });
+  bannerTex.needsUpdate=true; banner.visible=true;
+  bannerUntil=performance.now()+(lines.length?4200:2400);
 }
 
 /* ---------- rune panels (VR) ---------- */
@@ -5279,20 +5289,43 @@ var typeRunes={}, formRunes={}, utilRunes={};
   up.position.set(0,0.44,-2.0); up.rotation.x=-0.32; world.add(up);
   [['trace','Trace shape'],['release','Release ✦'],['cancel','Cancel'],['reset','Reset'],['gaze','Gaze']].forEach(function(u,i){
     var b=makeRune(0.35,0.24,function(ctx,w,h,hover){
-      var active=(u[0]==='trace'&&S.mode==='tracing')||(u[0]==='gaze'&&S.gazeEnabled);
+      var active=(u[0]==='trace'&&S.mode==='tracing')||(u[0]==='gaze'&&S.gazeEnabled)||(u[0]==='cancel'&&anyGathering());
       runeBg(ctx,w,h,hover,active);
       ctx.fillStyle='#fff'; ctx.font='800 34px Inter, sans-serif'; ctx.textAlign='center';
-      ctx.fillText(u[0]==='trace'&&S.mode==='tracing'?'Finish trace':(u[0]==='gaze'?('Gaze '+(S.gazeEnabled?'On':'Off')):u[1]),w/2,h/2+12);
+      ctx.fillText(u[0]==='trace'&&S.mode==='tracing'?'Finish trace':(u[0]==='gaze'?('Gaze '+(S.gazeEnabled?'On':'Off')):(u[0]==='cancel'?'Cancel ✕':u[1])),w/2,h/2+12);
     },function(slot){
       if(u[0]==='trace') toggleTrace(slot);
       else if(u[0]==='release') releaseCast(slot);
-      else if(u[0]==='cancel') cancelCharge('Charge let go safely.',slot);
+      else if(u[0]==='cancel') cancelCharge('rune',slot);
       else if(u[0]==='gaze') toggleGaze();
       else resetAll();
     });
     b.position.set(-0.75+i*0.375,0,0); up.add(b); utilRunes[u[0]]=b;
   });
 })();
+/* candidate confirm runes: shown only when a trace is low-confidence;
+   pinch one to pick that type, or Keep previous. Hidden runes are skipped
+   by every hover/click raycast. */
+var candidateRunes=[];
+for(var ci=0;ci<4;ci++)(function(i){
+  var b=makeRune(0.52,0.27,function(ctx,w,h,hover){
+    var conf=S.confirm, cand=conf&&conf.candidates[i];
+    runeBg(ctx,w,h,hover,false,i===3?'#ff9a7a':'#7fe0d4');
+    ctx.textAlign='center';
+    if(i===3){
+      ctx.fillStyle='#ffd9cc'; ctx.font='800 36px Inter, sans-serif';
+      ctx.fillText('Keep previous ✕',w/2,h/2+12);
+    }else if(cand){
+      drawGlyph(ctx,cand.key,58,h/2,88,cand.kind==='type'?TYPES[cand.key].css:'#e8d9ae',7);
+      ctx.fillStyle='#fff'; ctx.textAlign='left'; ctx.font='800 38px Inter, sans-serif';
+      ctx.fillText(cand.label.replace(/ form.*/,''),112,h/2+2);
+      ctx.fillStyle='#7fe0d4'; ctx.font='800 32px Inter, sans-serif';
+      ctx.fillText(Math.round(cand.score*100)+'%',112,h/2+44);
+    }
+  },function(slot){ pickCandidate(i,slot); });
+  b.position.set(i===3?0:(-0.58+i*0.58),i===3?0.66:1.04,-2.0);
+  b.visible=false; world.add(b); candidateRunes.push(b);
+})(ci);
 /* in-VR HUD panel */
 var hudCanvas=document.createElement('canvas'); hudCanvas.width=1024; hudCanvas.height=300;
 var hudTex=new THREE.CanvasTexture(hudCanvas);
@@ -5314,15 +5347,17 @@ function dpsNow(){ var t=nowSec();
   return sum/span; }
 function handLine(h,label){
   return label+' '+TYPES[h.type].name+' '+Math.round(h.charge)+
-    (h.gathering?' gathering':'')+' → '+FORMS[h.palmForm].short+' ('+FORMS[h.palmForm].palm+')'+
+    (h.gathering?' gathering':'')+' → '+FORMS[h.palmForm].short+
+    (h.gathering&&h.palmForm==='arc'?' sweep '+Math.round(currentSweep(h).width)+'°':' ('+FORMS[h.palmForm].palm+')')+
     (h.charge>=100?' FULL':'');
 }
 function stepText(){
-  if(S.mode==='tracing') return 'Drawing a mana symbol with the fingertip light — archetype shape, then accent: △/▽ elemental · ☆ ethereal · ○ cosmic · □ order · overlapping triangles Aether. Pinch Trace again to finish.';
+  if(S.mode==='confirm'&&S.confirm) return 'Not sure — pinch a candidate: '+candidateSummary(S.confirm.candidates)+' · or Keep previous ('+TYPES[HANDS[S.confirm.handKey].type].name+' stays).';
+  if(S.mode==='tracing') return S.traceStatus||'Drawing a mana symbol — archetype shape first (△/▽ · ☆ · ○ · □), pause or drop the pose, then accent stroke (bar/dot/wave/bolt).';
   var g=[];
   if(HANDS.left.gathering) g.push('Left '+TYPES[HANDS.left.type].name+' '+Math.round(HANDS.left.charge)+' → '+FORMS[HANDS.left.palmForm].short);
   if(HANDS.right.gathering) g.push('Right '+TYPES[HANDS.right.type].name+' '+Math.round(HANDS.right.charge)+' → '+FORMS[HANDS.right.palmForm].short);
-  if(g.length) return 'Gathering: '+g.join(' · ')+' @ '+gazeLabel()+'. Open fingers to release at any amount — palm forward Bolt, down Area, up Column, side+flick Arc, overhead palm-to-sky Rain, palm-to-chest Ring.'+(S.gazeEnabled?' Look to move the target — preview ring follows your gaze.':'');
+  if(g.length) return 'Gathering: '+g.join(' · ')+' @ '+gazeLabel()+'. Open fingers to release at any amount — palm forward Bolt, down Area, up Column, side+sweep Arc, overhead palm-to-sky Rain, palm-to-chest Ring. Fist = cancel (95% returned).'+(S.gazeEnabled?' Look to move the target — preview follows your gaze.':'');
   return 'Choose mana first (pinch rune, symbol-drawing pose: thumb out + index/middle together + ring/pinky closed, or thumb-to-pinky cycle), claw fingertips to gather, open to release. '+(S.gazeEnabled?'Head-gaze on: look at a dummy or ground point to target it ('+gazeLabel()+'). ':'Head-gaze off: pinch a dummy to target it. ')+'L='+TYPES[HANDS.left.type].name+' · R='+TYPES[HANDS.right.type].name+'.';
 }
 function drawVRHud(){
@@ -5352,7 +5387,13 @@ function drawVRHud(){
   ctx.fillText('Last '+Math.round(S.lastHit)+' · Total '+Math.round(S.total)+' · DPS '+dpsNow().toFixed(1)+' · '+(S.gazeEnabled?('Gaze ◎ '+gazeLabel()):('Target: '+dummies[S.target].name+' (gaze off)')),30,252);
   var eff=effectsSummary();
   ctx.fillStyle='#ffb37a'; ctx.font='600 25px Inter, sans-serif';
-  ctx.fillText(eff.length?('Effects: '+eff.join(' · ')):'Wet + Lightning = +60% and harder chain',30,284);
+  var hudNote;
+  if(S.mode==='confirm'&&S.confirm) hudNote='Pinch candidate: '+candidateSummary(S.confirm.candidates);
+  else if(S.mode==='tracing'&&S.traceStatus) hudNote=S.traceStatus;
+  else if(S.lastCancel&&performance.now()-S.lastCancel.at<5000)
+    hudNote='Cancelled: +'+S.lastCancel.refund+' returned'+(S.lastCancel.lost?' (5% lost)':'')+' · pool '+S.manaPool;
+  else hudNote=eff.length?('Effects: '+eff.join(' · ')):'Wet + Lightning = +60% · Fist = cancel (95% back)';
+  ctx.fillText(hudNote.length>92?hudNote.slice(0,92)+'…':hudNote,30,284);
   hudTex.needsUpdate=true;
 }
 function wrapText(ctx,text,x,y,maxW,lh,maxLines){
@@ -5400,9 +5441,10 @@ function boltLine(a,b,color){
 function spawnProjectile(from,to,kind,color,delay,onHit,fast){
   var mesh=new THREE.Mesh(new THREE.OctahedronGeometry(0.09),
     new THREE.MeshBasicMaterial({color:color}));
+  if(kind==='arcshard') mesh.scale.set(0.55,0.55,2.6);   // horizontal shard, long axis = flight
   mesh.position.copy(from); mesh.visible=false; scene.add(mesh);
   projectiles.push({mesh:mesh,from:from.clone(),to:to.clone(),t:-delay,
-    dur:0.38*(fast?0.42:1),onHit:onHit,kind:'shard'});
+    dur:kind==='arcshard'?0.34:0.38*(fast?0.42:1),onHit:onHit,kind:kind||'shard'});
 }
 function burst(pos,color,n,speed){
   n=n||42; speed=speed||1.6;
@@ -5490,7 +5532,11 @@ function makePreview(){
   var lineGeo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);
   var line=new THREE.Line(lineGeo,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.55,depthWrite:false}));
   line.frustumCulled=false; line.visible=false; scene.add(line);
-  return {group:g,disc:disc,ring:ring,arc:arc,line:line,arcHalf:0.5};
+  var fanGeo=new THREE.BufferGeometry();
+  fanGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(24*2*3),3));
+  var fan=new THREE.LineSegments(fanGeo,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.75,depthWrite:false}));
+  fan.frustumCulled=false; fan.visible=false; scene.add(fan);
+  return {group:g,disc:disc,ring:ring,arc:arc,line:line,fan:fan,arcHalf:0.5};
 }
 var PREVIEWS={left:makePreview(),right:makePreview(),flat:makePreview()};
 function toggleGaze(){
@@ -5519,7 +5565,8 @@ function updateGaze(){
   }
   S.gazeDir=dir.clone();
   gazeRaycaster.set(origin,dir); gazeRaycaster.far=30;
-  var hits=gazeRaycaster.intersectObjects(runeButtons.concat(dummyHitMeshes),false);
+  var hits=gazeRaycaster.intersectObjects(runeButtons.concat(dummyHitMeshes),false)
+    .filter(function(hit){return hit.object.visible;});
   var runeHit=null,dummyHit=null;
   for(var i=0;i<hits.length;i++){
     if(hits[i].object.userData.isRune&&!runeHit) runeHit=hits[i];
@@ -5584,13 +5631,14 @@ function updateGaze(){
 function updatePreviews(){
   ['left','right','flat'].forEach(function(k){
     var h=HANDS[k], pv=PREVIEWS[k];
-    if(!h.gathering){ pv.group.visible=false; pv.line.visible=false; return; }
+    if(!h.gathering){ pv.group.visible=false; pv.line.visible=false; pv.fan.visible=false; return; }
     var frac=h.charge/100, form=h.palmForm, color=TYPES[h.type].color;
     var camPos=camera.getWorldPosition(new THREE.Vector3());
     var groundY=world.position.y;
     pv.disc.material.color.setHex(color); pv.ring.material.color.setHex(color);
     pv.arc.material.color.setHex(color); pv.line.material.color.setHex(color);
-    pv.disc.visible=false; pv.ring.visible=false; pv.arc.visible=false; pv.line.visible=false;
+    pv.disc.visible=false; pv.ring.visible=false; pv.arc.visible=false; pv.line.visible=false; pv.fan.visible=false;
+    pv.fan.material.color.setHex(color);
     if(form==='bolt'){
       var aim=(S.gazeEnabled&&S.gazeDummy==null&&S.gazePoint)
         ? S.gazePoint.clone().setY(groundY+0.15)
@@ -5610,19 +5658,26 @@ function updatePreviews(){
     pv.group.rotation.y=0;
     var radius=formRadius(form,frac);
     if(form==='arc'){
+      /* fan of shard rays across the live sweep width — no solid sector */
       var dir2=null;
       if(S.gazeEnabled&&S.gazeDir&&(Math.abs(S.gazeDir.x)>0.08||Math.abs(S.gazeDir.z)>0.08))
         dir2=new THREE.Vector3(S.gazeDir.x,0,S.gazeDir.z).normalize();
       else { dir2=dummyChest(dummies[S.target]).sub(camPos); dir2.y=0; dir2.normalize(); }
-      pv.group.rotation.y=Math.atan2(-dir2.x,-dir2.z);
-      var half=0.38+frac*0.55;
-      if(Math.abs(half-pv.arcHalf)>0.02){
-        pv.arcHalf=half;
-        pv.arc.geometry.dispose();
-        pv.arc.geometry=new THREE.RingGeometry(0.12,1,40,1,Math.PI/2-half,half*2);
+      var sweep=currentSweep(h), count=arcShardCount(frac,sweep.width);
+      var right2=new THREE.Vector3(-dir2.z,0,dir2.x);
+      var fp=pv.fan.geometry.attributes.position;
+      for(var fi=0;fi<24;fi++){
+        if(fi<count){
+          var aDeg=sweep.center+(count===1?0:-sweep.width/2+sweep.width*fi/(count-1));
+          var a=aDeg*Math.PI/180;
+          var sd=dir2.clone().multiplyScalar(Math.cos(a)).add(right2.clone().multiplyScalar(Math.sin(a)));
+          var ox=camPos.x,oy=1.12,oz=camPos.z;
+          fp.setXYZ(fi*2,ox+sd.x*0.55,oy,oz+sd.z*0.55);
+          fp.setXYZ(fi*2+1,ox+sd.x*radius*0.62,oy,oz+sd.z*radius*0.62);
+        }else{ fp.setXYZ(fi*2,0,-10,0); fp.setXYZ(fi*2+1,0,-10,0); }
       }
-      pv.arc.scale.set(radius,radius,1); pv.arc.visible=true;
-      pv.ring.scale.set(radius,radius,1); pv.ring.visible=false;
+      fp.needsUpdate=true; pv.fan.visible=true; pv.group.visible=false;
+      return;
     } else {
       pv.disc.scale.set(radius,radius,1); pv.disc.visible=true;
       pv.ring.scale.set(radius,radius,1); pv.ring.visible=true;
@@ -5638,6 +5693,7 @@ function updatePreviews(){
    cooldown: full/flash is only an indicator. */
 function setType(k,slot){
   var h=handOf(slot);
+  if(S.confirm&&S.confirm.handKey===h.key) dismissConfirm();
   if(h.gathering){ toast(TYPES[h.type].name+' is locked while gathering — open fingers to release first.',1800); return; }
   h.type=k; S.activeHand=h.key;
   var side=h.key==='flat'?'':(h.key==='left'?'Left hand: ':'Right hand: ');
@@ -5667,17 +5723,40 @@ function setTarget(i){ S.target=i;
 function startGather(slot){
   var h=handOf(slot);
   if(S.mode==='tracing'||h.gathering) return;
-  h.gathering=true; h.charge=0; S.activeHand=h.key; syncMode();
+  if(S.mode==='confirm') dismissConfirm();   // gathering keeps the previous type
+  h.gathering=true; h.charge=0; S.activeHand=h.key;
+  h.sweepSamples=[]; h.flatSweepDeg=0; h.fistSince=0;
+  h.gatherStartedAt=performance.now();
+  syncMode();
   tone(240,0.25,'sine',0.05,520); refreshUI();
+}
+/* Cancel one hand's gather: no cast, no cooldown, 95% of the gathered mana
+   returns to the pool (5% lost; rounding favors the player so even a
+   1-mana cancel refunds). Fist is the primary gesture; Cancel rune,
+   controller grip/B-Y and flat Esc/C are fallbacks. */
+function cancelGather(h,source,quiet){
+  if(!h||(!h.gathering&&h.charge<=0)) return false;
+  var charge=h.charge;
+  var refund=charge>0?Math.min(Math.round(charge),Math.max(1,Math.round(charge*0.95))):0;
+  var lost=Math.max(0,Math.round(charge)-refund);
+  var origin=h.origin?h.origin.clone():
+    (ORBS[h.key].group.visible?ORBS[h.key].group.position.clone():new THREE.Vector3(0.45,1.15,-0.9));
+  h.gathering=false; h.charge=0; h.fistSince=0; h.sweepSamples=[];
+  S.manaPool+=refund;
+  S.lastCancel={hand:h.key,refund:refund,lost:lost,at:performance.now(),source:source||''};
+  burst(origin,0xb8c0c8,34,0.8);                       // fizzle-out
+  burst(origin,TYPES[h.type].color,20,0.45);
+  tone(520,0.35,'sine',0.06,110);
+  if(!quiet) toast('✕ Cancelled — +'+refund+' returned'+(lost?' (5% lost)':'')+' · pool '+S.manaPool,2200);
+  syncMode(); redrawRunes(); refreshUI();
+  return true;
 }
 function cancelCharge(msg,slot){
   var hands=slot?[handOf(slot)]:[HANDS.left,HANDS.right,HANDS.flat];
-  var had=false;
-  hands.forEach(function(h){ if(h.gathering||h.charge>0) had=true; h.gathering=false; h.charge=0; });
-  syncMode();
-  if(msg&&(had||slot)) toast(msg,1500);
-  if(had) tone(300,0.3,'sine',0.05,110);
-  redrawRunes(); refreshUI();
+  var any=false;
+  hands.forEach(function(h){ if(cancelGather(h,msg?'button':'reset',!msg)) any=true; });
+  if(!any&&msg) toast('Nothing gathered to cancel.',1200);
+  syncMode(); redrawRunes(); refreshUI();
 }
 function applyEffect(d,typeKey,power,durScale){
   var t=TYPES[typeKey];
@@ -5742,19 +5821,52 @@ function risingColumn(center,radius,height,color,life){
   for(var i=0;i<3;i++)
     burst(new THREE.Vector3(center.x,center.y+0.3+i*height/3,center.z),color,26,1.1);
 }
-function arcSweep(center,radius,color,dirSign,life){
-  // flat sweeping wave in front of the caster, opening toward the target
-  var geo=new THREE.RingGeometry(radius*0.55,radius,40,1,
-    dirSign>=0?Math.PI*0.95:Math.PI*0.05,Math.PI*0.9);
-  var wave=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:color,transparent:true,
-    opacity:0.75,depthWrite:false,side:THREE.DoubleSide}));
-  wave.position.set(center.x,1.15,center.z);
-  scene.add(wave);
-  groundFx.push({meshes:[wave],life:life,maxLife:life,kind:'arc',dir:dirSign});
+/* ---- Arc sweep tracking ----
+   While gathering, record the hand's horizontal angle around the caster
+   (0 = facing/gaze center, + = right). Opening the fingers while sweeping
+   emits a fan of horizontal shards across the swept angle, capped ~150°:
+   wider/faster sweep = wider fan, short sweep = concentrated shards. */
+function recordSweep(h,pos){
+  var camPos=camera.getWorldPosition(new THREE.Vector3());
+  var fwd=camera.getWorldDirection(new THREE.Vector3()); fwd.y=0;
+  if(fwd.lengthSq()<1e-6) return; fwd.normalize();
+  var right=new THREE.Vector3(-fwd.z,0,fwd.x);
+  var rel=pos.clone().sub(camPos);
+  var ang=Math.atan2(rel.dot(right),rel.dot(fwd))*180/Math.PI;
+  var t=nowSec();
+  h.sweepSamples.push({t:t,ang:ang});
+  while(h.sweepSamples.length&&t-h.sweepSamples[0].t>1.1) h.sweepSamples.shift();
+}
+function currentSweep(h){
+  var frac=h.charge/100;
+  if(h.key==='flat'){
+    var w=h.flatSweepDeg>15?Math.min(150,h.flatSweepDeg):40+110*frac;
+    return {width:w,center:0,measured:h.flatSweepDeg,dir:1};
+  }
+  var t=nowSec(), s=h.sweepSamples.filter(function(x){return t-x.t<1.0;});
+  if(s.length<3) return {width:35+55*frac,center:0,measured:0,dir:1};
+  var mn=1e9,mx=-1e9,peakVel=0;
+  s.forEach(function(x,i){
+    mn=Math.min(mn,x.ang); mx=Math.max(mx,x.ang);
+    if(i>0){ var dt=x.t-s[i-1].t;
+      if(dt>0.01) peakVel=Math.max(peakVel,Math.abs(x.ang-s[i-1].ang)/dt); }
+  });
+  var measured=mx-mn, width, center=(mn+mx)/2;
+  if(peakVel>28||measured>16){
+    width=Math.max(18,Math.min(150,Math.max(measured,Math.min(115,peakVel*0.5))));
+  }else{ width=35+55*frac; center=0; }
+  var maxCenter=Math.max(0,80-width/2);
+  center=Math.max(-maxCenter,Math.min(maxCenter,center));
+  var dir=(s[s.length-1].ang-s[0].ang)<0?-1:1;
+  return {width:width,center:center,measured:measured,dir:dir,peakVel:peakVel};
+}
+function arcShardCount(frac,width){
+  return Math.max(3,Math.min(18,Math.round(3+frac*8+width/150*7)));
 }
 /* Release whatever this hand has gathered, at any charge >= MIN_CAST. */
 function releaseCast(slot,quiet){
   if(S.mode==='tracing') finishTrace();
+  if(S.mode==='confirm') dismissConfirm();
   var h=handOf(slot);
   if(!h.gathering&&h.charge<=0){
     // utility Release rune / flat button with nothing gathering on that hand:
@@ -5785,7 +5897,10 @@ function releaseCast(slot,quiet){
   groundCenter.y=world.position.y;
   var aimPoint=(gazeOn&&S.gazeDummy==null&&S.gazePoint)
     ? S.gazePoint.clone().setY(world.position.y+0.15) : chest.clone();
+  var arcSweepInfo=(form==='arc')?currentSweep(h):null;
   S.lastCast={form:form,type:type,charge:Math.round(charge),target:target.name,
+    sweepDeg:arcSweepInfo?Math.round(arcSweepInfo.width):null,
+    shards:arcSweepInfo?arcShardCount(frac,arcSweepInfo.width):null,
     gaze:gazeOn,gazeDummy:S.gazeDummy,
     center:{x:+((form==='bolt'?aimPoint:groundCenter).x).toFixed(2),
             z:+((form==='bolt'?aimPoint:groundCenter).z).toFixed(2)},
@@ -5878,24 +5993,62 @@ function releaseCast(slot,quiet){
       if(dist<=rrad) hitDummy(d,Math.max(0.35,1.15-dist/(rrad*1.5)));
     });
     if(type==='lightning'&&(!gazeOn||S.gazeDummy!=null)) chainLightning(target,base,charge);
-  } else { // arc — palm side + wrist flick sweep
-    var flickBoost=1+Math.min(0.6,Math.abs(flick)*0.25);
-    var halfAngle=(0.38+frac*0.55)*flickBoost;     // width scales with charge + flick
+  } else { // arc — palm side, open while sweeping: fan of horizontal shards
     var camPos=camera.getWorldPosition(new THREE.Vector3());
     var toT;
     if(gazeOn&&S.gazeDir&&(Math.abs(S.gazeDir.x)>0.08||Math.abs(S.gazeDir.z)>0.08))
       toT=new THREE.Vector3(S.gazeDir.x,0,S.gazeDir.z).normalize();
     else { toT=chest.clone().sub(camPos); toT.y=0; toT.normalize(); }
-    var dirSign=flick<0?-1:1;
-    arcSweep(new THREE.Vector3(camPos.x+toT.x*2.2,0,camPos.z+toT.z*2.2),
-      1.1+frac*1.7,TYPES[type].color,dirSign,0.55);
+    var sweep=arcSweepInfo||currentSweep(h);
+    var range=formRadius('arc',frac);
+    var count=arcShardCount(frac,sweep.width);
+    var spacingDeg=count>1?sweep.width/(count-1):0;
+    var rightV=new THREE.Vector3(-toT.z,0,toT.x);
+    var shardY=Math.max(1.02,Math.min(1.45,origin.y));
+    var perShard=0.40*(0.75+frac*0.5);   // concentrated fan hits harder per dummy
+    /* assign each dummy to its nearest shard(s), max 3 shard hits each */
+    var shardHits={};
     dummies.forEach(function(d){
       var toD=dummyChest(d).sub(camPos); toD.y=0;
-      var dist=toD.length(); toD.normalize();
-      if(dist<formRadius('arc',frac)&&toD.angleTo(toT)<halfAngle)
-        hitDummy(d,(gazeOn&&S.gazeDummy==null)?0.9:(d===target?1:0.75));
+      var dist=toD.length(); if(dist>range+0.4) return;
+      var angDeg=Math.atan2(toD.dot(rightV),toD.dot(toT))*180/Math.PI;
+      var rel=angDeg-sweep.center;
+      if(Math.abs(rel)>sweep.width/2+spacingDeg/2+4) return;
+      var idx=count===1?0:Math.round((rel+sweep.width/2)/spacingDeg);
+      idx=Math.max(0,Math.min(count-1,idx));
+      var near=[idx];
+      if(count>1&&Math.abs(rel-(-sweep.width/2+spacingDeg*idx))>spacingDeg*0.28){
+        var alt=idx+(rel>(-sweep.width/2+spacingDeg*idx)?1:-1);
+        if(alt>=0&&alt<count) near.push(alt);
+      }
+      near.slice(0,3).forEach(function(si){
+        (shardHits[si]=shardHits[si]||[]).push(d);
+      });
     });
-    if(type==='lightning'&&(!gazeOn||S.gazeDummy!=null)) chainLightning(target,base,charge);
+    var hitCount={}, chained=false;
+    for(var si2=0;si2<count;si2++)(function(si){
+      var aDeg=sweep.center+(count===1?0:-sweep.width/2+sweep.width*si/(count-1));
+      var a=aDeg*Math.PI/180;
+      var sd=toT.clone().multiplyScalar(Math.cos(a)).add(rightV.clone().multiplyScalar(Math.sin(a)));
+      var from=new THREE.Vector3(camPos.x+sd.x*0.55,shardY,camPos.z+sd.z*0.55);
+      var to=from.clone().add(sd.clone().multiplyScalar(range));
+      var order=sweep.dir>=0?si:(count-1-si);
+      spawnProjectile(from,to,'arcshard',TYPES[type].color,order*0.02,function(){
+        (shardHits[si]||[]).forEach(function(d){
+          hitCount[d.idx]=(hitCount[d.idx]||0)+1;
+          if(hitCount[d.idx]>3) return;
+          if(hitCount[d.idx]===1){
+            var dmg=hitDummy(d,perShard);
+            if(type==='lightning'&&!chained){ chained=true; chainLightning(d,dmg,charge); }
+          }else{
+            applyHit(d,wetBonus(d,type,base*perShard),type,true);
+          }
+        });
+        if(!(shardHits[si]||[]).length) burst(to,TYPES[type].color,8,0.5);
+      },false);
+    })(si2);
+    toast(glyphSVG(type,30,TYPES[type].css)+' '+TYPES[type].name+' Arc · '+count+
+          ' shards across '+Math.round(sweep.width)+'° · '+Math.round(charge)+' charge',1800);
   }
   redrawRunes(); refreshUI();
 }
@@ -5905,190 +6058,784 @@ function resetAll(){
   cancelCharge(null); toast('Dummies reset.',1300); tone(480,0.1,'triangle',0.05); refreshUI();
 }
 
-/* ---------- trace recognition (alchemical symbols + form shapes) ---------- */
+/*RECOGNIZER-BEGIN*/
+/* ---------- trace recognition (alchemical symbols + form shapes) ----------
+   Two-stage, $1-recognizer style:
+   1) each stroke is resampled, smoothed, scale/translation normalized and
+      template-matched (symmetric chamfer distance, so start point, draw
+      direction and open-vs-closed outlines are tolerated; small rotations
+      +-15deg are tried, orientation itself is preserved because triangle
+      up vs down and bar vs vertical line mean different things);
+   2) archetype shape (triangle / star / circle / square) is combined with
+      accent strokes (bar, dot, wave, bolt, arc, X, cross, rays...) in any
+      stroke order, producing ranked candidates with confidence scores.
+   Pure functions only (no DOM/THREE) so the recognizer is unit-testable
+   headlessly with synthetic traces. Input strokes are arrays of [x,y]
+   (y up, any scale) or {pts:[[x,y]...], times:[ms...]}. */
 function dist2(a,b){ var dx=a[0]-b[0],dy=a[1]-b[1]; return Math.sqrt(dx*dx+dy*dy); }
 function pathLen(pts){ var L=0; for(var i=1;i<pts.length;i++) L+=dist2(pts[i-1],pts[i]); return L; }
 function bbox(pts){ var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   pts.forEach(function(p){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1]);});
-  return {x0:x0,y0:y0,x1:x1,y1:y1,w:x1-x0,h:y1-y0,diag:Math.sqrt((x1-x0)*(x1-x0)+(y1-y0)*(y1-y0))}; }
-function simplify(pts,eps){
-  if(pts.length<3) return pts.slice();
-  var keep=new Array(pts.length).fill(false); keep[0]=keep[pts.length-1]=true;
-  (function rdp(a,b){ if(b<=a+1) return;
-    var A=pts[a],B=pts[b],dx=B[0]-A[0],dy=B[1]-A[1],len=Math.sqrt(dx*dx+dy*dy)||1e-9,maxD=0,idx=-1;
-    for(var i=a+1;i<b;i++){ var d=Math.abs(dy*pts[i][0]-dx*pts[i][1]+B[0]*A[1]-B[1]*A[0])/len;
-      if(d>maxD){maxD=d;idx=i;} }
-    if(maxD>eps&&idx>0){ keep[idx]=true; rdp(a,idx); rdp(idx,b); } })(0,pts.length-1);
-  return pts.filter(function(_,i){return keep[i];});
-}
+  if(x0>1e8){x0=y0=x1=y1=0;}
+  return {x0:x0,y0:y0,x1:x1,y1:y1,w:x1-x0,h:y1-y0,cx:(x0+x1)/2,cy:(y0+y1)/2,
+          diag:Math.sqrt((x1-x0)*(x1-x0)+(y1-y0)*(y1-y0))}; }
 function segIntersect(p1,p2,p3,p4){
   function cr(o,a,b){return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);}
   var d1=cr(p3,p4,p1),d2=cr(p3,p4,p2),d3=cr(p1,p2,p3),d4=cr(p1,p2,p4);
   return ((d1>0)!==(d2>0))&&((d3>0)!==(d4>0));
 }
-function classifyStroke(pts){
-  if(!pts||pts.length<2) return {kind:'dot'};
-  var bb=bbox(pts), L=pathLen(pts);
-  if(L<0.09&&bb.diag<0.075) return {kind:'dot'};
-  var straight=bb.diag>0?dist2(pts[0],pts[pts.length-1])/Math.max(L,1e-9):0;
-  var closed=dist2(pts[0],pts[pts.length-1])<0.42*bb.diag&&L>1.6*bb.diag;
-  var simp=simplify(pts,Math.max(0.012,bb.diag*0.09));
-  var corners=simp.slice();
-  if(corners.length>1&&dist2(corners[0],corners[corners.length-1])<0.3*bb.diag) corners.pop();
-  // slash (horizontal bar)
-  if(bb.w>2.4*bb.h&&straight>0.72&&bb.w>0.11) return {kind:'slash'};
-  // triangle
-  if(closed&&corners.length===3&&bb.w>0.09&&bb.h>0.09){
-    var ys=corners.map(function(p){return p[1];}).sort(function(a,b){return b-a;});
-    var up=(ys[0]-ys[1])>(ys[1]-ys[2]);
-    return {kind:up?'triangle-up':'triangle-down'};
-  }
-  if(closed&&corners.length===4){
-    var asp4=bb.w/Math.max(bb.h,1e-9);
-    if(asp4>0.55&&asp4<1.8) return {kind:'square'};
-  }
-  if(closed&&corners.length>=5){
-    var inter=0;
-    for(var i=0;i<corners.length;i++)for(var j=i+2;j<corners.length;j++){
-      if(i===0&&j===corners.length-1) continue;
-      if(segIntersect(corners[i],corners[(i+1)%corners.length],corners[j],corners[(j+1)%corners.length])) inter++;
+/* resample a polyline to n points evenly by arc length */
+function resamplePts(pts,n){
+  if(!pts.length) return [];
+  if(pts.length===1||pathLen(pts)<1e-9){ var r=[]; for(var i=0;i<n;i++) r.push(pts[0].slice()); return r; }
+  var L=pathLen(pts), step=L/(n-1), out=[pts[0].slice()], acc=0, prev=pts[0];
+  for(var i=1;i<pts.length;i++){
+    var cur=pts[i], d=dist2(prev,cur);
+    while(d>0&&acc+d>=step&&out.length<n){
+      var f=(step-acc)/d, np=[prev[0]+(cur[0]-prev[0])*f, prev[1]+(cur[1]-prev[1])*f];
+      out.push(np); prev=np; d=dist2(prev,cur); acc=0;
     }
-    if(inter>=2) return {kind:corners.length===5?'star5':'star'};
-    var aspect=bb.w/Math.max(bb.h,1e-9);
-    if(aspect>0.5&&aspect<2.0) return {kind:'circle'};
+    acc+=d; prev=cur;
   }
-  if(!closed&&straight>0.86&&L>0.14)
-    return {kind:bb.h>2.2*bb.w?'line-v':'line'};
-  // vertical zigzag bolt
-  if(!closed&&bb.h>1.7*bb.w&&corners.length>=3){
-    var altX=0,prevX=0;
-    for(var m=1;m<corners.length;m++){ var dx=corners[m][0]-corners[m-1][0];
-      if(Math.abs(dx)<0.015) continue; var sx=dx>0?1:-1;
-      if(prevX&&sx!==prevX) altX++; prevX=sx; }
-    if(altX>=1) return {kind:'bolt'};
+  while(out.length<n) out.push(pts[pts.length-1].slice());
+  return out.slice(0,n);
+}
+function smoothPts(pts,win){
+  if(pts.length<3||win<1) return pts.slice();
+  return pts.map(function(p,i){
+    var sx=0,sy=0,c=0;
+    for(var j=Math.max(0,i-win);j<=Math.min(pts.length-1,i+win);j++){ sx+=pts[j][0]; sy+=pts[j][1]; c++; }
+    return [sx/c,sy/c];
+  });
+}
+/* centroid to origin, uniform scale by RMS radius (rotation-invariant,
+   unlike bbox scaling which shrinks a rotated square vs its template;
+   aspect preserved) */
+function normalizePts(pts){
+  var cx=0,cy=0;
+  pts.forEach(function(p){cx+=p[0];cy+=p[1];}); cx/=pts.length; cy/=pts.length;
+  var rms=0;
+  pts.forEach(function(p){rms+=(p[0]-cx)*(p[0]-cx)+(p[1]-cy)*(p[1]-cy);});
+  rms=Math.sqrt(rms/pts.length)||1;
+  var s=0.42/rms;
+  return pts.map(function(p){return [(p[0]-cx)*s,(p[1]-cy)*s];});
+}
+function rotatePts(pts,deg){
+  if(!deg) return pts;
+  var a=deg*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+  return pts.map(function(p){return [p[0]*c-p[1]*s,p[0]*s+p[1]*c];});
+}
+/* symmetric chamfer distance between two point sets (start/direction free) */
+function chamfer(A,B){
+  function meanNN(P,Q){ var sum=0;
+    for(var i=0;i<P.length;i++){ var best=1e9;
+      for(var j=0;j<Q.length;j++){ var dx=P[i][0]-Q[j][0],dy=P[i][1]-Q[j][1],d=dx*dx+dy*dy;
+        if(d<best)best=d; }
+      sum+=Math.sqrt(best); }
+    return sum/P.length; }
+  return (meanNN(A,B)+meanNN(B,A))/2;
+}
+/* ---- templates (unit space, y up) ---- */
+function tplCircle(r){ var p=[]; for(var i=0;i<28;i++){ var a=i/28*Math.PI*2;
+  p.push([Math.cos(a)*r,Math.sin(a)*r]); } p.push(p[0].slice()); return [p]; }
+function tplStar(){ var v=[],p=[];
+  for(var i=0;i<5;i++){ var a=Math.PI/2-i*Math.PI*2/5; v.push([Math.cos(a)*0.52,Math.sin(a)*0.52]); }
+  [0,2,4,1,3,0].forEach(function(i){p.push(v[i]);}); return [p]; }
+function tplStarOutline(){ var p=[];
+  for(var i=0;i<10;i++){ var a=Math.PI/2-i*Math.PI/5, r=(i%2)?0.22:0.52;
+    p.push([Math.cos(a)*r,Math.sin(a)*r]); }
+  p.push(p[0].slice()); return [p]; }
+function tplWave(){ var p=[]; for(var i=0;i<=24;i++){ var x=-0.5+i/24;
+  p.push([x,0.17*Math.sin(x*Math.PI*3)]); } return [p]; }
+function tplArc(){ var p=[]; for(var i=0;i<=20;i++){ var a=Math.PI*(0.08+0.84*i/20);
+  p.push([Math.cos(a)*0.48,Math.sin(a)*0.48-0.12]); } return [p]; }
+function tplArcSide(){ var p=[]; for(var i=0;i<=20;i++){ var a=Math.PI*(-0.42+0.84*i/20);
+  p.push([Math.cos(a)*0.48-0.12,Math.sin(a)*0.48]); } return [p]; }
+function tplDrop(){ var p=[]; for(var i=0;i<=24;i++){ var a=i/24*Math.PI*2;
+  var r=0.34*(1-0.45*Math.max(0,Math.sin(a)));
+  p.push([Math.cos(a)*r,Math.sin(a)*0.5]); } return [p]; }
+var TRI_UP=[[0,0.55],[0.5,-0.45],[-0.5,-0.45],[0,0.55]];
+var TRI_DOWN=[[0,-0.55],[0.5,0.45],[-0.5,0.45],[0,-0.55]];
+var STROKE_TEMPLATES=[
+  {kind:'tri-up',   arch:true,  lines:[TRI_UP]},
+  {kind:'tri-down', arch:true,  lines:[TRI_DOWN]},
+  {kind:'star',     arch:true,  lines:tplStar()},
+  {kind:'star',     arch:true,  lines:tplStarOutline()},
+  {kind:'circle',   arch:true,  lines:tplCircle(0.48)},
+  {kind:'square',   arch:true,  lines:[[[-0.45,-0.45],[0.45,-0.45],[0.45,0.45],[-0.45,0.45],[-0.45,-0.45]]]},
+  {kind:'hexagram', arch:true,  lines:[TRI_UP,TRI_DOWN]},
+  {kind:'bar',      lines:[[[-0.5,0],[0.5,0]]]},
+  {kind:'vline',    lines:[[[0,0.5],[0,-0.5]]]},
+  {kind:'dline-up', lines:[[[-0.42,-0.42],[0.42,0.42]]]},
+  {kind:'dline-down',lines:[[[-0.42,0.42],[0.42,-0.42]]]},
+  {kind:'wave',     lines:tplWave()},
+  {kind:'arc',      lines:tplArc()},
+  {kind:'arc',      lines:tplArcSide()},
+  {kind:'bolt',     lines:[[[0.16,0.52],[-0.16,0.06],[0.09,0.04],[-0.18,-0.52]]]},
+  {kind:'zigzag',   lines:[[[-0.52,0],[-0.26,0.24],[0,-0.24],[0.26,0.24],[0.52,0]]]},
+  {kind:'bolt',     lines:[[[0.3,0.52],[-0.06,0.05],[0.13,0.02],[-0.3,-0.52]]]},
+  {kind:'zigzag',   lines:[[[0,0.52],[0.24,0.26],[-0.24,0],[0.24,-0.26],[0,-0.52]]]},
+  {kind:'bolt',     lines:[[[-0.42,0.42],[0.08,0.02],[-0.08,-0.02],[0.42,-0.42]]]},
+  {kind:'bolt',     lines:[[[0.42,0.42],[-0.08,0.02],[0.08,-0.02],[-0.42,-0.42]]]},
+  {kind:'drop',     lines:tplDrop()},
+  {kind:'xcross',   lines:[[[-0.4,0.4],[0.4,-0.4]],[[-0.4,-0.4],[0.4,0.4]]]},
+  {kind:'cross',    lines:[[[-0.45,0],[0.45,0]],[[0,0.45],[0,-0.45]]]}
+];
+STROKE_TEMPLATES.forEach(function(t){
+  var pts=[];
+  t.lines.forEach(function(line){
+    var share=Math.max(8,Math.round(44*pathLen(line)/t.lines.reduce(function(s,l){return s+pathLen(l);},0)));
+    pts=pts.concat(resamplePts(line,share));
+  });
+  t.pts=normalizePts(pts);
+});
+/* ---- per-stroke features ---- */
+function strokeFeatures(pts){
+  var bb=bbox(pts), L=pathLen(pts);
+  var endD=pts.length>1?dist2(pts[0],pts[pts.length-1]):0;
+  var rs=smoothPts(resamplePts(pts,64),2);
+  var closed=bb.diag>0&&endD<0.38*bb.diag&&L>1.35*bb.diag;
+  /* dominant corners: turning-angle peaks on the resampled stroke */
+  var corners=0, lastPeak=-9;
+  var n=rs.length, wrap=closed;
+  for(var i=0;i<n;i++){
+    var a=rs[wrap?(i-5+n)%n:Math.max(0,i-5)], b=rs[i], c=rs[wrap?(i+5)%n:Math.min(n-1,i+5)];
+    var v1=[b[0]-a[0],b[1]-a[1]], v2=[c[0]-b[0],c[1]-b[1]];
+    var m1=Math.hypot(v1[0],v1[1]), m2=Math.hypot(v2[0],v2[1]);
+    if(m1<1e-6||m2<1e-6) continue;
+    var cos=(v1[0]*v2[0]+v1[1]*v2[1])/(m1*m2);
+    var ang=Math.acos(Math.max(-1,Math.min(1,cos)))*180/Math.PI;
+    if(ang>58&&i-lastPeak>8){ corners++; lastPeak=i; }
   }
-  if(!closed&&corners.length>=4){
-    var alt=0,prev=0;
-    for(var k=1;k<corners.length;k++){ var dy=corners[k][1]-corners[k-1][1];
-      if(Math.abs(dy)<0.02) continue; var s=dy>0?1:-1;
-      if(prev&&s!==prev) alt++; prev=s; }
-    if(alt>=2) return {kind:'zigzag'};
+  /* self-intersections on a coarser resample */
+  var cs=resamplePts(pts,40), inter=0;
+  for(var i2=0;i2<cs.length-1;i2++)for(var j=i2+2;j<cs.length-1;j++){
+    if(i2===0&&j===cs.length-2&&closed) continue;
+    if(segIntersect(cs[i2],cs[i2+1],cs[j],cs[j+1])) inter++;
   }
-  if(!closed&&straight>0.28&&straight<=0.86&&L>0.14) return {kind:'arc'};
-  return {kind:'unknown'};
+  /* direction extrema (wave / bolt signatures) */
+  function extrema(axis,amp){
+    var count=0, dir=0, extreme=rs[0][axis], pending=rs[0][axis];
+    for(var k=1;k<rs.length;k++){
+      var v=rs[k][axis];
+      if(dir===0){
+        if(v-pending>amp){dir=1;extreme=v;}
+        else if(pending-v>amp){dir=-1;extreme=v;}
+      }else if(dir>0){
+        if(v>extreme)extreme=v;
+        else if(extreme-v>amp){count++;dir=-1;extreme=v;}
+      }else{
+        if(v<extreme)extreme=v;
+        else if(v-extreme>amp){count++;dir=1;extreme=v;}
+      }
+    }
+    return count;
+  }
+  var yExt=extrema(1,Math.max(bb.h*0.16,bb.diag*0.05));
+  var xExt=extrema(0,Math.max(bb.w*0.16,bb.diag*0.05));
+  /* radial consistency (circle-ness) */
+  var cx=0,cy=0; rs.forEach(function(p){cx+=p[0];cy+=p[1];}); cx/=rs.length; cy/=rs.length;
+  var radii=rs.map(function(p){return Math.hypot(p[0]-cx,p[1]-cy);});
+  var rMean=radii.reduce(function(s,r){return s+r;},0)/radii.length;
+  var rStd=Math.sqrt(radii.reduce(function(s,r){return s+(r-rMean)*(r-rMean);},0)/radii.length);
+  return {bb:bb,len:L,endD:endD,closed:closed,corners:corners,intersections:inter,
+    straight:L>0?endD/L:0, aspect:bb.w/Math.max(bb.h,1e-9),
+    yExt:yExt,xExt:xExt,radialCV:rMean>0?rStd/rMean:9,cx:cx,cy:cy};
+}
+function featureAdjust(kind,f){
+  var m=1;
+  if(kind==='tri-up'||kind==='tri-down'){
+    if(f.corners===3)m*=1.12; else if(f.corners===4)m*=0.95; else if(f.corners>=6)m*=0.74;
+    if(f.intersections>=2)m*=0.6; else if(f.intersections===1)m*=0.9;
+    if(!f.closed&&f.endD>0.75*f.bb.diag)m*=0.55;
+    if(f.aspect>2.2||f.aspect<0.4)m*=0.7;
+  }else if(kind==='square'){
+    if(f.corners===4)m*=1.12; else if(f.corners===3||f.corners===5)m*=0.88; else if(f.corners>=7)m*=0.78;
+    if(f.intersections>=1)m*=0.65;
+    if(f.aspect>1.9||f.aspect<0.52)m*=0.62;
+    if(!f.closed&&f.endD>0.75*f.bb.diag)m*=0.55;
+  }else if(kind==='circle'){
+    if(f.corners<=2)m*=1.08; else if(f.corners===3)m*=0.85; else if(f.corners>=4)m*=0.6;
+    if(f.intersections>=1)m*=0.55;
+    if(f.radialCV<0.16)m*=1.1; else if(f.radialCV>0.34)m*=0.65;
+    if(f.aspect>1.8||f.aspect<0.55)m*=0.65;
+    if(!f.closed&&f.endD>0.8*f.bb.diag)m*=0.5;
+  }else if(kind==='star'){
+    if(f.corners===5)m*=1.1;
+    if(f.intersections>=3&&f.intersections<=8&&(f.corners<=7||f.corners>=9))m*=1.18;
+    else if(f.intersections===0&&f.corners>=7&&f.corners<=12)m*=1.05;
+    else if(f.intersections>8||f.corners>13)m*=0.45;
+    else if(f.intersections===0)m*=0.6;
+    if(f.aspect>1.8||f.aspect<0.55)m*=0.7;
+  }else if(kind==='hexagram'){
+    if(f.intersections>=4)m*=1.12; else if(f.intersections<2)m*=0.6;
+    if(f.corners===6)m*=1.1; else if(f.corners===5)m*=0.72;
+  }else if(kind==='bar'||kind==='vline'||kind==='dline-up'||kind==='dline-down'){
+    if(f.straight>0.92)m*=1.12; else if(f.straight>0.82)m*=0.95; else if(f.straight<0.68)m*=0.4; else m*=0.7;
+    if(kind==='bar'&&f.aspect<1.7)m*=0.45;
+    if(kind==='vline'&&f.aspect>0.6)m*=0.45;
+    if(kind==='bar'&&f.yExt>=2)m*=0.5;
+    if(kind==='vline'&&f.xExt>=2)m*=0.5;
+  }else if(kind==='wave'){
+    if(f.yExt>=2)m*=1.15; else if(f.yExt===1)m*=0.8; else m*=0.5;
+    if(f.straight>0.9)m*=0.45;
+    if(f.aspect<1.1)m*=0.65;
+  }else if(kind==='arc'){
+    if(f.straight>0.92||f.straight<0.25)m*=0.5;
+    if(f.corners>=3)m*=0.65;
+    if(f.yExt>=2||f.xExt>=2)m*=0.6;
+    if(f.closed)m*=0.55;
+  }else if(kind==='bolt'){
+    if(f.aspect>1.3)m*=0.55;
+    if(f.xExt>=1||f.yExt>=1)m*=1.12; else if(f.corners>=2)m*=0.85; else m*=0.6;
+    if(f.straight>0.9)m*=0.5;
+    if(f.intersections>=2||f.corners>6)m*=0.5;
+  }else if(kind==='zigzag'){
+    if(f.yExt>=2)m*=1.12; else m*=0.55;
+    if(f.aspect<1.0)m*=0.6;
+    if(f.intersections>=2||f.corners>7)m*=0.5;
+  }else if(kind==='drop'){
+    if(!f.closed)m*=0.6;
+    if(f.aspect>1.5)m*=0.6;
+  }else if(kind==='xcross'||kind==='cross'){
+    if(f.intersections>=1)m*=1.1; else m*=0.55;
+  }
+  return m;
+}
+/* classify one stroke: ranked [{kind,score}] + features.
+   scaleRef = diag of the largest stroke in the symbol (for dot sizing). */
+function classifyStroke(pts,scaleRef){
+  var clean=[];
+  (pts||[]).forEach(function(p){ if(p&&isFinite(p[0])&&isFinite(p[1])) clean.push([p[0],p[1]]); });
+  if(!clean.length) return {kind:'unknown',score:0,candidates:[],features:null};
+  var f=strokeFeatures(clean);
+  var rel=scaleRef&&scaleRef>0?f.bb.diag/scaleRef:1;
+  var scores={};
+  function bump(kind,s){ if(s>(scores[kind]||0)) scores[kind]=s; }
+  /* dot: tiny relative to the symbol (or a lone tap) */
+  if(clean.length<=3||rel<0.15||(rel<0.2&&f.len<0.34*(scaleRef||f.bb.diag))){
+    bump('dot',clean.length<=3?0.95:0.88);
+  }
+  var rs=normalizePts(smoothPts(resamplePts(clean,44),1));
+  /* mild anisotropic variant: stretch toward square, capped, so a wide or
+     tall hand-drawn triangle/square still matches its template */
+  var bbN=bbox(rs), stretch=null;
+  if(bbN.w>0.05&&bbN.h>0.05){
+    var ratio=Math.max(0.55,Math.min(1.8,Math.sqrt(bbN.h/bbN.w)));
+    if(Math.abs(ratio-1)>0.12)
+      stretch=normalizePts(rs.map(function(p){return [p[0]*ratio,p[1]/ratio];}));
+  }
+  STROKE_TEMPLATES.forEach(function(t){
+    var rots=t.arch?[-16,-8,0,8,16]:[-10,0,10];
+    var best=1e9;
+    rots.forEach(function(deg){
+      var d=chamfer(rotatePts(rs,deg),t.pts)*(1+Math.abs(deg)/220);
+      if(d<best)best=d;
+      if(t.arch&&stretch){
+        var d2=chamfer(rotatePts(stretch,deg),t.pts)*(1+Math.abs(deg)/220)*1.03;
+        if(d2<best)best=d2;
+      }
+    });
+    var score=Math.exp(-best/0.128)*featureAdjust(t.kind,f);
+    bump(t.kind,Math.min(0.98,score));
+  });
+  var cands=Object.keys(scores).map(function(k){return {kind:k,score:scores[k]};})
+    .sort(function(a,b){return b.score-a.score;});
+  return {kind:cands.length?cands[0].kind:'unknown',
+          score:cands.length?cands[0].score:0,candidates:cands,features:f,relSize:rel};
+}
+function kindScore(cls,kind){
+  for(var i=0;i<cls.candidates.length;i++)
+    if(cls.candidates[i].kind===kind) return cls.candidates[i].score;
+  return 0;
+}
+/* split a stroke at dwell points (hand paused mid-symbol: archetype done,
+   accent next) and at tracking jumps. Needs times; plain arrays pass through. */
+function splitStroke(stroke){
+  var pts=Array.isArray(stroke)?stroke:(stroke.pts||[]);
+  var times=Array.isArray(stroke)?null:stroke.times;
+  if(pts.length<4) return [pts];
+  var bb=bbox(pts), scale=Math.max(bb.diag,1e-6), out=[], cur=[pts[0]];
+  var dwellStart=0;
+  for(var i=1;i<pts.length;i++){
+    var jump=dist2(pts[i-1],pts[i])>0.45*scale;
+    var dwell=false;
+    if(times&&times[i]!=null){
+      if(dist2(pts[dwellStart],pts[i])>0.035*scale) dwellStart=i;
+      else if(times[i]-times[dwellStart]>420&&cur.length>3) dwell=true;
+    }
+    if(jump||dwell){
+      if(cur.length>=1) out.push(cur);
+      cur=[pts[i]]; dwellStart=i;
+    }else cur.push(pts[i]);
+  }
+  if(cur.length) out.push(cur);
+  return out.filter(function(s){return s.length>=1;});
+}
+/* ---- archetype + accent combination rules ---- */
+var TYPE_LABELS={water:'Water',fire:'Fire',frost:'Frost',nature:'Nature',air:'Air',
+  lightning:'Lightning',acid:'Acid',spirit:'Spirit',disease:'Disease',blood:'Blood',
+  shadow:'Shadow',death:'Death',dream:'Dream',light:'Light',time:'Time',
+  gravity:'Gravity',arcane:'Arcane',space:'Space',sound:'Sound',metal:'Metal',
+  seal:'Seal',force:'Force',protection:'Protection',aether:'Aether — raw mana'};
+var ARCH_LABELS={'tri-up':'△ Elemental','tri-down':'▽ Elemental','star':'☆ Ethereal',
+  'circle':'○ Cosmic','square':'□ Order','hexagram':'✡ Aether'};
+/* accent spec: list of alternatives; each alternative is a list of stroke
+   kinds that must all be present (distinct strokes). */
+var COMBO_RULES={
+  'tri-up':[
+    {key:'fire',plain:true,hint:'add bar = Air · bolt = Lightning'},
+    {key:'air',accents:[['bar']]},
+    {key:'lightning',accents:[['bolt'],['zigzag']]}
+  ],
+  'tri-down':[
+    {key:'frost',plain:true,hint:'add wave = Water · bar = Nature · dot = Acid'},
+    {key:'water',accents:[['wave'],['arc']]},
+    {key:'nature',accents:[['bar']]},
+    {key:'acid',accents:[['dot'],['drop']]}
+  ],
+  'star':[
+    {key:'spirit',plain:true,hint:'add dot = Disease · arc = Shadow · wave = Dream · X = Death'},
+    {key:'disease',accents:[['dot']]},
+    {key:'blood',accents:[['drop'],['circle']]},
+    {key:'shadow',accents:[['arc']]},
+    {key:'dream',accents:[['wave']]},
+    {key:'death',accents:[['xcross'],['dline-up','dline-down']]}
+  ],
+  'circle':[
+    {key:'light',accents:[['dot'],['circle']],hint:'dot = Light · slash = Time · down-line = Gravity · star = Arcane'},
+    {key:'time',accents:[['dline-up'],['dline-down'],['bar','vline']]},
+    {key:'gravity',accents:[['vline'],['bolt']]},
+    {key:'arcane',accents:[['star']]},
+    {key:'space',accents:[['circle']]}
+  ],
+  'square':[
+    {key:'protection',plain:true,hint:'add bar = Metal · line = Force · wave = Sound · cross = Seal'},
+    {key:'metal',accents:[['bar']]},
+    {key:'force',accents:[['bar'],['dline-up'],['dline-down']]},
+    {key:'sound',accents:[['wave'],['arc'],['wave','arc']]},
+    {key:'seal',accents:[['cross'],['bar','vline'],['xcross']]}
+  ]
+};
+function accentPositionFactor(archCls,accentCls,archKind,ruleKey){
+  var a=archCls.features.bb, b=accentCls.features.bb;
+  var mx=a.w*0.35,my=a.h*0.35;
+  var inside=b.cx>a.x0-mx&&b.cx<a.x1+mx&&b.cy>a.y0-my&&b.cy<a.y1+my;
+  var m=inside?1.04:0.72;
+  var relW=a.w>0?b.w/a.w:0, relH=a.h>0?b.h/a.h:0;
+  if(ruleKey==='metal') m*=relW>0.72?1.1:(relW>0.5?0.95:0.7);       /* bar spans the square */
+  if(ruleKey==='force') m*=relW<0.85?1.08:0.68;                      /* short line inside */
+  if(ruleKey==='air'||ruleKey==='nature') m*=relW>0.45?1.06:0.8;     /* bar crosses triangle */
+  if(ruleKey==='water') m*=relW<1.05?1.05:0.8;
+  if(ruleKey==='arcane') m*=(relW<0.95&&relH<0.95)?1.08:0.6;
+  if(ruleKey==='space') m*=(relW>0.28&&relW<0.8&&relH<0.85)?1.1:0.55;
+  if(ruleKey==='blood') m*=accentCls.relSize<0.42?1.08:0.6;
+  if(ruleKey==='light'&&relW>0.05) m*=relW<0.34?1.05:0.6;
+  if(ruleKey==='light'||ruleKey==='disease'||ruleKey==='acid')
+    m*=accentCls.relSize<0.4?1.08:0.75;
+  return m;
 }
 function recognizeStrokes(strokes){
-  var kinds=strokes.map(classifyStroke).map(function(c){return c.kind;})
-    .filter(function(k){return k!=='unknown';});
-  function has(k){return kinds.indexOf(k)>=0;}
-  function count(k){return kinds.filter(function(x){return x===k;}).length;}
-  var up=has('triangle-up'), down=has('triangle-down'), slash=count('slash'),
-      dot=has('dot'), circle=has('circle'), star5=has('star5'), square=has('square');
-  // archetype shape first, then accent stroke
-  if(has('star')||(up&&down)) return {kind:'type',key:'aether',label:'Aether — raw mana'};
-  if(circle&&star5) return {kind:'type',key:'arcane',label:'Arcane'};
-  if(star5){
-    if(count('line')>=2||count('line-v')>=1&&count('line')>=1)
-      return {kind:'type',key:'death',label:'Death'};
-    if(dot) return {kind:'type',key:'disease',label:'Disease'};
-    if(has('zigzag')) return {kind:'type',key:'dream',label:'Dream'};
-    if(has('arc')) return {kind:'type',key:'shadow',label:'Shadow'};
-    return {kind:'type',key:'spirit',label:'Spirit'};
+  var subs=[];
+  (strokes||[]).forEach(function(s){ splitStroke(s).forEach(function(p){ if(p.length) subs.push(p); }); });
+  if(!subs.length) return null;
+  var scaleRef=Math.max.apply(null,subs.map(function(p){return bbox(p).diag;}));
+  if(!(scaleRef>1e-6)) return null;
+  var cls=subs.map(function(p){return classifyStroke(p,scaleRef);});
+  var results={};
+  function addResult(kind,key,score,archKind,hint,pending){
+    score=Math.max(0,Math.min(0.99,score));
+    var prev=results[key];
+    if(!prev||score>prev.score)
+      results[key]={kind:kind,key:key,score:score,confidence:score,
+        label:kind==='type'?(TYPE_LABELS[key]||key):key,
+        archetype:archKind?ARCH_LABELS[archKind]:null,hint:hint||null,pending:!!pending};
   }
-  if(square){
-    if(has('zigzag')||has('arc')) return {kind:'type',key:'sound',label:'Sound'};
-    if(count('line')>=2||count('line-v')>=1&&slash>=1)
-      return {kind:'type',key:'seal',label:'Seal'};
-    if(slash>=1) return {kind:'type',key:'metal',label:'Metal'};
-    if(has('line')) return {kind:'type',key:'force',label:'Force'};
-    return {kind:'type',key:'protection',label:'Protection'};
+  var archKinds=['tri-up','tri-down','star','circle','square','hexagram'];
+  cls.forEach(function(archCls,ai){
+    archKinds.forEach(function(archKind){
+      var archScore=kindScore(archCls,archKind);
+      if(archScore<0.34) return;
+      var others=cls.filter(function(_,i){return i!==ai;});
+      if(archKind==='hexagram'){
+        addResult('type','aether',archScore*Math.pow(0.72,others.length),archKind,null,false);
+        return;
+      }
+      /* overlapping opposite triangle = Aether */
+      if(archKind==='tri-up'||archKind==='tri-down'){
+        var opp=archKind==='tri-up'?'tri-down':'tri-up';
+        others.forEach(function(o){
+          var s=kindScore(o,opp);
+          if(s<0.34) return;
+          var dc=Math.hypot(o.features.cx-archCls.features.cx,o.features.cy-archCls.features.cy);
+          var overlap=dc<0.45*Math.max(archCls.features.bb.diag,o.features.bb.diag)?1.06:0.62;
+          var extra=others.length-1;
+          addResult('type','aether',
+            Math.pow(archScore,0.5)*Math.pow(s,0.5)*overlap*Math.pow(0.72,extra),
+            'hexagram',null,false);
+        });
+      }
+      (COMBO_RULES[archKind]||[]).forEach(function(rule){
+        if(rule.plain){
+          /* plain archetype: every extra stroke is unexplained evidence
+             against it (but a weak/tiny extra barely counts) */
+          var pen=1;
+          others.forEach(function(o){ pen*=o.relSize<0.15?0.92:0.58; });
+          addResult('type',rule.key,archScore*pen,archKind,rule.hint,true);
+          return;
+        }
+        rule.accents.forEach(function(alt){
+          /* match each required accent kind to a distinct other stroke */
+          var used={}, accentScores=[], ok=true;
+          alt.forEach(function(kind){
+            var bestI=-1,bestS=0;
+            others.forEach(function(o,oi){
+              if(used[oi]) return;
+              var s=kindScore(o,kind);
+              if(s>bestS){bestS=s;bestI=oi;}
+            });
+            if(bestI<0||bestS<0.3){ ok=false; return; }
+            used[bestI]=true;
+            var sizeFactor=(kind!=='bar'&&others[bestI].relSize>archCls.relSize*1.3)?0.5:1;
+            accentScores.push(bestS*sizeFactor*accentPositionFactor(archCls,others[bestI],archKind,rule.key));
+          });
+          if(!ok) return;
+          var accentScore=accentScores.reduce(function(s,x){return s+x;},0)/accentScores.length;
+          var unexplained=others.filter(function(o,oi){
+            return !used[oi]&&o.relSize>=0.15; }).length;
+          /* short radial strokes around a circle are Light rays: explained */
+          if(rule.key==='light') unexplained=0;
+          var score=Math.pow(archScore,0.55)*Math.pow(Math.min(1,accentScore),0.45)*
+            Math.pow(0.7,unexplained);
+          addResult('type',rule.key,score,archKind,rule.hint,false);
+        });
+      });
+      /* circle alone also reads as the Area form (cosmic base pending) */
+      if(archKind==='circle'&&!others.length)
+        addResult('form','area',archScore*0.92,archKind,
+          'add dot = Light · slash = Time · down-line = Gravity · star = Arcane',true);
+    });
+  });
+  /* plain form shapes (no archetype needed) */
+  if(cls.length===1){
+    var c=cls[0];
+    var formMap=[['bolt','bolt','Shard/Bolt form (palm forward)'],
+                 ['zigzag','bolt','Shard/Bolt form (palm forward)'],
+                 ['vline','column','Column form (palm up)'],
+                 ['arc','arc','Arc form (palm side + flick)']];
+    formMap.forEach(function(fm){
+      var s=kindScore(c,fm[0]);
+      if(c.features.intersections>=2) s*=0.55;
+      if(s>=0.4){ var r={kind:'form',key:fm[1],score:s*0.95,confidence:s*0.95,
+        label:fm[2],archetype:null,hint:null,pending:false};
+        if(!results[fm[1]]||r.score>results[fm[1]].score) results[fm[1]]=r; }
+    });
   }
-  if(circle){
-    if(dot) return {kind:'type',key:'light',label:'Light'};
-    if(has('line-v')) return {kind:'type',key:'gravity',label:'Gravity'};
-    if(slash>=1||has('line')) return {kind:'type',key:'time',label:'Time'};
-    if(kinds.length===1) return {kind:'form',key:'area',label:'Area form (palm down)'};
-  }
-  if(down&&(has('arc')||has('zigzag'))) return {kind:'type',key:'water',label:'Water'};
-  if(has('bolt')) return {kind:'type',key:'lightning',label:'Lightning'};
-  if(up&&slash>=1) return {kind:'type',key:'air',label:'Air'};
-  if(down&&slash>=1) return {kind:'type',key:'nature',label:'Nature'};
-  if(down&&dot) return {kind:'type',key:'acid',label:'Acid'};
-  if(up&&!down) return {kind:'type',key:'fire',label:'Fire'};
-  if(down&&!up) return {kind:'type',key:'frost',label:'Frost'};
-  if(has('zigzag')) return {kind:'form',key:'bolt',label:'Shard/Bolt form (palm forward)'};
-  if(has('line-v')) return {kind:'form',key:'column',label:'Column form (palm up)'};
-  if(has('arc')) return {kind:'form',key:'arc',label:'Arc form (palm side + flick)'};
-  if(has('line')||has('slash')) return {kind:'form',key:'column',label:'Column form (palm up)'};
-  return null;
+  var cands=Object.keys(results).map(function(k){return results[k];})
+    .sort(function(a,b){return b.score-a.score;});
+  if(!cands.length||cands[0].score<0.28)
+    return {kind:null,key:null,label:null,score:0,confidence:0,candidates:cands,
+            archetype:null,hint:null,pending:false,
+            strokes:cls.map(function(c){return {kind:c.kind,score:+c.score.toFixed(3)};})};
+  var best=cands[0];
+  best.candidates=cands;
+  best.margin=cands.length>1?best.score-cands[1].score:best.score;
+  best.strokes=cls.map(function(c){return {kind:c.kind,score:+c.score.toFixed(3)};});
+  return best;
+}
+/* accept outright only when confident AND clearly ahead; otherwise the
+   caller shows the top candidates for pinch/rune confirmation and keeps
+   the previous type. */
+function decideRecognition(r){
+  if(!r||!r.key) return {action:'reject',candidates:r?r.candidates:[]};
+  var margin=r.margin!=null?r.margin:1;
+  if(r.score>=0.67&&margin>=0.08) return {action:'accept',best:r,candidates:r.candidates};
+  if(r.score>=0.42) return {action:'confirm',best:r,candidates:r.candidates};
+  return {action:'reject',best:r,candidates:r.candidates};
 }
 function tracePending(strokes){
-  // true while another stroke could still add a modifier (bar / dot / circle / 2nd triangle)
-  var kinds=strokes.map(classifyStroke).map(function(c){return c.kind;});
-  if(kinds.length===1) return ['triangle-up','triangle-down','slash','circle','dot','star5','square'].indexOf(kinds[0])>=0;
-  if(kinds.length===2){
-    var r=recognizeStrokes(strokes);
-    return r&&(r.key==='nature'||r.key==='air'||r.key==='spirit'||r.key==='protection');
-  }
-  return false;
+  var r=recognizeStrokes(strokes);
+  return !!(r&&r.pending);
 }
-var traceStrokes=[], currentStroke=null, traceSlot=null, traceFinalizeAt=0, trailLines=[], lastStrokeMoveAt=0;
-function clearTrails(){ trailLines.forEach(function(t){scene.remove(t.line);}); trailLines=[]; }
-var traceHand=null;
+/*RECOGNIZER-END*/
+
+var traceStrokes=[], currentStroke=null, traceSlot=null, traceFinalizeAt=0,
+    trailLines=[], lastStrokeMoveAt=0, lastMovePos2=null, traceHand=null,
+    tracePlane=null, traceAutoPaused=false, pauseAnchor2=null,
+    traceLiveAt=0, lastTraceSlot=null;
+function candidateSummary(cands){
+  return (cands||[]).slice(0,3).map(function(c,i){
+    return (i+1)+' '+c.label.replace(/ form.*/,'')+' '+Math.round(c.score*100)+'%';
+  }).join(' · ');
+}
+function traceStatusText(r){
+  if(!r||!r.key) return '✎ Drawing… archetype first: △/▽ elemental · ☆ ethereal · ○ cosmic · □ order';
+  var s='✎ '+(r.archetype?r.archetype+' → ':'')+r.label+' '+Math.round(r.score*100)+'%';
+  if(r.candidates&&r.candidates.length>1)
+    s+=' · alt '+r.candidates[1].label.replace(/ form.*/,'')+' '+Math.round(r.candidates[1].score*100)+'%';
+  if(r.hint) s+=' · '+r.hint;
+  return s;
+}
+function clearTrails(){
+  trailLines.forEach(function(t){ t.meshes.forEach(function(m){scene.remove(m);}); });
+  trailLines=[];
+}
 function enterTrace(slot){
   var h=handOf(slot);
   if(h.gathering){ toast('Release that gather first, then trace a new mana type.',1500); return; }
-  if(S.mode==='tracing') return;
+  if(S.mode==='tracing'||S.mode==='confirm') return;
   traceHand=h; S.activeHand=h.key; S.mode='tracing';
-  traceStrokes=[]; currentStroke=null; traceFinalizeAt=0; clearTrails();
-  toast('Draw mana symbol for '+(h.key==='flat'?'flat':h.key+' hand')+' with the fingertip light: archetype + accent — △ elemental · ☆ ethereal · ○ cosmic · □ order. End pose / lift between strokes.',3200);
+  traceStrokes=[]; currentStroke=null; traceFinalizeAt=0; tracePlane=null;
+  traceAutoPaused=false; pauseAnchor2=null; clearTrails();
+  S.traceStatus='✎ Draw archetype shape for '+(h.key==='flat'?'flat':h.key+' hand')+
+    ': △/▽ · ☆ · ○ · □ — pause, then accent stroke';
+  toast(S.traceStatus,3000);
   tone(880,0.1,'triangle',0.05); redrawRunes(); refreshUI();
 }
-function toggleTrace(slot){ if(S.mode==='tracing') finishTrace(); else enterTrace(slot); }
-function beginStroke(slot){ currentStroke={pts2:[],pts3:[]}; traceSlot=slot||null; traceFinalizeAt=0;
-  lastStrokeMoveAt=performance.now();
-  var geo=new THREE.BufferGeometry();
-  var line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffd97a,transparent:true,opacity:0.95}));
-  line.frustumCulled=false; scene.add(line); currentStroke.line=line; trailLines.push({line:line,fadeAt:0}); }
-function addStrokePoint(p3,p2){
-  if(!currentStroke) return;
-  var last=currentStroke.pts3[currentStroke.pts3.length-1];
-  if(last&&last.distanceTo(p3)<0.008) return;
-  currentStroke.pts3.push(p3.clone()); currentStroke.pts2.push(p2); lastStrokeMoveAt=performance.now();
-  currentStroke.line.geometry.dispose();
-  currentStroke.line.geometry=new THREE.BufferGeometry().setFromPoints(currentStroke.pts3);
+function toggleTrace(slot){
+  if(S.mode==='tracing') finishTrace();
+  else if(S.mode==='confirm') dismissConfirm();
+  else enterTrace(slot);
 }
-function endStroke(){
-  if(!currentStroke) return;
-  if(currentStroke.pts2.length>=1) traceStrokes.push(currentStroke.pts2);
-  currentStroke=null; traceSlot=null;
-  if(traceStrokes.length){
-    var wait=tracePending(traceStrokes)?1700:650;
-    traceFinalizeAt=performance.now()+wait;
-    var preview=recognizeStrokes(traceStrokes);
-    if(preview&&wait>1000) toast('…'+preview.label+'? Add a bar / dot / second triangle, or wait.',1700);
+/* Lock a head-facing drawing plane at the first point of the symbol.
+   Points are projected onto it (depth noise removed) and expressed in
+   plane coordinates, so head movement during the symbol doesn't distort
+   the shape; the recognizer then normalizes scale/translation. */
+function lockTracePlane(p3){
+  if(!S.inVR){
+    tracePlane={origin:new THREE.Vector3(0,0,-1.55),
+      right:new THREE.Vector3(1,0,0),up:new THREE.Vector3(0,1,0),
+      normal:new THREE.Vector3(0,0,1)};
+    return;
   }
+  var q=camera.getWorldQuaternion(new THREE.Quaternion());
+  var right=new THREE.Vector3(1,0,0).applyQuaternion(q);
+  var up=new THREE.Vector3(0,1,0).applyQuaternion(q);
+  var normal=new THREE.Vector3().crossVectors(right,up).normalize();
+  tracePlane={origin:p3.clone(),right:right,up:up,normal:normal};
+}
+function projectTracePoint(p3){
+  var rel=p3.clone().sub(tracePlane.origin);
+  var x=rel.dot(tracePlane.right), y=rel.dot(tracePlane.up);
+  var disp=tracePlane.origin.clone()
+    .add(tracePlane.right.clone().multiplyScalar(x))
+    .add(tracePlane.up.clone().multiplyScalar(y));
+  return {p2:[x,y],p3:disp};
+}
+function beginStroke(slot){
+  currentStroke={pts2:[],times:[],pts3:[],meshes:[]};
+  traceSlot=slot||null; lastTraceSlot=traceSlot;
+  traceFinalizeAt=0; traceAutoPaused=false; pauseAnchor2=null;
+  lastStrokeMoveAt=performance.now(); lastMovePos2=null;
+  /* glowing ribbon about as thick as the fingertip light orb
+     (core Ø28mm inside glow Ø68mm): bright core Ø30mm + glow Ø64mm */
+  var core=new THREE.Mesh(new THREE.BufferGeometry(),
+    new THREE.MeshBasicMaterial({color:0xfff3c4,transparent:true,opacity:0.96,
+      depthWrite:false,side:THREE.DoubleSide}));
+  var glow=new THREE.Mesh(new THREE.BufferGeometry(),
+    new THREE.MeshBasicMaterial({color:0xffd97a,transparent:true,opacity:0.30,
+      depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));
+  var marker=new THREE.Mesh(new THREE.SphereGeometry(0.021,14,10),
+    new THREE.MeshBasicMaterial({color:0x7fe0d4,transparent:true,opacity:0.98,depthWrite:false}));
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(0.034,0.005,8,28),
+    new THREE.MeshBasicMaterial({color:0x7fe0d4,transparent:true,opacity:0.9,depthWrite:false}));
+  [core,glow,marker,ring].forEach(function(m){
+    m.frustumCulled=false; m.visible=false; m.renderOrder=15; scene.add(m);
+  });
+  currentStroke.core=core; currentStroke.glow=glow;
+  currentStroke.marker=marker; currentStroke.ring=ring;
+  currentStroke.meshes=[core,glow,marker,ring];
+  trailLines.push({meshes:currentStroke.meshes,fadeAt:0});
+}
+function updateRibbon(){
+  var pts=currentStroke.pts3;
+  if(pts.length<2) return;
+  var normal=tracePlane?tracePlane.normal:new THREE.Vector3(0,0,1);
+  [[currentStroke.core,0.015],[currentStroke.glow,0.032]].forEach(function(pair){
+    var mesh=pair[0], half=pair[1], pos=[], idx=[];
+    for(var i=0;i<pts.length;i++){
+      var a=pts[Math.max(0,i-1)], b=pts[Math.min(pts.length-1,i+1)];
+      var tan=b.clone().sub(a);
+      if(tan.lengthSq()<1e-10) tan.set(1,0,0); tan.normalize();
+      var perp=new THREE.Vector3().crossVectors(tan,normal);
+      if(perp.lengthSq()<1e-10) perp.set(0,1,0); perp.normalize().multiplyScalar(half);
+      pos.push(pts[i].x+perp.x,pts[i].y+perp.y,pts[i].z+perp.z,
+               pts[i].x-perp.x,pts[i].y-perp.y,pts[i].z-perp.z);
+      if(i>0){ var k=(i-1)*2; idx.push(k,k+1,k+2,k+1,k+3,k+2); }
+    }
+    mesh.geometry.dispose();
+    mesh.geometry=new THREE.BufferGeometry();
+    mesh.geometry.setAttribute('position',
+      new THREE.BufferAttribute(new Float32Array(pos),3));
+    mesh.geometry.setIndex(idx);
+    mesh.visible=true;
+  });
+}
+function addStrokePoint(p3){
+  if(!currentStroke) return;
+  if(!tracePlane) lockTracePlane(p3);
+  var proj=projectTracePoint(p3);
+  var last2=currentStroke.pts2[currentStroke.pts2.length-1];
+  var p2=proj.p2;
+  if(last2){
+    /* light smoothing against hand jitter, spacing gate against noise */
+    p2=[last2[0]*0.3+p2[0]*0.7,last2[1]*0.3+p2[1]*0.7];
+    if(Math.hypot(p2[0]-last2[0],p2[1]-last2[1])<0.0055) return;
+  }
+  currentStroke.pts2.push(p2);
+  currentStroke.times.push(performance.now());
+  var disp=tracePlane.origin.clone()
+    .add(tracePlane.right.clone().multiplyScalar(p2[0]))
+    .add(tracePlane.up.clone().multiplyScalar(p2[1]));
+  currentStroke.pts3.push(disp);
+  if(currentStroke.pts3.length===1){
+    currentStroke.marker.position.copy(disp); currentStroke.marker.visible=true;
+    currentStroke.ring.position.copy(disp);
+    currentStroke.ring.quaternion.setFromUnitVectors(
+      new THREE.Vector3(0,0,1),tracePlane.normal);
+    currentStroke.ring.visible=true;
+  }
+  if(!lastMovePos2||Math.hypot(p2[0]-lastMovePos2[0],p2[1]-lastMovePos2[1])>0.012){
+    lastMovePos2=p2.slice(); lastStrokeMoveAt=performance.now();
+  }
+  updateRibbon();
+}
+function strokesForRecognition(includeCurrent){
+  var out=traceStrokes.slice();
+  if(includeCurrent&&currentStroke&&currentStroke.pts2.length)
+    out.push({pts:currentStroke.pts2,times:currentStroke.times});
+  return out;
+}
+function updateTraceLive(){
+  if(S.mode!=='tracing') return;
+  var now=performance.now();
+  if(now-traceLiveAt<170) return;
+  traceLiveAt=now;
+  var strokes=strokesForRecognition(true);
+  if(!strokes.length) return;
+  var cur=currentStroke?pathLen(currentStroke.pts2):0;
+  if(!traceStrokes.length&&cur<0.045) return;   // too little drawn to judge
+  S.traceStatus=traceStatusText(recognizeStrokes(strokes));
+}
+function endStroke(reason){
+  if(!currentStroke) return;
+  if(currentStroke.pts2.length>=1)
+    traceStrokes.push({pts:currentStroke.pts2,times:currentStroke.times});
+  var last2=currentStroke.pts2[currentStroke.pts2.length-1];
+  currentStroke=null; traceSlot=null;
+  if(reason==='pause'){
+    traceAutoPaused=true; pauseAnchor2=last2?last2.slice():null;
+  }
+  if(traceStrokes.length){
+    var r=recognizeStrokes(traceStrokes);
+    /* archetype alone (or accent alone) may still gain a stroke: longer
+       window. A complete symbol finalizes quickly. */
+    var wait=(!r||!r.key||r.pending)?2400:950;
+    traceFinalizeAt=performance.now()+wait;
+    S.traceStatus=traceStatusText(r)+
+      (wait>1500?' · add accent or wait…':' · finishing…');
+    if(r&&r.key) tone(760,0.06,'triangle',0.03);
+  }
+  refreshUI();
 }
 function finishTrace(){
   if(S.mode!=='tracing') return;
   if(currentStroke) endStroke();
-  traceFinalizeAt=0;
+  traceFinalizeAt=0; traceAutoPaused=false;
   var strokes=traceStrokes; traceStrokes=[];
-  trailLines.forEach(function(t){t.fadeAt=performance.now()+1600;});
-  S.mode='idle'; syncMode();
+  trailLines.forEach(function(t){t.fadeAt=performance.now()+2600;});
   var h=traceHand||HANDS.flat; traceHand=null;
+  /* if the pose is still held, don't immediately start a new symbol */
+  if(lastTraceSlot&&typeof lastTraceSlot==='object'&&lastTraceSlot.pose)
+    lastTraceSlot.poseHoldOff=true;
   var r=strokes.length?recognizeStrokes(strokes):null;
-  if(!r){ toast('Trace not recognized — rune panels / thumb-to-pinky cycle still work.',2200);
-    tone(260,0.2,'sine',0.05,180); }
-  else if(r.kind==='type'){
-    showSymbolBanner(r.key,r.label.toUpperCase(),TYPES[r.key].css);
-    tone(990,0.14,'triangle',0.06); setTimeout(function(){tone(1320,0.18,'triangle',0.06);},110);
-    setType(r.key,h.key);
-  } else {
-    showSymbolBanner(r.key,r.label.toUpperCase(),'#e8d9ae');
-    tone(990,0.14,'triangle',0.06); setForm(r.key,h.key);
+  var decision=decideRecognition(r);
+  var top3=r?candidateSummary(r.candidates):'';
+  S.lastRecognized=r&&r.key?r.key:'';
+  if(decision.action==='accept'){
+    S.mode='idle'; syncMode(); S.traceStatus='';
+    var sub=['Top: '+top3];
+    if(r.kind==='type'){
+      showSymbolBanner(r.key,r.label.toUpperCase()+' '+Math.round(r.score*100)+'%',TYPES[r.key].css,sub);
+      tone(990,0.14,'triangle',0.06); setTimeout(function(){tone(1320,0.18,'triangle',0.06);},110);
+      setType(r.key,h.key);
+    }else{
+      showSymbolBanner(r.key,r.label.replace(/ form.*/,'').toUpperCase()+' '+Math.round(r.score*100)+'%','#e8d9ae',sub);
+      tone(990,0.14,'triangle',0.06); setForm(r.key,h.key);
+    }
+    toast('✎ '+r.label+' '+Math.round(r.score*100)+'% · '+top3,2600);
+  }else if(decision.action==='confirm'){
+    /* low confidence: never silently pick a wrong type — show candidates,
+       keep the previous type until Jason pinches/taps one */
+    showConfirm(r,h);
+  }else{
+    S.mode='idle'; syncMode(); S.traceStatus='';
+    toast(top3?('Trace not recognized — closest: '+top3+'. Previous type kept; rune panels / thumb-to-pinky still work.')
+              :'Trace not recognized — rune panels / thumb-to-pinky cycle still work.',3200);
+    tone(260,0.2,'sine',0.05,180);
   }
   redrawRunes(); refreshUI();
+}
+function showConfirm(r,h){
+  S.mode='confirm';
+  S.confirm={candidates:r.candidates.slice(0,3),handKey:h.key,
+             until:performance.now()+9000};
+  S.traceStatus='? Not sure — pinch a candidate: '+candidateSummary(r.candidates);
+  candidateRunes.forEach(function(b,i){
+    b.visible=(i===3||i<S.confirm.candidates.length);
+    b.userData.redraw();
+  });
+  var row=document.getElementById('candidateRow');
+  if(row){
+    row.innerHTML='';
+    S.confirm.candidates.forEach(function(c,i){
+      var b=document.createElement('button'); b.type='button'; b.className='candBtn';
+      b.textContent=(i+1)+' '+c.label.replace(/ form.*/,'')+' '+Math.round(c.score*100)+'%';
+      b.addEventListener('click',function(){ audio(); pickCandidate(i,'flat'); });
+      row.appendChild(b);
+    });
+    var keep=document.createElement('button'); keep.type='button'; keep.className='candBtn';
+    keep.textContent='Keep previous ✕';
+    keep.addEventListener('click',function(){ audio(); pickCandidate(3,'flat'); });
+    row.appendChild(keep);
+    row.style.display='flex';
+  }
+  var top=r.candidates[0];
+  showSymbolBanner(top.key,'NOT SURE — PINCH ONE','#7fe0d4',
+    ['Top: '+candidateSummary(r.candidates),
+     'Previous type kept until you choose']);
+  toast('? '+candidateSummary(r.candidates)+' — pinch/tap one, previous type kept',4200);
+  tone(660,0.12,'triangle',0.05); setTimeout(function(){tone(550,0.14,'triangle',0.05);},130);
+  redrawRunes(); refreshUI();
+}
+function dismissConfirm(){
+  if(!S.confirm&&S.mode!=='confirm') return;
+  S.confirm=null;
+  candidateRunes.forEach(function(b){ b.visible=false; });
+  var row=document.getElementById('candidateRow');
+  if(row){ row.style.display='none'; row.innerHTML=''; }
+  if(S.mode==='confirm') S.mode='idle';
+  S.traceStatus='';
+  syncMode(); redrawRunes(); refreshUI();
+}
+function pickCandidate(i,slot){
+  if(!S.confirm) return;
+  var cand=S.confirm.candidates[i], handKey=S.confirm.handKey;
+  if(i>=3||!cand){
+    dismissConfirm();
+    toast('Kept '+TYPES[HANDS[handKey].type].name+' — no type change.',1800);
+    return;
+  }
+  dismissConfirm();
+  if(cand.kind==='type'){
+    showSymbolBanner(cand.key,cand.label.toUpperCase(),TYPES[cand.key].css,
+      ['Confirmed from candidates']);
+    setType(cand.key,handKey);
+  }else{
+    showSymbolBanner(cand.key,cand.label.replace(/ form.*/,'').toUpperCase(),'#e8d9ae',
+      ['Confirmed from candidates']);
+    setForm(cand.key,handKey);
+  }
 }
 
 /* ---------- flat UI ---------- */
@@ -6116,9 +6863,10 @@ FORM_KEYS.forEach(function(k){
 });
 function flatStepText(){
   var h=HANDS.flat;
-  if(S.mode==='tracing') return 'Tracing a mana symbol — drag archetype shape, then accent stroke: △ elemental · ☆ ethereal · ○ cosmic · □ order (see How to cast). Lift between strokes; tap Finish trace when done.';
+  if(S.mode==='confirm'&&S.confirm) return 'Not sure — tap a candidate: '+candidateSummary(S.confirm.candidates)+' · or Keep previous.';
+  if(S.mode==='tracing') return S.traceStatus||'Tracing a mana symbol — drag archetype shape, lift, then accent stroke: △ elemental · ☆ ethereal · ○ cosmic · □ order. Tap Finish trace when done.';
   if(h.gathering) return 'Gathering '+TYPES[h.type].name+' — '+Math.round(h.charge)+' → '+FORMS[h.palmForm].name+' ('+FORMS[h.palmForm].palm+') @ '+gazeLabel()+'. Let go of Gather to release at ANY amount'+(h.charge>=100?' — FULL, release whenever':'')+(S.gazeEnabled?'. Move the mouse reticle to aim — preview follows.':'');
-  return 'Choose mana + palm orientation first, then hold Gather and let go to cast at any charge. '+(S.gazeEnabled?'Mouse reticle = gaze: aim at a dummy or ground point ('+gazeLabel()+'). ':'Gaze off: click a dummy to target it. ')+'Quick Water Area, then bigger Lightning Bolt: Wet targets take +60% from Lightning.';
+  return 'Choose mana + palm orientation first, then hold Gather and let go to cast at any charge (Esc/C while gathering cancels, 95% returned). '+(S.gazeEnabled?'Mouse reticle = gaze: aim at a dummy or ground point ('+gazeLabel()+'). ':'Gaze off: click a dummy to target it. ')+'Quick Water Area, then bigger Lightning Bolt: Wet targets take +60% from Lightning.';
 }
 function refreshUI(){
   var h=HANDS[S.activeHand]||HANDS.flat, fh=HANDS.flat;
@@ -6130,7 +6878,12 @@ function refreshUI(){
   $('mTotal').textContent=Math.round(S.total);
   $('mDps').textContent=dpsNow().toFixed(1);
   var eff=effectsSummary();
-  $('effectsLine').textContent=eff.length?('Effects: '+eff.join(' · ')):'';
+  $('effectsLine').textContent=
+    (S.mode==='confirm'&&S.confirm)?('Candidates: '+candidateSummary(S.confirm.candidates)):
+    (S.mode==='tracing'&&S.traceStatus)?S.traceStatus:
+    (S.lastCancel&&performance.now()-S.lastCancel.at<6000)?
+      ('Cancelled: +'+S.lastCancel.refund+' returned'+(S.lastCancel.lost?' (5% lost)':'')+' · pool '+S.manaPool):
+    eff.length?('Effects: '+eff.join(' · ')):'';
   TYPE_KEYS.forEach(function(k){
     chipEls.type[k].classList.toggle('sel',fh.type===k);
     chipEls.type[k].querySelector('.badge').textContent=
@@ -6155,7 +6908,9 @@ function refreshChargeBar(){
   sec.style.background=TYPES[other.type].css;
   var lbl=$('chargeLabel');
   if(h.gathering) lbl.textContent='Gathering '+TYPES[h.type].name+' — '+Math.round(h.charge)+
-    ' → '+FORMS[h.palmForm].name+' ('+FORMS[h.palmForm].palm+') @ '+gazeLabel()+' · open fingers / let go to release'+
+    ' → '+FORMS[h.palmForm].name+
+    (h.palmForm==='arc'?' sweep '+Math.round(currentSweep(h).width)+'°':' ('+FORMS[h.palmForm].palm+')')+
+    ' @ '+gazeLabel()+' · open fingers / let go to release · Fist = cancel'+
     (h.charge>=100?' · FULL':'');
   else if(S.inVR) lbl.textContent='L '+TYPES[HANDS.left.type].name+' · R '+TYPES[HANDS.right.type].name+
     ' — claw fingertips to gather, open to release at any amount';
@@ -6181,7 +6936,7 @@ holdButton($('drawBtn'),function(){startGather('flat');},function(){releaseCast(
 $('gatherBtn').addEventListener('click',function(){audio();cycleType('flat');});
 $('castBtn').addEventListener('click',function(){audio();releaseCast('flat');});
 $('traceBtn').addEventListener('click',function(){audio();toggleTrace('flat');});
-$('cancelBtn').addEventListener('click',function(){cancelCharge('Charge let go safely.');});
+$('cancelBtn').addEventListener('click',function(){cancelCharge('button');});
 $('resetBtn').addEventListener('click',function(){audio();resetAll();});
 $('gazeBtn').addEventListener('click',function(){audio();toggleGaze();});
 $('helpBtn').addEventListener('click',function(){$('helpPanel').classList.toggle('open');});
@@ -6191,12 +6946,12 @@ $('deckToggle').addEventListener('click',function(){
 window.addEventListener('keydown',function(e){
   if(e.repeat) return; audio();
   if(e.code==='Space'){ e.preventDefault(); startGather('flat'); }
-  else if(e.code==='KeyC') cycleType('flat');
+  else if(e.code==='KeyC'){ if(HANDS.flat.gathering) cancelGather(HANDS.flat,'key'); else cycleType('flat'); }
   else if(e.code==='KeyG') toggleGaze();
   else if(e.code==='KeyF'||e.code==='Enter') releaseCast('flat');
   else if(e.code==='KeyT') toggleTrace('flat');
-  else if(e.code==='Escape'){ if(S.mode==='tracing') finishTrace(); else cancelCharge('Charge let go safely.'); }
-  else if(/^Digit[1-8]$/.test(e.code)) setType(TYPE_KEYS[+e.code.slice(5)-1],'flat');
+  else if(e.code==='Escape'){ if(S.mode==='confirm') dismissConfirm(); else if(S.mode==='tracing') finishTrace(); else cancelCharge('key'); }
+  else if(/^Digit[1-8]$/.test(e.code)){ var dn=+e.code.slice(5); if(S.mode==='confirm') pickCandidate(dn-1,'flat'); else setType(TYPE_KEYS[dn-1],'flat'); }
   else if(e.code==='KeyQ') setForm('bolt','flat');
   else if(e.code==='KeyW') setForm('area','flat');
   else if(e.code==='KeyE') setForm('column','flat');
@@ -6222,7 +6977,11 @@ function setFlatGaze(clientX,clientY){
     var hr=help.getBoundingClientRect();
     if(clientX>=hr.left&&clientX<=hr.right&&clientY>=hr.top&&clientY<=hr.bottom) return;
   }
-  flatGazeNDC.set((clientX/window.innerWidth)*2-1,-(clientY/window.innerHeight)*2+1);
+  var ndcX=(clientX/window.innerWidth)*2-1;
+  if(HANDS.flat.gathering&&HANDS.flat.palmForm==='arc')
+    HANDS.flat.flatSweepDeg=Math.min(150,
+      HANDS.flat.flatSweepDeg+Math.abs(ndcX-flatGazeNDC.x)*170);
+  flatGazeNDC.set(ndcX,-(clientY/window.innerHeight)*2+1);
   var el=$('gazeReticle');
   el.style.transform='translate('+clientX+'px,'+clientY+'px)';
 }
@@ -6236,22 +6995,32 @@ function tracePlanePoint(e){
   var ray=pointerRay(e).ray, plane=new THREE.Plane(new THREE.Vector3(0,0,1),1.55);
   var p=new THREE.Vector3(); return ray.intersectPlane(plane,p)?p:null;
 }
+var flatTraceDown=false;
 renderer.domElement.addEventListener('pointerdown',function(e){
   audio(); setFlatGaze(e.clientX,e.clientY);
-  if(S.mode==='tracing'){ beginStroke('flat');
-    var p=tracePlanePoint(e); if(p) addStrokePoint(p,[p.x,p.y]); }
+  if(S.mode==='tracing'){ flatTraceDown=true; beginStroke('flat');
+    var p=tracePlanePoint(e); if(p) addStrokePoint(p); }
   else downInfo={x:e.clientX,y:e.clientY,t:performance.now()};
 });
 renderer.domElement.addEventListener('pointermove',function(e){
   parX=(e.clientX/window.innerWidth-0.5)*2; parY=(e.clientY/window.innerHeight-0.5)*2;
-  if(S.mode==='tracing'&&currentStroke&&traceSlot==='flat'){
-    var p=tracePlanePoint(e); if(p) addStrokePoint(p,[p.x,p.y]); }
+  if(S.mode==='tracing'&&flatTraceDown){
+    var p=tracePlanePoint(e); if(!p) return;
+    if(!currentStroke&&traceAutoPaused&&tracePlane&&pauseAnchor2){
+      var proj=projectTracePoint(p);
+      if(Math.hypot(proj.p2[0]-pauseAnchor2[0],proj.p2[1]-pauseAnchor2[1])>0.032)
+        beginStroke('flat');
+    }
+    if(currentStroke&&traceSlot==='flat') addStrokePoint(p);
+  }
 });
 renderer.domElement.addEventListener('pointerup',function(e){
-  if(S.mode==='tracing'&&traceSlot==='flat'){ endStroke(); return; }
+  var wasTraceDown=flatTraceDown; flatTraceDown=false;
+  if(S.mode==='tracing'&&wasTraceDown){ endStroke('lift'); return; }
   if(downInfo&&Math.hypot(e.clientX-downInfo.x,e.clientY-downInfo.y)<8&&
      performance.now()-downInfo.t<500&&!S.inVR){
-    var hits=pointerRay(e).intersectObjects(runeButtons.concat(dummyHitMeshes),false);
+    var hits=pointerRay(e).intersectObjects(runeButtons.concat(dummyHitMeshes),false)
+      .filter(function(hit){return hit.object.visible;});
     if(hits.length){ var o=hits[0].object;
       if(o.userData.isRune) o.userData.activate('flat');
       else if(o.userData.dummy) setTarget(o.userData.dummy.idx); }
@@ -6307,6 +7076,10 @@ var slots={left:makeSlot('left'),right:makeSlot('right')};
 var hoveredRunes=new Set();
 function slotPinchStart(slot){
   tone(1150,0.05,'triangle',0.035);
+  if(S.mode==='confirm'){
+    if(slot.hoverRune){ slot.suppressGather=true; slot.hoverRune.userData.activate(slot); }
+    return;
+  }
   if(S.mode==='tracing'){
     if(slot.hoverRune===utilRunes.trace){ finishTrace(); return; }
     beginStroke(slot); return;
@@ -6450,7 +7223,8 @@ function updateXRInput(frame,dt){
     slot.hoverRune=null; slot.hoverDummy=null;
     if(slot.kind!=='none'){
       raycaster.set(slot.rayOrigin,slot.dir); raycaster.far=6;
-      var hits=raycaster.intersectObjects(runeButtons.concat(dummyHitMeshes),false);
+      var hits=raycaster.intersectObjects(runeButtons.concat(dummyHitMeshes),false)
+        .filter(function(hit){return hit.object.visible;});
       var end=slot.rayOrigin.clone().add(slot.dir.clone().multiplyScalar(3.2));
       if(hits.length){ end=hits[0].point;
         if(hits[0].object.userData.isRune) slot.hoverRune=hits[0].object;
@@ -6467,10 +7241,17 @@ function updateXRInput(frame,dt){
     } else { slot.laser.visible=false; slot.ring.visible=false; }
     if(slot.pinch&&!wasPinch) slotPinchStart(slot);
     if(!slot.pinch&&wasPinch) slotPinchEnd(slot);
+    if(HANDS[side].gathering) recordSweep(HANDS[side],slot.pos);
     if(slot.kind==='controller'){
-      if(slot.squeeze&&!wasSqueeze) cycleForm(slot);
+      if(slot.squeeze&&!wasSqueeze){
+        if(HANDS[side].gathering) cancelGather(HANDS[side],'grip');
+        else cycleForm(slot);
+      }
       if(slot.btnA&&!wasA) cycleType(slot);
-      if(slot.btnB&&!wasB) cycleForm(slot);
+      if(slot.btnB&&!wasB){
+        if(HANDS[side].gathering) cancelGather(HANDS[side],'button');
+        else cycleForm(slot);
+      }
       if(slot.btnStick&&!wasStick) toggleGaze();
     }
     if(slot.kind==='hand'&&slot.metrics){
@@ -6498,16 +7279,14 @@ function updateXRInput(frame,dt){
       if(pose){
         slot.suppressGather=true;
         if(!h.gathering&&!slot.poseHoldOff){
-          if(S.mode!=='tracing') enterTrace(slot);
-          if(S.mode==='tracing'&&traceHand===h&&!currentStroke) beginStroke(slot);
-          if(S.mode==='tracing'&&currentStroke&&traceSlot===slot&&
-             currentStroke.pts2.length>5&&performance.now()-lastStrokeMoveAt>1500){
-            endStroke(); finishTrace(); slot.poseHoldOff=true;
-          }
+          if(S.mode!=='tracing'&&S.mode!=='confirm') enterTrace(slot);
+          if(S.mode==='tracing'&&traceHand===h&&!currentStroke&&!traceAutoPaused)
+            beginStroke(slot);
         }
         slot.pose=true;
       } else {
-        if(slot.pose&&S.mode==='tracing'&&currentStroke&&traceSlot===slot) endStroke();
+        if(slot.pose&&S.mode==='tracing'&&currentStroke&&traceSlot===slot)
+          endStroke('pose-exit');
         slot.pose=false; slot.poseHoldOff=false;
       }
       if(pose||(S.mode==='tracing'&&!(h.gathering&&traceHand!==h))){ /* drawing: skip claw/open/cycle */ }
@@ -6523,6 +7302,17 @@ function updateXRInput(frame,dt){
         if(!slot.cycleLatch){ slot.cycleLatch=true; slot.suppressGather=true; cycleType(slot); }
       }
       if(m.thumbPinky>0.045) slot.cycleLatch=false;
+      /* full fist held a beat while gathering = cancel (95% returned);
+         armed only after the gather is underway so clawing tight to start
+         doesn't self-cancel; never releases, never Ring/Nova */
+      var fist=m.extension<0.070&&m.spread<0.038&&
+        Math.max(m.indexExt,m.middleExt,m.ringExt,m.pinkyExt)<0.085;
+      if(h.gathering&&fist&&performance.now()-h.gatherStartedAt>650){
+        if(!h.fistSince) h.fistSince=performance.now();
+        else if(performance.now()-h.fistSince>380){
+          cancelGather(h,'fist'); slot.suppressGather=true;
+        }
+      }else h.fistSince=0;
       if(h.gathering){
         if(opened) releaseCast(slot);
       } else if(claw&&!slot.suppressGather&&!slot.hoverRune){
@@ -6548,14 +7338,17 @@ function updateXRInput(frame,dt){
   hoveredRunes=nowHover;
   var label=kinds.length?('VR · '+kinds.join(' + ')):'VR · waiting for hands / controllers';
   if(label!==S.inputLabel){ S.inputLabel=label; refreshUI(); }
-  // trace capture from pinching hand/controller
-  if(S.mode==='tracing'&&currentStroke&&traceSlot&&(traceSlot.pinch||traceSlot.pose)){
-    var right=new THREE.Vector3(1,0,0).applyQuaternion(camera.getWorldQuaternion(new THREE.Quaternion()));
-    var up=new THREE.Vector3(0,1,0).applyQuaternion(camera.getWorldQuaternion(new THREE.Quaternion()));
-    var camPos=camera.getWorldPosition(new THREE.Vector3());
-    var drawP=traceSlot.pose?traceSlot.drawPos:traceSlot.pos;
-    var rel=drawP.clone().sub(camPos);
-    addStrokePoint(drawP.clone(),[rel.dot(right),rel.dot(up)]);
+  // trace capture from symbol pose / pinching hand/controller; after a
+  // pause-segmented stroke, moving again starts the accent stroke
+  if(S.mode==='tracing'&&lastTraceSlot&&typeof lastTraceSlot==='object'&&
+     (lastTraceSlot.pose||lastTraceSlot.pinch)){
+    var drawP=lastTraceSlot.pose?lastTraceSlot.drawPos:lastTraceSlot.pos;
+    if(!currentStroke&&traceAutoPaused&&tracePlane&&pauseAnchor2){
+      var proj=projectTracePoint(drawP);
+      if(Math.hypot(proj.p2[0]-pauseAnchor2[0],proj.p2[1]-pauseAnchor2[1])>0.032)
+        beginStroke(lastTraceSlot);
+    }
+    if(currentStroke&&traceSlot===lastTraceSlot) addStrokePoint(drawP.clone());
   }
 }
 
@@ -6810,8 +7603,17 @@ function tick(time,frame){
   try{
     var dt=Math.min(clock.getDelta(),0.05), t=nowSec();
     if(frame&&renderer.xr.isPresenting) updateXRInput(frame,dt);
+    if(S.mode==='tracing'&&currentStroke&&pathLen(currentStroke.pts2)>0.05&&
+       performance.now()-lastStrokeMoveAt>550)
+      endStroke('pause');   // brief pause ends archetype; accent window opens
     if(S.mode==='tracing'&&traceFinalizeAt&&performance.now()>traceFinalizeAt&&!currentStroke)
       finishTrace();
+    updateTraceLive();
+    if(S.mode==='confirm'&&S.confirm&&performance.now()>S.confirm.until){
+      var keepType=TYPES[HANDS[S.confirm.handKey].type].name;
+      dismissConfirm();
+      toast('Kept '+keepType+' — no type change.',1800);
+    }
     // charge mechanics: each gathering hand accumulates continuously;
     // no decay, no backlash — full is only an indicator, release anytime.
     ['left','right','flat'].forEach(function(k){
@@ -6847,8 +7649,8 @@ function tick(time,frame){
       if(p.t<0) continue; p.mesh.visible=true;
       var f=Math.min(1,p.t/p.dur);
       p.mesh.position.lerpVectors(p.from,p.to,f);
-      p.mesh.position.y+=Math.sin(f*Math.PI)*0.25;
-      if(p.kind==='shard') p.mesh.rotation.x+=dt*14;
+      if(p.kind==='arcshard'){ p.mesh.lookAt(p.to); p.mesh.rotateZ(t*16); }
+      else { p.mesh.position.y+=Math.sin(f*Math.PI)*0.25; p.mesh.rotation.x+=dt*14; }
       if(f>=1){ scene.remove(p.mesh); projectiles.splice(i,1); p.onHit(); } }
     // bursts / rings
     for(var j=bursts.length-1;j>=0;j--){ var b=bursts[j]; b.life-=dt;
@@ -6911,8 +7713,13 @@ function tick(time,frame){
       if(performance.now()>bannerUntil) banner.visible=false; }
     for(var q=trailLines.length-1;q>=0;q--){ var tr=trailLines[q];
       if(tr.fadeAt&&performance.now()>tr.fadeAt){
-        tr.line.material.opacity-=dt*1.4;
-        if(tr.line.material.opacity<=0){ scene.remove(tr.line); trailLines.splice(q,1); } } }
+        var faded=true;
+        tr.meshes.forEach(function(m){
+          m.material.opacity-=dt*0.55;
+          if(m.material.opacity>0) faded=false;
+        });
+        if(faded){ tr.meshes.forEach(function(m){scene.remove(m);});
+          trailLines.splice(q,1); } } }
     // flat camera
     if(!S.inVR){
       camera.lookAt(parX*0.7,1.22-parY*0.35,-4.3);
@@ -6956,12 +7763,25 @@ window.__castingTest={
       gaze:{enabled:S.gazeEnabled,dummy:S.gazeDummy!=null?dummies[S.gazeDummy].name:null,
         point:S.gazePoint?{x:+S.gazePoint.x.toFixed(2),z:+S.gazePoint.z.toFixed(2)}:null,
         blocked:S.gazeBlocked,label:gazeLabel()},
-      lastCast:S.lastCast,
+      lastCast:S.lastCast,manaPool:S.manaPool,lastCancel:S.lastCancel,
+      traceStatus:S.traceStatus,
+      confirm:S.confirm?{handKey:S.confirm.handKey,
+        candidates:S.confirm.candidates.map(function(c){
+          return {kind:c.kind,key:c.key,score:+c.score.toFixed(3)};})}:null,
       vrDiag:{secure:vrDiag.secure,protocol:vrDiag.protocol,origin:vrDiag.origin,xr:vrDiag.xr,embedded:vrDiag.embedded,permission:vrDiag.permission,
         vr:vrDiag.vr,ar:vrDiag.ar,lastAttempt:vrDiag.lastAttempt,policyBlocked:vrPolicyBlocked},
       vrStatus:vrStatusEl.textContent}; },
   setType:setType,setForm:setForm,setTarget:setTarget,cycleType:cycleType,cycleForm:cycleForm,
   startGather:startGather,releaseCast:releaseCast,cancelCharge:cancelCharge,
+  cancelGather:function(handKey){return cancelGather(HANDS[handKey]||HANDS.flat,'test');},
+  pickCandidate:pickCandidate,currentSweep:function(handKey){
+    var s=currentSweep(HANDS[handKey]||HANDS.flat);
+    return {width:Math.round(s.width),center:Math.round(s.center),measured:Math.round(s.measured||0)};},
+  setSweep:function(handKey,deg,center){
+    var h=HANDS[handKey]||HANDS.flat, t=nowSec();
+    if(h.key==='flat'){ h.flatSweepDeg=deg; return; }
+    h.sweepSamples=[{t:t-0.5,ang:(center||0)-deg/2},{t:t-0.25,ang:center||0},
+                    {t:t,ang:(center||0)+deg/2}]; },
   resetAll:resetAll,enterTrace:enterTrace,finishTrace:finishTrace,
   classifyPalm:function(nx,ny,nz,handY,headY){
     return classifyPalm(new THREE.Vector3(nx,ny,nz).normalize(),handY,headY); },
@@ -6969,15 +7789,18 @@ window.__castingTest={
   primeCast:function(handKey,type,form,charge){
     var h=HANDS[handKey]||HANDS.flat;
     h.type=type; h.palmForm=form; h.form=form; h.gathering=true; h.charge=charge;
-    h.flick=1; h.flickAt=nowSec(); S.activeHand=h.key; syncMode(); refreshUI(); },
+    h.flick=1; h.flickAt=nowSec(); h.gatherStartedAt=performance.now()-1000;
+    h.sweepSamples=[]; h.flatSweepDeg=0;
+    S.activeHand=h.key; syncMode(); refreshUI(); },
   toggleGaze:toggleGaze,
   setGazeEnabled:function(v){ if(!!v!==S.gazeEnabled) toggleGaze(); },
   setGazeNDC:function(x,y){ flatGazeNDC.set(x,y); },
   recognize:function(strokes){return recognizeStrokes(strokes);},
+  decide:function(strokes){return decideRecognition(recognizeStrokes(strokes));},
   traceStroke:function(pts2){ if(S.mode!=='tracing') enterTrace('flat');
     beginStroke('flat');
-    pts2.forEach(function(p){ addStrokePoint(new THREE.Vector3(p[0],p[1],-1.55),p); });
-    endStroke(); }
+    pts2.forEach(function(p){ addStrokePoint(new THREE.Vector3(p[0],p[1],-1.55)); });
+    endStroke('test'); }
 };
 })();
 </script>
