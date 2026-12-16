@@ -167,7 +167,7 @@
     <li><b>2 · Gather:</b> bring your <b>fingertips close to touching</b> in a closed claw and hold them there — mana gathers continuously at that hand. There is no decay and no backlash: full charge (flashing orb) is only an indicator, never a gate, and you may sit at full safely.</li>
     <li><b>3 · Release at ANY amount:</b> <b>open / extend your fingers</b> and whatever you have gathered casts immediately — a tiny quick spell or a full one. Power, radius, effect duration and shard count scale with the amount. No thrust is needed. Close the claw again straight away to gather the next spell; there is no cooldown.</li>
     <li><b>Palm orientation at release = form</b> (predicted form is shown in the HUD while you gather): <b>palm facing the target + open fully = Shard/Bolt</b> projectile · <b>palm down + fingers opening down = Area</b> on the ground under the enemies · <b>palm up + fingers opening = rising Column</b> · <b>palm to the side + open your fingers while sweeping the hand horizontally = Arc</b>, a fan of individual horizontal shards side by side across the angle you sweep (up to ~150° in front of you; a wider/faster sweep spreads the shards wider, a short sweep concentrates them; shard count and damage scale with charge; HUD shows live sweep width while gathering) · <b>hand above your head, palm to the sky + fingers opening = Rain</b>, a top-down rain over the target area (radius/duration scale with charge; Water rain wets, Fire rain burns, Frost hail slows). Palm-up at normal height is still the rising Column — Rain is palm-to-sky <i>overhead</i> · <b>palm to your chest + fingers opening toward you = Ring/Nova</b>, energy emits from your center and explodes outward in an expanding ring (radius/damage scale with charge).</li>
-    <li><b>Symbol-drawing pose</b> (type-change gesture): <b>thumb out, pointer + middle fingers extended and close together, ring + pinky closed</b> — a light appears at those fingertips; move your hand to draw the symbol in the air, leaving a glowing ribbon about as thick as the fingertip orb, with a marker where you started. Draw the <b>archetype shape first</b> (△/▽ elemental · ☆ ethereal · ○ cosmic · □ order), then <b>pause briefly or drop the pose</b> to end that stroke, then draw the <b>accent stroke</b> (bar / dot / wave / bolt / arc…) in the same pose or by re-forming it — you have a couple of seconds. The HUD shows the live best match and confidence while you draw, and the top 3 candidates with scores when you finish. If confidence is low it will <b>not</b> silently pick a wrong type: it shows the candidates and you pinch one (or a type rune) to confirm; your previous type stays until you choose. The pose never gathers or releases. Flat/controller equivalent: Trace a shape button / T key, drag the symbol, lift between strokes; rune panels are always the fallback.</li>
+    <li><b>Symbol-drawing pose</b> (type-change gesture): <b>thumb out, pointer + middle fingers extended and close together, ring + pinky closed</b> — a light appears at those fingertips; move your hand to draw the symbol in the air, leaving a glowing ribbon about as thick as the fingertip orb, with a marker where you started. Draw the <b>archetype shape first</b> (△/▽ elemental · ☆ ethereal · ○ cosmic · □ order), then <b>pause briefly (still holding the pose)</b> to end that stroke, then draw the <b>accent stroke</b> (bar / dot / wave / bolt / arc…) — you have about <b>1.2 seconds</b> to start it. Recognition runs live while you draw: the HUD shows the best match and confidence mid-stroke, a confidently recognized accent finishes the symbol <b>immediately</b> (no waiting out the window), and <b>dropping the pose finishes it too</b> — a plain archetype accepts within about half a second of pose-exit unless you re-form the pose to add the accent. Top 3 candidates with scores show when you finish. <b>Clear an incomplete symbol instantly: close the drawing hand into a fist</b> (or pinch the <b>Clear symbol</b> rune; flat: <b>Esc</b> or the Clear symbol button) — the trail wipes, your selected type stays, and any mana gathered in the other hand is untouched. Fist while <i>gathering</i> still cancels that cast instead. If confidence is low it will <b>not</b> silently pick a wrong type: it shows the candidates and you pinch one (or a type rune) to confirm; your previous type stays until you choose. The pose never gathers or releases. Flat/controller equivalent: Trace a shape button / T key, drag the symbol, lift between strokes (lifting after a confident accent accepts at once; Esc clears); rune panels are always the fallback.</li>
     <li><b>Trace symbols</b>: archetype shape first, then an accent stroke — ▽+wave Water, △ Fire, ▽ Frost, ▽+bar Nature, △+bar Air, △+bolt Lightning, ▽+dot Acid; ☆ Spirit, ☆+dot Disease, ☆+drop/small circle Blood, ☆+arc Shadow, ☆+wave Dream, ☆+X Death; ○+dot Light, ○+slash Time, ○+down-line Gravity, ○+☆ Arcane, ○+inner ○ Space; □ Protection, □+wide bar Metal, □+short line Force, □+wave Sound, □+cross Seal. Overlapping triangles = Aether, raw mana. Plain zigzag / circle / vertical line / arc pick Bolt / Area / Column / Arc (Rain is overhead palm-to-sky and Ring is palm-to-chest, or their runes/buttons). Rune panels always work if a trace isn't recognized.</li>
   </ol>
   <p><b>Accent legend</b> (planetary glyph grammar): dot = source/light · crescent = shadow/dream · cross = matter/seal · arrow = force/direction · bar = bound/stable · bolt = discharge · rays = radiance/holy · X = death/negation · drop = blood · eye/centre circle = spirit. Historical basis: alchemy triangles, planetary glyph accents, Platonic solids, tattva/godai shapes, pentagram spirit/matter, wuxing blending cycles.</p>
@@ -175,7 +175,7 @@
   <li><b>Head-gaze targeting (Quest 3 has no eye-tracking hardware — this is head direction):</b> a subtle center reticle shows where your head is looking. The dummy under the reticle is highlighted and a marker sits at the gaze point on the ground. While you gather, the predicted form + target preview follow your gaze live until release: <b>Area / Rain / Column</b> show a radius ring centered on the gaze ground point, scaling with charge; <b>Shard/Bolt</b> aim-assists toward the gazed dummy; <b>Arc</b> centers on your gaze direction; <b>Ring</b> stays centered on you. Release uses the current gaze target/point, so look at the cluster, gather Water, open palm-down to wet them, then look again and bolt Lightning into them. Toggle it off with the <b>Gaze</b> rune (bottom panel), a controller thumbstick click, the flat <b>Gaze</b> button, or <b>G</b> — off falls back to pinch/click dummy targeting.</li>
   <p><b>In VR:</b> floating rune panels sit left (types, badges show L/R hand selections) and right (orientation forms); pinch while pointing at a rune to select it for that hand. Claw fingertips together to gather, open fingers to release. Both hands gather independently, so you can hold Water in one and Lightning in the other. Controllers mirror it: hold trigger to gather, release trigger to cast at any charge, squeeze or B/Y cycles orientation form (Bolt/Area/Column/Arc/Rain/Ring) — or cancels the gather while gathering — A/X cycles mana type, thumbstick click toggles head-gaze targeting. For Arc on controllers, sweep the controller sideways while releasing the trigger. No walking needed — seated or standing.</p>
   <p><b>On Quest:</b> WebXR needs a <b>secure (HTTPS) page running top-level</b> in the Quest Browser. A wrapper frame (e.g. muse.ai around this page) can withhold XR permission, and a <b>downloaded HTML file opened from storage (file://) may never show the hand-tracking permission prompt at all</b> — the session request is refused by the file origin before any prompt. If Enter VR fails, a large red banner stays on screen with the exact diagnosis: secure context, protocol/origin, navigator.xr, the isSessionSupported('immersive-vr') result, and the exact requestSession error from both attempts (first with hand-tracking/local-floor/bounded-floor as optional features, then a bare retry with no features). Recovery: open the <b>HTTPS-hosted copy directly / top-level in the Quest Browser address bar</b>, tap the gold <b>Enter VR</b> button, allow hand tracking, and put the controllers down. There is no Save/Open step on this page — a screen asking about experiencing something in MR, offering Save or Open, or saying it will open within 10 minutes is Meta's send-to-headset queue, before this page has loaded.</p>
-  <p>Flat mirror: the <b>mouse pointer is the gaze reticle</b> — move it over the yard to aim (it locks cyan on a dummy; the ground marker + preview ring follow it). Pick a type chip + orientation chip (Bolt palm-forward · Area palm-down · Column palm-up · Arc palm-side · Rain overhead palm-to-sky · Ring palm-to-chest), then <b>hold Gather (or Space) and let go to cast at any charge</b> — while holding Space you can keep moving the mouse to aim; the reticle freezes while the pointer is over the panels so button presses don't steal your aim. Keys: Q/W/E/R/Y/U = Bolt/Area/Column/Arc/Rain/Ring · hold Space gather, release Space to cast · C cycle mana (while gathering: C cancels, 95% returned) · G toggle gaze · F release now · T trace · Esc cancel. Flat Arc: pick the Arc chip, hold Gather, drag the mouse sideways to sweep (or release for a fixed fan scaled by charge). With gaze off, click a dummy to target it.</p>
+  <p>Flat mirror: the <b>mouse pointer is the gaze reticle</b> — move it over the yard to aim (it locks cyan on a dummy; the ground marker + preview ring follow it). Pick a type chip + orientation chip (Bolt palm-forward · Area palm-down · Column palm-up · Arc palm-side · Rain overhead palm-to-sky · Ring palm-to-chest), then <b>hold Gather (or Space) and let go to cast at any charge</b> — while holding Space you can keep moving the mouse to aim; the reticle freezes while the pointer is over the panels so button presses don't steal your aim. Keys: Q/W/E/R/Y/U = Bolt/Area/Column/Arc/Rain/Ring · hold Space gather, release Space to cast · C cycle mana (while gathering: C cancels, 95% returned) · G toggle gaze · F release now · T trace / finish trace · Esc clears an in-progress symbol (while gathering: cancels the charge). Flat Arc: pick the Arc chip, hold Gather, drag the mouse sideways to sweep (or release for a fixed fan scaled by charge). With gaze off, click a dummy to target it.</p>
 </div>
 
 <div id="toast"></div>
@@ -196,13 +196,14 @@
   </div>
   <div class="row">
     <button class="util" id="traceBtn" type="button">Trace a shape</button>
+    <button class="util" id="clearBtn" type="button" disabled>Clear symbol</button>
     <button class="util" id="cancelBtn" type="button" disabled>Cancel charge</button>
     <button class="util" id="resetBtn" type="button">Reset dummies</button>
     <button class="util" id="gazeBtn" type="button">Gaze: On</button>
     <button class="util" id="deckToggle" type="button">Hide runes</button>
   </div>
 </div>
-<div id="version">v1.1 · Dec 16, 2026</div>
+<div id="version">v1.2 · Dec 16, 2026</div>
 <div id="errBox"></div>
 
 <script>
@@ -4968,7 +4969,7 @@ var S = {
   inputLabel:'Flat preview · mouse / touch', inVR:false,
   traceReturn:'idle', lastRecognized:'', message:'',
   gazeEnabled:true, gazeDummy:null, gazePoint:null, gazeDir:null, gazeBlocked:false,
-  lastCast:null, manaPool:0, lastCancel:null, traceStatus:'', confirm:null
+  lastCast:null, manaPool:0, lastCancel:null, traceStatus:'', confirm:null, lastClear:null
 };
 function handOf(x){
   if(!x) return HANDS.flat;
@@ -5285,22 +5286,23 @@ var typeRunes={}, formRunes={}, utilRunes={};
     b.position.set(0,0.68-i*0.27,0); fp.add(b); formRunes[k]=b;
   });
   // utility, bottom center
-  var up=panelBacking(1.88,0.3,'');
+  var up=panelBacking(2.02,0.3,'');
   up.position.set(0,0.44,-2.0); up.rotation.x=-0.32; world.add(up);
-  [['trace','Trace shape'],['release','Release ✦'],['cancel','Cancel'],['reset','Reset'],['gaze','Gaze']].forEach(function(u,i){
-    var b=makeRune(0.35,0.24,function(ctx,w,h,hover){
-      var active=(u[0]==='trace'&&S.mode==='tracing')||(u[0]==='gaze'&&S.gazeEnabled)||(u[0]==='cancel'&&anyGathering());
-      runeBg(ctx,w,h,hover,active);
+  [['trace','Trace shape'],['clear','Clear symbol'],['release','Release ✦'],['cancel','Cancel'],['reset','Reset'],['gaze','Gaze']].forEach(function(u,i){
+    var b=makeRune(0.31,0.24,function(ctx,w,h,hover){
+      var active=(u[0]==='trace'&&S.mode==='tracing')||(u[0]==='clear'&&(S.mode==='tracing'||S.mode==='confirm'))||(u[0]==='gaze'&&S.gazeEnabled)||(u[0]==='cancel'&&anyGathering());
+      runeBg(ctx,w,h,hover,active,u[0]==='clear'?'#ff9a7a':null);
       ctx.fillStyle='#fff'; ctx.font='800 34px Inter, sans-serif'; ctx.textAlign='center';
       ctx.fillText(u[0]==='trace'&&S.mode==='tracing'?'Finish trace':(u[0]==='gaze'?('Gaze '+(S.gazeEnabled?'On':'Off')):(u[0]==='cancel'?'Cancel ✕':u[1])),w/2,h/2+12);
     },function(slot){
       if(u[0]==='trace') toggleTrace(slot);
+      else if(u[0]==='clear') clearTrace('rune');
       else if(u[0]==='release') releaseCast(slot);
       else if(u[0]==='cancel') cancelCharge('rune',slot);
       else if(u[0]==='gaze') toggleGaze();
       else resetAll();
     });
-    b.position.set(-0.75+i*0.375,0,0); up.add(b); utilRunes[u[0]]=b;
+    b.position.set(-0.825+i*0.33,0,0); up.add(b); utilRunes[u[0]]=b;
   });
 })();
 /* candidate confirm runes: shown only when a trace is low-confidence;
@@ -5353,7 +5355,7 @@ function handLine(h,label){
 }
 function stepText(){
   if(S.mode==='confirm'&&S.confirm) return 'Not sure — pinch a candidate: '+candidateSummary(S.confirm.candidates)+' · or Keep previous ('+TYPES[HANDS[S.confirm.handKey].type].name+' stays).';
-  if(S.mode==='tracing') return S.traceStatus||'Drawing a mana symbol — archetype shape first (△/▽ · ☆ · ○ · □), pause or drop the pose, then accent stroke (bar/dot/wave/bolt).';
+  if(S.mode==='tracing') return S.traceStatus||'Drawing a mana symbol — Fist = clear symbol · archetype first (△/▽ · ☆ · ○ · □), pause, then accent; drop pose to finish.';
   var g=[];
   if(HANDS.left.gathering) g.push('Left '+TYPES[HANDS.left.type].name+' '+Math.round(HANDS.left.charge)+' → '+FORMS[HANDS.left.palmForm].short);
   if(HANDS.right.gathering) g.push('Right '+TYPES[HANDS.right.type].name+' '+Math.round(HANDS.right.charge)+' → '+FORMS[HANDS.right.palmForm].short);
@@ -6549,7 +6551,10 @@ function recognizeStrokes(strokes){
 function decideRecognition(r){
   if(!r||!r.key) return {action:'reject',candidates:r?r.candidates:[]};
   var margin=r.margin!=null?r.margin:1;
-  if(r.score>=0.67&&margin>=0.08) return {action:'accept',best:r,candidates:r.candidates};
+  /* high absolute score accepts even with a thinner margin (v1.2 speed:
+     a clean accent at 80%+ shouldn't stall into the confirm pinch) */
+  if((r.score>=0.67&&margin>=0.08)||(r.score>=0.78&&margin>=0.04))
+    return {action:'accept',best:r,candidates:r.candidates};
   if(r.score>=0.42) return {action:'confirm',best:r,candidates:r.candidates};
   return {action:'reject',best:r,candidates:r.candidates};
 }
@@ -6568,9 +6573,14 @@ function candidateSummary(cands){
     return (i+1)+' '+c.label.replace(/ form.*/,'')+' '+Math.round(c.score*100)+'%';
   }).join(' · ');
 }
+/* v1.2 timing: live recognition every 60ms mid-stroke; a confident accent
+   finishes at once; plain archetype gets a 1.2s accent window after a pause
+   (or ~0.48s grace after pose-exit, cancelled by re-forming the pose). */
+var TRACE_LIVE_MS=60, TRACE_PAUSE_MS=380, TRACE_ACCENT_MS=1200,
+    TRACE_POSE_EXIT_MS=480, TRACE_LOWCONF_MS=550, FIST_CLEAR_MS=120;
 function traceStatusText(r){
-  if(!r||!r.key) return '✎ Drawing… archetype first: △/▽ elemental · ☆ ethereal · ○ cosmic · □ order';
-  var s='✎ '+(r.archetype?r.archetype+' → ':'')+r.label+' '+Math.round(r.score*100)+'%';
+  if(!r||!r.key) return '✎ Fist = clear symbol · drawing… archetype first: △/▽ · ☆ · ○ · □';
+  var s='✎ Fist = clear symbol · '+(r.archetype?r.archetype+' → ':'')+r.label+' '+Math.round(r.score*100)+'%';
   if(r.candidates&&r.candidates.length>1)
     s+=' · alt '+r.candidates[1].label.replace(/ form.*/,'')+' '+Math.round(r.candidates[1].score*100)+'%';
   if(r.hint) s+=' · '+r.hint;
@@ -6587,8 +6597,8 @@ function enterTrace(slot){
   traceHand=h; S.activeHand=h.key; S.mode='tracing';
   traceStrokes=[]; currentStroke=null; traceFinalizeAt=0; tracePlane=null;
   traceAutoPaused=false; pauseAnchor2=null; clearTrails();
-  S.traceStatus='✎ Draw archetype shape for '+(h.key==='flat'?'flat':h.key+' hand')+
-    ': △/▽ · ☆ · ○ · □ — pause, then accent stroke';
+  S.traceStatus='✎ Fist = clear symbol · draw archetype for '+(h.key==='flat'?'flat (Esc clears)':h.key+' hand')+
+    ': △/▽ · ☆ · ○ · □ — pause, then accent; drop pose to finish';
   toast(S.traceStatus,3000);
   tone(880,0.1,'triangle',0.05); redrawRunes(); refreshUI();
 }
@@ -6709,7 +6719,7 @@ function strokesForRecognition(includeCurrent){
 function updateTraceLive(){
   if(S.mode!=='tracing') return;
   var now=performance.now();
-  if(now-traceLiveAt<170) return;
+  if(now-traceLiveAt<TRACE_LIVE_MS) return;
   traceLiveAt=now;
   var strokes=strokesForRecognition(true);
   if(!strokes.length) return;
@@ -6728,15 +6738,55 @@ function endStroke(reason){
   }
   if(traceStrokes.length){
     var r=recognizeStrokes(traceStrokes);
-    /* archetype alone (or accent alone) may still gain a stroke: longer
-       window. A complete symbol finalizes quickly. */
-    var wait=(!r||!r.key||r.pending)?2400:950;
+    var decision=decideRecognition(r);
+    /* Accent confidently recognized (complete symbol): finish NOW — the
+       type is selected the moment the stroke ends, no window to wait out. */
+    if(r&&r.key&&!r.pending&&decision.action==='accept'){ finishTrace(); return; }
+    var wait;
+    if(reason==='pose-exit'){
+      /* Dropping the pose = "I'm done": short grace only, so re-forming the
+         pose (or fisting to clear) can still intervene; otherwise the plain
+         archetype / low-confidence result is decided within ~0.5s. */
+      wait=TRACE_POSE_EXIT_MS;
+    }else if(!r||!r.key||r.pending){
+      wait=TRACE_ACCENT_MS;   // archetype alone: 1.2s to start the accent
+    }else{
+      wait=TRACE_LOWCONF_MS;  // accent present but unsure: brief chance to add a stroke, then candidates
+    }
     traceFinalizeAt=performance.now()+wait;
     S.traceStatus=traceStatusText(r)+
-      (wait>1500?' · add accent or wait…':' · finishing…');
+      ((r&&r.pending)?' · add accent…':' · finishing…');
     if(r&&r.key) tone(760,0.06,'triangle',0.03);
   }
   refreshUI();
+}
+/* Clear an incomplete symbol instantly: wipes strokes + trail, exits trace
+   mode, keeps the selected type, and never touches gathered mana (the other
+   hand may be holding a charge). Fist while drawing, Clear rune/button, or
+   flat Esc. In confirm mode it dismisses the candidates, keeping the type. */
+function clearTrace(source){
+  if(S.mode==='confirm'&&S.confirm){
+    var keep=TYPES[HANDS[S.confirm.handKey].type].name;
+    dismissConfirm();
+    S.lastClear={at:performance.now(),source:source||''};
+    toast('✕ Symbol cleared — '+keep+' kept, no type change.',1600);
+    tone(320,0.16,'sine',0.05,190); redrawRunes(); refreshUI();
+    return true;
+  }
+  if(S.mode!=='tracing') return false;
+  var h=traceHand;
+  traceStrokes=[]; currentStroke=null; traceSlot=null; traceFinalizeAt=0;
+  traceAutoPaused=false; pauseAnchor2=null; tracePlane=null; traceHand=null;
+  clearTrails();                       // trail vanishes now, no fade wait
+  if(lastTraceSlot&&typeof lastTraceSlot==='object'&&lastTraceSlot.pose)
+    lastTraceSlot.poseHoldOff=true;    // still-held pose won't restart a symbol
+  S.mode='idle'; S.traceStatus=''; syncMode();
+  S.lastClear={at:performance.now(),source:source||''};
+  toast('✕ Symbol cleared — '+(h?TYPES[h.type].name+' kept':'no type change')+
+    (anyGathering()?' · gathered mana untouched':''),1600);
+  tone(320,0.16,'sine',0.05,190);
+  redrawRunes(); refreshUI();
+  return true;
 }
 function finishTrace(){
   if(S.mode!=='tracing') return;
@@ -6864,7 +6914,7 @@ FORM_KEYS.forEach(function(k){
 function flatStepText(){
   var h=HANDS.flat;
   if(S.mode==='confirm'&&S.confirm) return 'Not sure — tap a candidate: '+candidateSummary(S.confirm.candidates)+' · or Keep previous.';
-  if(S.mode==='tracing') return S.traceStatus||'Tracing a mana symbol — drag archetype shape, lift, then accent stroke: △ elemental · ☆ ethereal · ○ cosmic · □ order. Tap Finish trace when done.';
+  if(S.mode==='tracing') return S.traceStatus||'Tracing a mana symbol — Esc = clear symbol · drag archetype shape, lift, then accent stroke: △ elemental · ☆ ethereal · ○ cosmic · □ order. Tap Finish trace when done.';
   if(h.gathering) return 'Gathering '+TYPES[h.type].name+' — '+Math.round(h.charge)+' → '+FORMS[h.palmForm].name+' ('+FORMS[h.palmForm].palm+') @ '+gazeLabel()+'. Let go of Gather to release at ANY amount'+(h.charge>=100?' — FULL, release whenever':'')+(S.gazeEnabled?'. Move the mouse reticle to aim — preview follows.':'');
   return 'Choose mana + palm orientation first, then hold Gather and let go to cast at any charge (Esc/C while gathering cancels, 95% returned). '+(S.gazeEnabled?'Mouse reticle = gaze: aim at a dummy or ground point ('+gazeLabel()+'). ':'Gaze off: click a dummy to target it. ')+'Quick Water Area, then bigger Lightning Bolt: Wet targets take +60% from Lightning.';
 }
@@ -6896,6 +6946,7 @@ function refreshUI(){
   $('castBtn').disabled=!(fh.gathering&&fh.charge>=MIN_CAST);
   $('cancelBtn').disabled=!anyGathering();
   $('traceBtn').textContent=S.mode==='tracing'?'Finish trace':'Trace a shape';
+  $('clearBtn').disabled=!(S.mode==='tracing'||S.mode==='confirm');
   refreshChargeBar();
 }
 function refreshChargeBar(){
@@ -6936,6 +6987,7 @@ holdButton($('drawBtn'),function(){startGather('flat');},function(){releaseCast(
 $('gatherBtn').addEventListener('click',function(){audio();cycleType('flat');});
 $('castBtn').addEventListener('click',function(){audio();releaseCast('flat');});
 $('traceBtn').addEventListener('click',function(){audio();toggleTrace('flat');});
+$('clearBtn').addEventListener('click',function(){audio();clearTrace('button');});
 $('cancelBtn').addEventListener('click',function(){cancelCharge('button');});
 $('resetBtn').addEventListener('click',function(){audio();resetAll();});
 $('gazeBtn').addEventListener('click',function(){audio();toggleGaze();});
@@ -6950,7 +7002,7 @@ window.addEventListener('keydown',function(e){
   else if(e.code==='KeyG') toggleGaze();
   else if(e.code==='KeyF'||e.code==='Enter') releaseCast('flat');
   else if(e.code==='KeyT') toggleTrace('flat');
-  else if(e.code==='Escape'){ if(S.mode==='confirm') dismissConfirm(); else if(S.mode==='tracing') finishTrace(); else cancelCharge('key'); }
+  else if(e.code==='Escape'){ if(S.mode==='confirm'||S.mode==='tracing') clearTrace('key'); else cancelCharge('key'); }
   else if(/^Digit[1-8]$/.test(e.code)){ var dn=+e.code.slice(5); if(S.mode==='confirm') pickCandidate(dn-1,'flat'); else setType(TYPE_KEYS[dn-1],'flat'); }
   else if(e.code==='KeyQ') setForm('bolt','flat');
   else if(e.code==='KeyW') setForm('area','flat');
@@ -7082,6 +7134,7 @@ function slotPinchStart(slot){
   }
   if(S.mode==='tracing'){
     if(slot.hoverRune===utilRunes.trace){ finishTrace(); return; }
+    if(slot.hoverRune===utilRunes.clear){ clearTrace('rune'); return; }
     beginStroke(slot); return;
   }
   if(slot.hoverRune){ slot.suppressGather=true; slot.hoverRune.userData.activate(slot); return; }
@@ -7276,6 +7329,22 @@ function updateXRInput(frame,dt){
       slot.drawPos.copy(m.drawPos);
       slot.drawLight.visible=pose;
       if(pose) slot.drawLight.position.copy(m.drawPos);
+      /* Fist while drawing = clear the incomplete symbol instantly (no type
+         change, gathered mana in the other hand untouched). Only the trace
+         hand (or the confirm hand) clears this way — a fist on a gathering
+         hand still cancels that gather below. Short hold beats tracking
+         glitches; it lands inside the pose-exit grace window. */
+      var fistDraw=m.extension<0.070&&m.spread<0.038&&
+        Math.max(m.indexExt,m.middleExt,m.ringExt,m.pinkyExt)<0.085;
+      var fistClears=(S.mode==='tracing'&&traceHand===h)||
+        (S.mode==='confirm'&&S.confirm&&S.confirm.handKey===h.key);
+      if(fistClears&&fistDraw&&!h.gathering){
+        if(!slot.fistClearSince) slot.fistClearSince=performance.now();
+        else if(performance.now()-slot.fistClearSince>FIST_CLEAR_MS){
+          slot.fistClearSince=0; slot.pose=false; slot.suppressGather=true;
+          clearTrace('fist');
+        }
+      }else slot.fistClearSince=0;
       if(pose){
         slot.suppressGather=true;
         if(!h.gathering&&!slot.poseHoldOff){
@@ -7285,8 +7354,15 @@ function updateXRInput(frame,dt){
         }
         slot.pose=true;
       } else {
-        if(slot.pose&&S.mode==='tracing'&&currentStroke&&traceSlot===slot)
-          endStroke('pose-exit');
+        if(slot.pose&&S.mode==='tracing'&&traceHand===h){
+          if(currentStroke&&traceSlot===slot) endStroke('pose-exit');
+          else if(traceStrokes.length&&traceFinalizeAt){
+            /* pose dropped after a pause-segmented archetype: don't wait out
+               the full accent window — decide within the grace period unless
+               the pose re-forms (beginStroke cancels the timer) or a fist clears */
+            traceFinalizeAt=Math.min(traceFinalizeAt,performance.now()+TRACE_POSE_EXIT_MS);
+          }
+        }
         slot.pose=false; slot.poseHoldOff=false;
       }
       if(pose||(S.mode==='tracing'&&!(h.gathering&&traceHand!==h))){ /* drawing: skip claw/open/cycle */ }
@@ -7604,7 +7680,7 @@ function tick(time,frame){
     var dt=Math.min(clock.getDelta(),0.05), t=nowSec();
     if(frame&&renderer.xr.isPresenting) updateXRInput(frame,dt);
     if(S.mode==='tracing'&&currentStroke&&pathLen(currentStroke.pts2)>0.05&&
-       performance.now()-lastStrokeMoveAt>550)
+       performance.now()-lastStrokeMoveAt>TRACE_PAUSE_MS)
       endStroke('pause');   // brief pause ends archetype; accent window opens
     if(S.mode==='tracing'&&traceFinalizeAt&&performance.now()>traceFinalizeAt&&!currentStroke)
       finishTrace();
@@ -7763,7 +7839,10 @@ window.__castingTest={
       gaze:{enabled:S.gazeEnabled,dummy:S.gazeDummy!=null?dummies[S.gazeDummy].name:null,
         point:S.gazePoint?{x:+S.gazePoint.x.toFixed(2),z:+S.gazePoint.z.toFixed(2)}:null,
         blocked:S.gazeBlocked,label:gazeLabel()},
-      lastCast:S.lastCast,manaPool:S.manaPool,lastCancel:S.lastCancel,
+      lastCast:S.lastCast,manaPool:S.manaPool,lastCancel:S.lastCancel,lastClear:S.lastClear,
+      trace:{strokes:traceStrokes.length,current:!!currentStroke,
+        hand:traceHand?traceHand.key:null,
+        finalizeInMs:traceFinalizeAt?Math.max(0,Math.round(traceFinalizeAt-performance.now())):null},
       traceStatus:S.traceStatus,
       confirm:S.confirm?{handKey:S.confirm.handKey,
         candidates:S.confirm.candidates.map(function(c){
@@ -7782,7 +7861,7 @@ window.__castingTest={
     if(h.key==='flat'){ h.flatSweepDeg=deg; return; }
     h.sweepSamples=[{t:t-0.5,ang:(center||0)-deg/2},{t:t-0.25,ang:center||0},
                     {t:t,ang:(center||0)+deg/2}]; },
-  resetAll:resetAll,enterTrace:enterTrace,finishTrace:finishTrace,
+  resetAll:resetAll,enterTrace:enterTrace,finishTrace:finishTrace,clearTrace:clearTrace,
   classifyPalm:function(nx,ny,nz,handY,headY){
     return classifyPalm(new THREE.Vector3(nx,ny,nz).normalize(),handY,headY); },
   /* set a hand gathering at an exact charge, then releaseCast(hand) casts it */
