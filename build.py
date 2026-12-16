@@ -44,6 +44,15 @@ def build():
         shutil.copytree(img_src, img_dst)
         print(f"Copied img/")
 
+    # Copy casting test directory if present
+    casting_src = os.path.join(SRC_DIR, "casting")
+    casting_dst = os.path.join(DIST_DIR, "casting")
+    if os.path.exists(casting_src):
+        if os.path.exists(casting_dst):
+            shutil.rmtree(casting_dst)
+        shutil.copytree(casting_src, casting_dst)
+        print(f"Copied casting/")
+
 
 if __name__ == "__main__":
     build()

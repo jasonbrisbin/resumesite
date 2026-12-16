@@ -4,6 +4,15 @@
       "route": "/recipes",
       "redirect": "https://muse.ai/s/recipe-collection-xpc6d5xaxg6xr7xh/1mcgTUFSffugYpl0VIyL7-juqOaH5NmYwDXupFRTKrY",
       "statusCode": 301
+    },
+    {
+      "route": "/casting/*",
+      "headers": {
+        "Permissions-Policy": "xr-spatial-tracking=(self)"
+      }
     }
-  ]
+  ],
+  "globalHeaders": {
+    "Permissions-Policy": "xr-spatial-tracking=(self)"
+  }
 }
