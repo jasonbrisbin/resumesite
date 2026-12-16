@@ -164,18 +164,19 @@
   <h2>Casting — Emberfall Vale test</h2>
   <ol>
     <li><b>1 · Choose mana BEFORE gathering (each hand separately):</b> pinch a type rune with that hand, trace its symbol, or tap <b>thumb-tip to pinky-tip</b> with the other fingers extended to cycle quick types (Water → Lightning → Fire → Frost → Nature → Air → Light → Gravity → Arcane → Shadow). Types are grouped by archetype — Elemental △ (Water, Fire, Frost, Nature, Air, Lightning, Acid), Ethereal ☆ (Spirit, Disease, Blood, Shadow, Death, Dream), Cosmic ○ (Light, Time, Gravity, Arcane, Space), Order □ (Sound, Metal, Seal, Force, Protection). The chosen type is <b>locked</b> for that gather and shown by the orb colour + HUD (left hand starts on Water, right on Lightning). <b>Water leaves targets Wet; Lightning hitting a Wet target deals +60% and chains harder</b> — so a quick small Water area cast, then a bigger Lightning bolt, stacks.</li>
-    <li><b>2 · Gather:</b> bring your <b>fingertips close to touching</b> in a closed claw and hold them there — mana gathers continuously at that hand. There is no decay and no backlash: full charge (flashing orb) is only an indicator, never a gate, and you may sit at full safely.</li>
+    <li><b>2 · Gather — softball claw:</b> curl your fingers <b>around an imaginary softball</b> (about 9–10 cm across), fingertips <b>held apart, not touching</b>, thumb opposed on the other side. Mana gathers continuously while the claw is held; a cleaner/tighter claw gathers a little faster, and the HUD shows claw quality. Slight loosening only pauses/holds the charge — it does not drop it. A relaxed hand does nothing. There is no decay and no backlash: full charge (flashing orb, sized to fit inside the claw) is only an indicator, never a gate, and you may sit at full safely.</li>
+    <li><b>Beam (continuous, one target) — stop-palm:</b> while a hand is gathering/holding charge, open into a <b>“stop” palm toward the gazed dummy: all four fingers fully extended and touching side by side, palm facing the target — and HOLD it for about a quarter second</b>. A continuous beam then runs from your palm/fingertips to that dummy while the stop pose is held. Starting it costs <b>18 gathered mana</b> up front (below that it will not start and the HUD says how much more to gather), then it drains gathered mana first and your pool second — 12/s, rising to 16/s then 21/s as the beam heats through its tiers, with damage scaling by tier and ramping up the longer it stays on the same target; switching target resets the ramp. Ending the stop pose (relax, spread, or close) stops the beam and keeps any remaining charge held; a full fist cancels that remainder (95% returned). <b>Shard vs Beam:</b> palm-forward with fingers <b>spread</b>, or a quick open-and-flick, is still an instant Shard; palm-forward with fingers <b>together and held</b> becomes Beam — the HUD predicted form shows <b>Beam (hold)</b> vs <b>Shard</b> while you gather so you can see which will fire. Flat: pick the <b>Beam</b> chip and hold Gather (it charges to 50, pays the 18 startup, then beams while held). Controller: cycle to Beam and hold trigger (same charge-to-50 ignition).</li>
     <li><b>3 · Release at ANY amount:</b> <b>open / extend your fingers</b> and whatever you have gathered casts immediately — a tiny quick spell or a full one. Power, radius, effect duration and shard count scale with the amount. No thrust is needed. Close the claw again straight away to gather the next spell; there is no cooldown.</li>
     <li><b>Palm orientation at release = form</b> (predicted form is shown in the HUD while you gather): <b>palm facing the target + open fully = Shard/Bolt</b> projectile · <b>palm down + fingers opening down = Area</b> on the ground under the enemies · <b>palm up + fingers opening = rising Column</b> · <b>palm to the side + open your fingers while sweeping the hand horizontally = Arc</b>, a fan of individual horizontal shards side by side across the angle you sweep (up to ~150° in front of you; a wider/faster sweep spreads the shards wider, a short sweep concentrates them; shard count and damage scale with charge; HUD shows live sweep width while gathering) · <b>hand above your head, palm to the sky + fingers opening = Rain</b>, a top-down rain over the target area (radius/duration scale with charge; Water rain wets, Fire rain burns, Frost hail slows). Palm-up at normal height is still the rising Column — Rain is palm-to-sky <i>overhead</i> · <b>palm to your chest + fingers opening toward you = Ring/Nova</b>, energy emits from your center and explodes outward in an expanding ring (radius/damage scale with charge).</li>
-    <li><b>Symbol-drawing pose</b> (type-change gesture): <b>thumb out, pointer + middle fingers extended and close together, ring + pinky closed</b> — a light appears at those fingertips; move your hand to draw the symbol in the air, leaving a glowing ribbon about as thick as the fingertip orb, with a marker where you started. Draw the <b>archetype shape first</b> (△/▽ elemental · ☆ ethereal · ○ cosmic · □ order), then <b>pause briefly (still holding the pose)</b> to end that stroke, then draw the <b>accent stroke</b> (bar / dot / wave / bolt / arc…) — you have about <b>1.2 seconds</b> to start it. Recognition runs live while you draw: the HUD shows the best match and confidence mid-stroke, a confidently recognized accent finishes the symbol <b>immediately</b> (no waiting out the window), and <b>dropping the pose finishes it too</b> — a plain archetype accepts within about half a second of pose-exit unless you re-form the pose to add the accent. Top 3 candidates with scores show when you finish. <b>Clear an incomplete symbol instantly: close the drawing hand into a fist</b> (or pinch the <b>Clear symbol</b> rune; flat: <b>Esc</b> or the Clear symbol button) — the trail wipes, your selected type stays, and any mana gathered in the other hand is untouched. Fist while <i>gathering</i> still cancels that cast instead. If confidence is low it will <b>not</b> silently pick a wrong type: it shows the candidates and you pinch one (or a type rune) to confirm; your previous type stays until you choose. The pose never gathers or releases. Flat/controller equivalent: Trace a shape button / T key, drag the symbol, lift between strokes (lifting after a confident accent accepts at once; Esc clears); rune panels are always the fallback.</li>
+    <li><b>Symbol-drawing pose</b> (type-change gesture): <b>thumb out, pointer + middle fingers extended and close together, ring + pinky closed</b> — a light appears at those fingertips; move your hand to draw the symbol on the <b>anchored plane</b> that appears at your fingertip's starting position (fixed in the world for that symbol, facing you as you start; a subtle frame shows the surface and fades when you finish or clear), leaving a glowing ribbon about as thick as the fingertip orb, with a marker where you started. Each new symbol re-anchors where it begins. Draw the <b>archetype shape first</b> (△/▽ elemental · ☆ ethereal · ○ cosmic · □ order), then <b>pause briefly (still holding the pose)</b> to end that stroke, then draw the <b>accent stroke</b> (bar / dot / wave / bolt / arc…) — you have about <b>1.2 seconds</b> to start it. Recognition runs live while you draw: the HUD shows the best match and confidence mid-stroke, a confidently recognized accent finishes the symbol <b>immediately</b> (no waiting out the window), and <b>dropping the pose finishes it too</b> — a plain archetype accepts within about half a second of pose-exit unless you re-form the pose to add the accent. Top 3 candidates with scores show when you finish. <b>Clear an incomplete symbol instantly: close the drawing hand into a fist</b> (or pinch the <b>Clear symbol</b> rune; flat: <b>Esc</b> or the Clear symbol button) — the trail wipes, your selected type stays, and any mana gathered in the other hand is untouched. Fist while <i>gathering</i> still cancels that cast instead. If confidence is low it will <b>not</b> silently pick a wrong type: it shows the candidates and you pinch one (or a type rune) to confirm; your previous type stays until you choose. The pose never gathers or releases. Flat/controller equivalent: Trace a shape button / T key, drag the symbol, lift between strokes (lifting after a confident accent accepts at once; Esc clears); rune panels are always the fallback.</li>
     <li><b>Trace symbols</b>: archetype shape first, then an accent stroke — ▽+wave Water, △ Fire, ▽ Frost, ▽+bar Nature, △+bar Air, △+bolt Lightning, ▽+dot Acid; ☆ Spirit, ☆+dot Disease, ☆+drop/small circle Blood, ☆+arc Shadow, ☆+wave Dream, ☆+X Death; ○+dot Light, ○+slash Time, ○+down-line Gravity, ○+☆ Arcane, ○+inner ○ Space; □ Protection, □+wide bar Metal, □+short line Force, □+wave Sound, □+cross Seal. Overlapping triangles = Aether, raw mana. Plain zigzag / circle / vertical line / arc pick Bolt / Area / Column / Arc (Rain is overhead palm-to-sky and Ring is palm-to-chest, or their runes/buttons). Rune panels always work if a trace isn't recognized.</li>
   </ol>
   <p><b>Accent legend</b> (planetary glyph grammar): dot = source/light · crescent = shadow/dream · cross = matter/seal · arrow = force/direction · bar = bound/stable · bolt = discharge · rays = radiance/holy · X = death/negation · drop = blood · eye/centre circle = spirit. Historical basis: alchemy triangles, planetary glyph accents, Platonic solids, tattva/godai shapes, pentagram spirit/matter, wuxing blending cycles.</p>
   <li><b>Cancel a cast:</b> while gathering, <b>close that hand into a full fist</b> (all fingertips curled to your palm) and hold it a beat — the gathered mana fizzles out with no cast and no cooldown, and <b>95% returns to your pool</b> (5% lost; HUD shows “+N returned (5% lost)”). Fallbacks: pinch the <b>Cancel</b> rune, controller grip or B/Y while gathering, or flat <b>Esc / C</b> key or the Cancel charge button. Fist-cancel never triggers Ring/Nova or a release.</li>
   <li><b>Head-gaze targeting (Quest 3 has no eye-tracking hardware — this is head direction):</b> a subtle center reticle shows where your head is looking. The dummy under the reticle is highlighted and a marker sits at the gaze point on the ground. While you gather, the predicted form + target preview follow your gaze live until release: <b>Area / Rain / Column</b> show a radius ring centered on the gaze ground point, scaling with charge; <b>Shard/Bolt</b> aim-assists toward the gazed dummy; <b>Arc</b> centers on your gaze direction; <b>Ring</b> stays centered on you. Release uses the current gaze target/point, so look at the cluster, gather Water, open palm-down to wet them, then look again and bolt Lightning into them. Toggle it off with the <b>Gaze</b> rune (bottom panel), a controller thumbstick click, the flat <b>Gaze</b> button, or <b>G</b> — off falls back to pinch/click dummy targeting.</li>
-  <p><b>In VR:</b> floating rune panels sit left (types, badges show L/R hand selections) and right (orientation forms); pinch while pointing at a rune to select it for that hand. Claw fingertips together to gather, open fingers to release. Both hands gather independently, so you can hold Water in one and Lightning in the other. Controllers mirror it: hold trigger to gather, release trigger to cast at any charge, squeeze or B/Y cycles orientation form (Bolt/Area/Column/Arc/Rain/Ring) — or cancels the gather while gathering — A/X cycles mana type, thumbstick click toggles head-gaze targeting. For Arc on controllers, sweep the controller sideways while releasing the trigger. No walking needed — seated or standing.</p>
+  <p><b>In VR:</b> floating rune panels sit left (types, badges show L/R hand selections) and right (orientation forms); pinch while pointing at a rune to select it for that hand. Form a softball claw (fingertips apart, thumb opposed) to gather, open fingers to release; while holding charge, open into a held stop-palm (fingers together, palm to target) for Beam; quick open/flick or spread fingers = Shard. Both hands gather independently, so you can hold Water in one and Lightning in the other. Controllers mirror it: hold trigger to gather, release trigger to cast at any charge (with Beam selected, holding trigger charges then beams, releasing stops and keeps the remainder), squeeze or B/Y cycles orientation form (Bolt/Area/Column/Arc/Rain/Ring/Beam) — or cancels the gather while gathering — A/X cycles mana type, thumbstick click toggles head-gaze targeting. For Arc on controllers, sweep the controller sideways while releasing the trigger. No walking needed — seated or standing.</p>
   <p><b>On Quest:</b> WebXR needs a <b>secure (HTTPS) page running top-level</b> in the Quest Browser. A wrapper frame (e.g. muse.ai around this page) can withhold XR permission, and a <b>downloaded HTML file opened from storage (file://) may never show the hand-tracking permission prompt at all</b> — the session request is refused by the file origin before any prompt. If Enter VR fails, a large red banner stays on screen with the exact diagnosis: secure context, protocol/origin, navigator.xr, the isSessionSupported('immersive-vr') result, and the exact requestSession error from both attempts (first with hand-tracking/local-floor/bounded-floor as optional features, then a bare retry with no features). Recovery: open the <b>HTTPS-hosted copy directly / top-level in the Quest Browser address bar</b>, tap the gold <b>Enter VR</b> button, allow hand tracking, and put the controllers down. There is no Save/Open step on this page — a screen asking about experiencing something in MR, offering Save or Open, or saying it will open within 10 minutes is Meta's send-to-headset queue, before this page has loaded.</p>
-  <p>Flat mirror: the <b>mouse pointer is the gaze reticle</b> — move it over the yard to aim (it locks cyan on a dummy; the ground marker + preview ring follow it). Pick a type chip + orientation chip (Bolt palm-forward · Area palm-down · Column palm-up · Arc palm-side · Rain overhead palm-to-sky · Ring palm-to-chest), then <b>hold Gather (or Space) and let go to cast at any charge</b> — while holding Space you can keep moving the mouse to aim; the reticle freezes while the pointer is over the panels so button presses don't steal your aim. Keys: Q/W/E/R/Y/U = Bolt/Area/Column/Arc/Rain/Ring · hold Space gather, release Space to cast · C cycle mana (while gathering: C cancels, 95% returned) · G toggle gaze · F release now · T trace / finish trace · Esc clears an in-progress symbol (while gathering: cancels the charge). Flat Arc: pick the Arc chip, hold Gather, drag the mouse sideways to sweep (or release for a fixed fan scaled by charge). With gaze off, click a dummy to target it.</p>
+  <p>Flat mirror: the <b>mouse pointer is the gaze reticle</b> — move it over the yard to aim (it locks cyan on a dummy; the ground marker + preview ring follow it). Pick a type chip + orientation chip (Bolt palm-forward · Area palm-down · Column palm-up · Arc palm-side · Rain overhead palm-to-sky · Ring palm-to-chest), then <b>hold Gather (or Space) and let go to cast at any charge</b> — while holding Space you can keep moving the mouse to aim; the reticle freezes while the pointer is over the panels so button presses don't steal your aim. Keys: Q/W/E/R/Y/U/B = Bolt/Area/Column/Arc/Rain/Ring/Beam · hold Space gather, release Space to cast · C cycle mana (while gathering: C cancels, 95% returned) · G toggle gaze · F release now · T trace / finish trace · Esc clears an in-progress symbol (while gathering: cancels the charge). Flat Arc: pick the Arc chip, hold Gather, drag the mouse sideways to sweep (or release for a fixed fan scaled by charge). With gaze off, click a dummy to target it.</p>
 </div>
 
 <div id="toast"></div>
@@ -203,7 +204,7 @@
     <button class="util" id="deckToggle" type="button">Hide runes</button>
   </div>
 </div>
-<div id="version">v1.2 · Dec 16, 2026</div>
+<div id="version">v1.3 · Dec 16, 2026</div>
 <div id="errBox"></div>
 
 <script>
@@ -4942,7 +4943,8 @@ var FORMS = {
   column:{name:'Column',     short:'Column', base:24, palm:'palm up',      desc:'palm ↑ rising'},
   arc:   {name:'Arc',        short:'Arc',    base:15, palm:'palm side, sweep', desc:'palm side + sweep'},
   rain:  {name:'Rain',       short:'Rain',   base:14, palm:'palm to sky, overhead', desc:'overhead palm ↑ sky'},
-  ring:  {name:'Ring/Nova',  short:'Ring',   base:18, palm:'palm to chest', desc:'palm → chest, nova'}
+  ring:  {name:'Ring/Nova',  short:'Ring',   base:18, palm:'palm to chest', desc:'palm → chest, nova'},
+  beam:  {name:'Beam',       short:'Beam',   base:11, palm:'stop-palm, fingers together, hold', desc:'stop-palm + hold'}
 };
 var CYCLE_TYPES=['water','lightning','fire','frost','nature','air','light','gravity','arcane','shadow'];
 var MIN_CAST=3; // tiny floor only, so an accidental open at ~0 doesn't cast
@@ -4955,7 +4957,12 @@ var FORM_KEYS = Object.keys(FORMS);
 function makeHandState(key,type){
   return {key:key,type:type,charge:0,gathering:false,form:'bolt',palmForm:'bolt',
           palm:'forward',flick:0,flickAt:0,origin:null,
-          sweepSamples:[],flatSweepDeg:0,gatherStartedAt:0,fistSince:0};
+          sweepSamples:[],flatSweepDeg:0,gatherStartedAt:0,fistSince:0,
+          clawQuality:0,clawState:'relaxed',gatherActive:false,gatherSource:'',
+          holdPaused:false,formLock:'',beaming:false,beamTarget:null,beamTime:0,
+          beamRamp:1,beamDrain:12,beamTier:1,beamOrigin:null,beamDamageBuffer:0,
+          beamEffectAt:0,beamArcAt:0,beamSplashAt:0,beamSwitchTarget:null,
+          beamSwitchSince:0,beamLostSince:0,pendingBeamSince:0,fingerSpacing:0.04,stopPose:false,palmFacing:0};
 }
 var HANDS={
   left:makeHandState('left','water'),
@@ -5142,7 +5149,10 @@ var GLYPHS = {
                    [[.32,.52],[.27,.72]],[[.5,.52],[.45,.76]],[[.68,.52],[.63,.72]]]},
   ring:    {lines:[[[.5,.04],[.5,.16]],[[.5,.84],[.5,.96]],[[.04,.5],[.16,.5]],[[.84,.5],[.96,.5]],
                    [[.17,.17],[.26,.26]],[[.83,.17],[.74,.26]],[[.17,.83],[.26,.74]],[[.83,.83],[.74,.74]]],
-            circles:[{x:.5,y:.5,r:.3},{x:.5,y:.5,r:.14}]}
+            circles:[{x:.5,y:.5,r:.3},{x:.5,y:.5,r:.14}]},
+  beam:    {lines:[[[.06,.5],[.72,.5]],[[.06,.34],[.58,.42]],[[.06,.66],[.58,.58]],
+                   [[.72,.5],[.86,.34]],[[.72,.5],[.94,.5]],[[.72,.5],[.86,.66]]],
+            dots:[[.1,.5]]}
 };
 TYPES.aether={name:'Aether (raw)',color:0xffe9bb,css:'#ffe9bb',effect:'Unraveling',dot:0.25,dur:3,dmgMult:1.15};
 TYPE_KEYS=[]; ARCHETYPES.forEach(function(a){ TYPE_KEYS=TYPE_KEYS.concat(a.types); });
@@ -5270,11 +5280,11 @@ var typeRunes={}, formRunes={}, utilRunes={};
       b.position.set(-0.525+col*0.35,0.59-row*0.205,0); tp.add(b); typeRunes[k]=b;
     });
   });
-  // forms, right — 1 col x 4
-  var fp=panelBacking(0.56,1.74,'PALM = FORM');
-  fp.position.set(1.22,1.40,-2.0); fp.rotation.y=-0.52; world.add(fp);
+  // forms, right — 1 col x 7 (six palm forms + Beam)
+  var fp=panelBacking(0.56,2.02,'PALM = FORM');
+  fp.position.set(1.22,1.42,-2.0); fp.rotation.y=-0.52; world.add(fp);
   FORM_KEYS.forEach(function(k,i){
-    var b=makeRune(0.48,0.23,function(ctx,w,h,hover){
+    var b=makeRune(0.48,0.21,function(ctx,w,h,hover){
       var sel=(HANDS.left.palmForm===k||HANDS.right.palmForm===k);
       runeBg(ctx,w,h,hover,sel);
       drawGlyph(ctx,k,58,h/2,88,'#e8d9ae',7);
@@ -5283,7 +5293,7 @@ var typeRunes={}, formRunes={}, utilRunes={};
       ctx.font='700 24px Inter, sans-serif'; ctx.fillStyle='#9fb0c9';
       ctx.fillText(FORMS[k].desc,112,h/2+38);
     },function(slot){ setForm(k,slot); });
-    b.position.set(0,0.68-i*0.27,0); fp.add(b); formRunes[k]=b;
+    b.position.set(0,0.84-i*0.26,0); fp.add(b); formRunes[k]=b;
   });
   // utility, bottom center
   var up=panelBacking(2.02,0.3,'');
@@ -5337,7 +5347,7 @@ hudPanel.position.set(0,2.28,-2.6); world.add(hudPanel);
 function effectsSummary(){
   var out=[];
   dummies.forEach(function(d){ Object.keys(d.effects).forEach(function(k){
-    var e=d.effects[k]; out.push(TYPES[k].effect+' '+Math.max(0,e.until-nowSec()).toFixed(0)+'s'); }); });
+    var e=d.effects[k]; out.push(TYPES[k].effect+((e.stacks||1)>1?' ×'+e.stacks:'')+' '+Math.max(0,e.until-nowSec()).toFixed(0)+'s'); }); });
   return out;
 }
 function nowSec(){ return performance.now()/1000; }
@@ -5347,20 +5357,36 @@ function dpsNow(){ var t=nowSec();
   var sum=S.dmgEvents.reduce(function(a,e){return a+e.dmg;},0);
   var span=Math.min(10,Math.max(1,t-S.dmgEvents[0].t));
   return sum/span; }
+function clawLabel(h){
+  if(h.beaming) return 'Beam → '+(h.beamTarget?h.beamTarget.name:'target')+
+    ' · tier '+h.beamTier+' drain '+h.beamDrain+'/s · ramp ×'+h.beamRamp.toFixed(1)+
+    ' · pool '+Math.floor(S.manaPool);
+  if(!h.gathering) return h.clawQuality>=0.35?('claw '+Math.round(h.clawQuality*100)+'%'):'';
+  var beamInfo='Beam start '+BEAM_START_COST+' + drain 12→21/s'+
+    ((h.key==='flat'||h.gatherSource==='controller')
+      ?' · ignites at '+BEAM_AUTO_IGNITE
+      :(h.charge<BEAM_START_COST?' (need +'+Math.ceil(BEAM_START_COST-h.charge)+')':''));
+  if(h.gatherActive) return (h.key==='flat'||h.gatherSource==='controller'
+      ?'rate ×'+clawRateScale(h).toFixed(2)
+      :'claw '+Math.round(h.clawQuality*100)+'% · rate ×'+clawRateScale(h).toFixed(2))+
+    ' · '+beamInfo;
+  return 'charge held ('+h.clawState+') · '+beamInfo;
+}
 function handLine(h,label){
   return label+' '+TYPES[h.type].name+' '+Math.round(h.charge)+
-    (h.gathering?' gathering':'')+' → '+FORMS[h.palmForm].short+
+    (h.beaming?' beaming':(h.gathering?(h.gatherActive?' gathering':' held'):''))+' → '+formLabel(h)+
     (h.gathering&&h.palmForm==='arc'?' sweep '+Math.round(currentSweep(h).width)+'°':' ('+FORMS[h.palmForm].palm+')')+
+    (clawLabel(h)?' · '+clawLabel(h):'')+
     (h.charge>=100?' FULL':'');
 }
 function stepText(){
   if(S.mode==='confirm'&&S.confirm) return 'Not sure — pinch a candidate: '+candidateSummary(S.confirm.candidates)+' · or Keep previous ('+TYPES[HANDS[S.confirm.handKey].type].name+' stays).';
   if(S.mode==='tracing') return S.traceStatus||'Drawing a mana symbol — Fist = clear symbol · archetype first (△/▽ · ☆ · ○ · □), pause, then accent; drop pose to finish.';
   var g=[];
-  if(HANDS.left.gathering) g.push('Left '+TYPES[HANDS.left.type].name+' '+Math.round(HANDS.left.charge)+' → '+FORMS[HANDS.left.palmForm].short);
-  if(HANDS.right.gathering) g.push('Right '+TYPES[HANDS.right.type].name+' '+Math.round(HANDS.right.charge)+' → '+FORMS[HANDS.right.palmForm].short);
-  if(g.length) return 'Gathering: '+g.join(' · ')+' @ '+gazeLabel()+'. Open fingers to release at any amount — palm forward Bolt, down Area, up Column, side+sweep Arc, overhead palm-to-sky Rain, palm-to-chest Ring. Fist = cancel (95% returned).'+(S.gazeEnabled?' Look to move the target — preview follows your gaze.':'');
-  return 'Choose mana first (pinch rune, symbol-drawing pose: thumb out + index/middle together + ring/pinky closed, or thumb-to-pinky cycle), claw fingertips to gather, open to release. '+(S.gazeEnabled?'Head-gaze on: look at a dummy or ground point to target it ('+gazeLabel()+'). ':'Head-gaze off: pinch a dummy to target it. ')+'L='+TYPES[HANDS.left.type].name+' · R='+TYPES[HANDS.right.type].name+'.';
+  if(HANDS.left.gathering) g.push(handLine(HANDS.left,'Left'));
+  if(HANDS.right.gathering) g.push(handLine(HANDS.right,'Right'));
+  if(g.length) return g.join(' · ')+' @ '+gazeLabel()+'. Softball claw gathers (quality sets rate); open fingers to release at any amount — palm forward Bolt, down Area, up Column, side+sweep Arc, overhead palm-to-sky Rain, palm-to-chest Ring; open into a held stop-palm (fingers together, palm to target) for Beam; quick open/flick or spread fingers = Shard. Fist = cancel (95% returned).'+(S.gazeEnabled?' Look to move the target — preview follows your gaze.':'');
+  return 'Choose mana first (pinch rune, symbol-drawing pose: thumb out + index/middle together + ring/pinky closed, or thumb-to-pinky cycle), softball claw (fingertips apart, thumb opposed) to gather, open to release. '+(S.gazeEnabled?'Head-gaze on: look at a dummy or ground point to target it ('+gazeLabel()+'). ':'Head-gaze off: pinch a dummy to target it. ')+'L='+TYPES[HANDS.left.type].name+' · R='+TYPES[HANDS.right.type].name+'.';
 }
 function drawVRHud(){
   var ctx=hudCanvas.getContext('2d'), W=1024,H=300;
@@ -5383,7 +5409,8 @@ function drawVRHud(){
     ctx.fillRect(bx,by,bw*Math.min(1,h.charge/100),24);
     ctx.strokeStyle='rgba(255,255,255,0.4)'; ctx.strokeRect(bx,by,bw,24);
     ctx.fillStyle='#fff'; ctx.font='700 24px Inter, sans-serif';
-    ctx.fillText(Math.round(h.charge)+(h.charge>=100?' FULL':'')+' → '+FORMS[h.palmForm].short,bx+10,by+19);
+    ctx.fillText(Math.round(h.charge)+(h.charge>=100?' FULL':'')+' → '+formLabel(h)+
+      (clawLabel(h)?' · '+clawLabel(h):''),bx+10,by+19);
   });
   ctx.fillStyle='#eef2f8'; ctx.font='700 27px Inter, sans-serif';
   ctx.fillText('Last '+Math.round(S.lastHit)+' · Total '+Math.round(S.total)+' · DPS '+dpsNow().toFixed(1)+' · '+(S.gazeEnabled?('Gaze ◎ '+gazeLabel()):('Target: '+dummies[S.target].name+' (gaze off)')),30,252);
@@ -5419,7 +5446,7 @@ function makeOrb(){
   var g=new THREE.Group(); scene.add(g);
   var core=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),
     new THREE.MeshBasicMaterial({color:0xffffff}));
-  var glow=new THREE.Mesh(new THREE.SphereGeometry(1.55,20,14),
+  var glow=new THREE.Mesh(new THREE.SphereGeometry(1.18,20,14),
     new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.18,depthWrite:false}));
   var light=new THREE.PointLight(0xffffff,6,4,1.6);
   g.add(core); g.add(glow); g.add(light);
@@ -5427,6 +5454,169 @@ function makeOrb(){
   return {group:g,core:core,glow:glow,light:light};
 }
 var ORBS={left:makeOrb(),right:makeOrb(),flat:makeOrb()};
+
+/* ---------- Beam form (continuous, stop-palm) ----------
+   Economy: BEAM_START_COST gathered mana up front (pool cannot pay it;
+   below it the beam does not start), then a per-second drain paid from
+   gathered charge first and the pool second. Drain tiers rise as the beam
+   heats: tier 1 12/s, tier 2 (2.5s) 16/s, tier 3 (5s) 21/s, with damage
+   scaling by tier on top of the same-target ramp. Switching target resets
+   beamTime, so ramp and tier restart. */
+var BEAM_START_COST=18, BEAM_HOLD_MS=250, BEAM_AUTO_IGNITE=50;
+var BEAM_TIERS=[{until:2.5,drain:12,dmg:1.0},{until:5,drain:16,dmg:1.35},
+                {until:1e9,drain:21,dmg:1.8}];
+function beamTierAt(t){
+  for(var i=0;i<BEAM_TIERS.length;i++) if(t<BEAM_TIERS[i].until)
+    return {tier:i+1,drain:BEAM_TIERS[i].drain,dmg:BEAM_TIERS[i].dmg};
+  return {tier:3,drain:21,dmg:1.8};
+}
+function clawRateScale(h){
+  /* forgiving band: a barely-held claw still gathers at ~55% rate, a clean
+     softball claw at ~100%, an excellent one up to ~125% */
+  var q=h.key==='flat'||h.gatherSource==='controller'?0.75:h.clawQuality;
+  return Math.max(0.5,Math.min(1.25,0.45+q*0.8));
+}
+function formLabel(h){
+  if(h.beaming) return 'Beam';
+  if(h.pendingBeamSince) return 'Beam (hold)';
+  if(h.gathering&&h.palmForm==='bolt'&&h.key!=='flat'&&h.gatherSource!=='controller')
+    return h.fingerSpacing<=0.036?'Beam (hold)':'Shard';
+  if(h.palmForm==='bolt') return 'Shard';
+  return FORMS[h.palmForm].short;
+}
+function makeBeamVisual(){
+  var core=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.016,1,10,1,true),
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.95,
+      depthWrite:false,blending:THREE.AdditiveBlending}));
+  var glow=new THREE.Mesh(new THREE.CylinderGeometry(0.034,0.05,1,12,1,true),
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.32,
+      depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
+  var impact=new THREE.Mesh(new THREE.SphereGeometry(0.085,16,12),
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.75,
+      depthWrite:false,blending:THREE.AdditiveBlending}));
+  var light=new THREE.PointLight(0xffffff,8,4.5,1.7);
+  [core,glow,impact].forEach(function(m){ m.visible=false; m.frustumCulled=false;
+    m.renderOrder=16; scene.add(m); });
+  light.visible=false; scene.add(light);
+  return {core:core,glow:glow,impact:impact,light:light};
+}
+var BEAMS={left:makeBeamVisual(),right:makeBeamVisual(),flat:makeBeamVisual()};
+function setBeamVisual(h,from,to){
+  var v=BEAMS[h.key], col=new THREE.Color(TYPES[h.type].color);
+  var dir=to.clone().sub(from), len=Math.max(0.05,dir.length());
+  var mid=from.clone().add(to).multiplyScalar(0.5);
+  var quat=new THREE.Quaternion().setFromUnitVectors(
+    new THREE.Vector3(0,1,0),dir.normalize());
+  [v.core,v.glow].forEach(function(m){
+    m.position.copy(mid); m.quaternion.copy(quat); m.scale.set(1,len,1);
+    m.visible=true; });
+  v.core.material.color.copy(col).lerp(new THREE.Color(0xffffff),0.72);
+  v.glow.material.color.copy(col);
+  v.impact.position.copy(to); v.impact.material.color.copy(col);
+  var pulse=1+Math.sin(performance.now()*0.03)*0.18+h.beamTier*0.12;
+  v.impact.scale.setScalar(pulse); v.impact.visible=true;
+  v.light.position.copy(to); v.light.color.copy(col);
+  v.light.intensity=6+h.beamTier*4; v.light.visible=true;
+}
+function hideBeamVisual(h){
+  var v=BEAMS[h.key];
+  v.core.visible=v.glow.visible=v.impact.visible=v.light.visible=false;
+}
+function startBeam(h,target,source){
+  if(h.beaming||!target) return false;
+  if(h.charge<BEAM_START_COST){
+    toast('Beam needs '+BEAM_START_COST+' gathered mana to start — gather '+
+      Math.ceil(BEAM_START_COST-h.charge)+' more.',1900);
+    return false;
+  }
+  h.charge-=BEAM_START_COST;
+  h.beaming=true; h.beamTarget=target; h.beamTime=0; h.beamRamp=0.75;
+  h.beamTier=1; h.beamDrain=BEAM_TIERS[0].drain; h.gatherActive=false;
+  h.holdPaused=false; h.pendingBeamSince=0; h.beamDamageBuffer=0;
+  h.beamEffectAt=0; h.beamArcAt=performance.now()+1100; h.beamSplashAt=0;
+  h.beamSwitchTarget=null; h.beamLostSince=0;
+  h.palmForm='beam'; h.form='beam'; S.activeHand=h.key;
+  tone(180,0.35,'sawtooth',0.045,720);
+  toast('Beam → '+target.name+' · −'+BEAM_START_COST+' startup · drain '+
+    h.beamDrain+'/s',1700);
+  syncMode(); redrawRunes(); refreshUI();
+  return true;
+}
+function stopBeam(h,reason,spent){
+  if(!h.beaming) return false;
+  h.beaming=false; hideBeamVisual(h);
+  h.beamTarget=null; h.beamTime=0; h.beamRamp=1; h.beamTier=1;
+  h.beamDrain=BEAM_TIERS[0].drain; h.pendingBeamSince=0;
+  if(spent){ h.gathering=false; h.charge=0; h.gatherActive=false;
+    h.holdPaused=false; h.formLock=''; }
+  else { h.holdPaused=h.charge>0; h.gatherActive=false; }
+  if(reason) toast(reason,1700);
+  syncMode(); redrawRunes(); refreshUI();
+  return true;
+}
+function beamDps(h){
+  var tier=beamTierAt(h.beamTime);
+  return FORMS.beam.base*(TYPES[h.type].dmgMult||1)*tier.dmg*h.beamRamp;
+}
+function updateBeams(dt){
+  ['left','right','flat'].forEach(function(k){
+    var h=HANDS[k];
+    if(!h.beaming||!h.beamTarget) return;
+    var tier=beamTierAt(h.beamTime);
+    h.beamTier=tier.tier; h.beamDrain=tier.drain;
+    h.beamRamp=0.75+Math.min(1.65,h.beamTime*0.24);
+    var want=tier.drain*dt, paid=0;
+    var fromCharge=Math.min(h.charge,want);
+    h.charge-=fromCharge; paid+=fromCharge; want-=fromCharge;
+    if(want>0){ var fromPool=Math.min(S.manaPool,want);
+      S.manaPool-=fromPool; paid+=fromPool; want-=fromPool; }
+    var frac=tier.drain*dt>0?paid/(tier.drain*dt):0;
+    h.beamTime+=dt*frac;
+    var target=h.beamTarget, chest=dummyChest(target);
+    var origin=h.beamOrigin||h.origin||ORBS[k].group.position;
+    setBeamVisual(h,origin,chest);
+    var dps=beamDps(h)*frac;
+    if(h.type==='lightning'&&target.effects.water) dps*=1.6;
+    h.beamDamageBuffer+=dps*dt;
+    if(h.beamDamageBuffer>=2.5){
+      var dmg=h.beamDamageBuffer; h.beamDamageBuffer=0;
+      applyHit(target,dmg,h.type,false);
+      S.lastHit=dmg;
+    }
+    var now=performance.now();
+    if(now>=h.beamEffectAt){
+      h.beamEffectAt=now+500;
+      var opts={};
+      if(h.type==='fire'||h.type==='disease'||h.type==='acid'||h.type==='blood')
+        opts={stack:true,maxStacks:5};
+      if(h.type==='frost'){
+        var cur=target.effects.frost;
+        var stacks=Math.min(5,(cur&&cur.stacks?cur.stacks:0)+1);
+        opts={stack:true,maxStacks:5,
+              slowOverride:Math.max(0.12,0.58-stacks*0.09)};
+      }
+      if(h.type!=='protection')
+        applyEffect(target,h.type,Math.max(8,dps*1.6),0.4,opts);
+    }
+    if(h.type==='lightning'&&now>=h.beamArcAt){
+      h.beamArcAt=now+1100;
+      var best=null,bestD=2.4;
+      dummies.forEach(function(d){ if(d===target) return;
+        var dist=dummyChest(d).distanceTo(chest);
+        if(dist<bestD){bestD=dist;best=d;} });
+      if(best){ boltLine(chest,dummyChest(best),TYPES.lightning.color);
+        applyHit(best,dps*0.35,'lightning',false);
+        applyEffect(best,'lightning',Math.max(8,dps),0.5); }
+    }
+    if(now>=h.beamSplashAt){
+      h.beamSplashAt=now+130;
+      burst(chest,TYPES[h.type].color,7,0.55);
+    }
+    if(frac<1){
+      stopBeam(h,'Beam spent — gathered mana and pool empty.',true);
+    }
+  });
+}
 var groundFx=[]; // area discs / columns / arc sweeps
 var projectiles=[], bursts=[], numbers=[];
 var bolts=[];
@@ -5641,7 +5831,7 @@ function updatePreviews(){
     pv.arc.material.color.setHex(color); pv.line.material.color.setHex(color);
     pv.disc.visible=false; pv.ring.visible=false; pv.arc.visible=false; pv.line.visible=false; pv.fan.visible=false;
     pv.fan.material.color.setHex(color);
-    if(form==='bolt'){
+    if(form==='bolt'||form==='beam'){
       var aim=(S.gazeEnabled&&S.gazeDummy==null&&S.gazePoint)
         ? S.gazePoint.clone().setY(groundY+0.15)
         : dummyChest(dummies[S.target]);
@@ -5689,17 +5879,19 @@ function updatePreviews(){
 }
 
 /* ---------- casting logic ----------
-   Choose mana first (per hand, locked while gathering) → claw fingertips
-   together to gather any amount → open fingers to release it immediately.
-   Palm orientation at release picks the form. No decay, no backlash, no
-   cooldown: full/flash is only an indicator. */
+   Choose mana first (per hand, locked while gathering) → softball claw
+   (fingertips apart around an imaginary ball, thumb opposed) to gather any
+   amount → open fingers to release it immediately, or hold a stop-palm
+   (fingers together, palm to target) for Beam. Palm orientation at release
+   picks the form. No decay, no backlash, no cooldown: full/flash is only
+   an indicator. */
 function setType(k,slot){
   var h=handOf(slot);
   if(S.confirm&&S.confirm.handKey===h.key) dismissConfirm();
   if(h.gathering){ toast(TYPES[h.type].name+' is locked while gathering — open fingers to release first.',1800); return; }
   h.type=k; S.activeHand=h.key;
   var side=h.key==='flat'?'':(h.key==='left'?'Left hand: ':'Right hand: ');
-  toast(glyphSVG(k,30,TYPES[k].css)+' '+side+TYPES[k].name+' mana — claw fingertips to gather',1400);
+  toast(glyphSVG(k,30,TYPES[k].css)+' '+side+TYPES[k].name+' mana — softball claw to gather',1400);
   tone(620,0.07,'triangle',0.05); redrawRunes(); refreshUI();
 }
 function cycleType(slot){
@@ -5711,8 +5903,10 @@ function cycleType(slot){
 }
 function setForm(k,slot){
   var h=handOf(slot); h.form=k; h.palmForm=k; S.activeHand=h.key;
+  h.formLock=(k==='beam')?'beam':'';
   toast(glyphSVG(k,30,'#e8d9ae')+' '+FORMS[k].name+' ('+FORMS[k].palm+')'+
-    (S.inVR&&slot&&slot.kind==='hand'?' — in VR your palm at release decides':''),1400);
+    (k==='beam'?' — start '+BEAM_START_COST+' gathered + drain 12→21/s':
+     (S.inVR&&slot&&slot.kind==='hand'?' — in VR your palm at release decides':'')),1600);
   tone(520,0.07,'triangle',0.05); redrawRunes(); refreshUI();
 }
 function cycleForm(slot){
@@ -5724,10 +5918,18 @@ function setTarget(i){ S.target=i;
   toast('Target: '+dummies[i].name,1100); tone(440,0.06,'triangle',0.04); refreshUI(); }
 function startGather(slot){
   var h=handOf(slot);
-  if(S.mode==='tracing'||h.gathering) return;
+  if(S.mode==='tracing'&&traceHand===h) return;
+  if(h.beaming) return;
+  var source=h.key==='flat'?'flat':(slot&&slot.kind==='controller'?'controller':'hand');
+  if(h.gathering){
+    /* resume a held charge (after Beam stop / loose claw) without resetting */
+    h.holdPaused=false; h.gatherActive=true; h.gatherSource=source;
+    S.activeHand=h.key; syncMode(); refreshUI(); return;
+  }
   if(S.mode==='confirm') dismissConfirm();   // gathering keeps the previous type
   h.gathering=true; h.charge=0; S.activeHand=h.key;
-  h.sweepSamples=[]; h.flatSweepDeg=0; h.fistSince=0;
+  h.gatherActive=true; h.gatherSource=source; h.holdPaused=false;
+  h.sweepSamples=[]; h.flatSweepDeg=0; h.fistSince=0; h.pendingBeamSince=0;
   h.gatherStartedAt=performance.now();
   syncMode();
   tone(240,0.25,'sine',0.05,520); refreshUI();
@@ -5743,7 +5945,10 @@ function cancelGather(h,source,quiet){
   var lost=Math.max(0,Math.round(charge)-refund);
   var origin=h.origin?h.origin.clone():
     (ORBS[h.key].group.visible?ORBS[h.key].group.position.clone():new THREE.Vector3(0.45,1.15,-0.9));
+  if(h.beaming) stopBeam(h,'',false);
   h.gathering=false; h.charge=0; h.fistSince=0; h.sweepSamples=[];
+  h.gatherActive=false; h.holdPaused=false; h.formLock=''; h.pendingBeamSince=0;
+  h.clawState='cancelled';
   S.manaPool+=refund;
   S.lastCancel={hand:h.key,refund:refund,lost:lost,at:performance.now(),source:source||''};
   burst(origin,0xb8c0c8,34,0.8);                       // fizzle-out
@@ -5760,12 +5965,17 @@ function cancelCharge(msg,slot){
   if(!any&&msg) toast('Nothing gathered to cancel.',1200);
   syncMode(); redrawRunes(); refreshUI();
 }
-function applyEffect(d,typeKey,power,durScale){
-  var t=TYPES[typeKey];
+function applyEffect(d,typeKey,power,durScale,opts){
+  var t=TYPES[typeKey], prev=d.effects[typeKey];
   var dur=t.dur*(durScale==null?1:durScale);
   // Wet lasts long enough for a follow-up cast even from a quick small spell
   if(typeKey==='water') dur=Math.max(4.5,dur);
-  d.effects[typeKey]={until:nowSec()+dur,power:power,nextTick:nowSec()+0.5};
+  var stacks=prev&&prev.stacks?prev.stacks:1;
+  if(opts&&opts.stack) stacks=Math.min(opts.maxStacks||5,stacks+(prev?1:0));
+  d.effects[typeKey]={until:nowSec()+dur,power:power,
+    nextTick:prev?prev.nextTick:nowSec()+0.5,stacks:stacks,
+    slowOverride:opts&&opts.slowOverride!=null?opts.slowOverride:
+      (prev?prev.slowOverride:null)};
 }
 function applyHit(d,dmg,typeKey,isDirect){
   if(d.effects.protection&&typeKey!=='protection') dmg*=0.6; // Warded
@@ -5875,13 +6085,26 @@ function releaseCast(slot,quiet){
     // cast any hand that is gathering, else explain.
     var other=[HANDS.left,HANDS.right,HANDS.flat].filter(function(x){return x.gathering;})[0];
     if(other) h=other;
-    else { if(quiet) return; toast('Nothing gathered — choose mana, claw fingertips together to gather, open to release.',2000); return; }
+    else { if(quiet) return; toast('Nothing gathered — choose mana, softball claw to gather, open to release.',2000); return; }
   }
-  var charge=h.charge, type=h.type, form=h.palmForm;
+  /* Beam: letting go (flat/controller) or the Release rune stops the beam
+     and keeps any remaining charge held; fist/Cancel refunds it at 95%. */
+  if(h.beaming){ stopBeam(h,'Beam stopped — '+Math.round(h.charge)+
+    ' mana still held. Hold again to resume, Cancel for 95% back.',false);
+    return; }
+  if(h.palmForm==='beam'&&(h.key==='flat'||h.gatherSource==='controller'||h.formLock==='beam')){
+    h.gatherActive=false; h.holdPaused=h.charge>0; h.pendingBeamSince=0;
+    toast('Beam charge held at '+Math.round(h.charge)+' — hold Gather/trigger to '+
+      (h.charge>=BEAM_AUTO_IGNITE?'beam':'gather to '+BEAM_AUTO_IGNITE)+
+      ', Cancel for 95% back.',1900);
+    syncMode(); refreshUI(); return;
+  }
+  var charge=h.charge, type=h.type, form=h.palmForm==='beam'?'bolt':h.palmForm;
   var flick=(nowSec()-h.flickAt<0.35)?h.flick:0;
   var origin=h.origin?h.origin.clone():
     (ORBS[h.key].group.visible?ORBS[h.key].group.position.clone():new THREE.Vector3(0.45,1.15,-0.9));
-  h.gathering=false; h.charge=0; syncMode();
+  h.gathering=false; h.charge=0; h.gatherActive=false; h.holdPaused=false;
+  h.formLock=''; h.pendingBeamSince=0; syncMode();
   if(charge<MIN_CAST){
     toast('Too little mana ('+Math.round(charge)+') — gather a moment longer, then open.',1400);
     refreshUI(); return;
@@ -6567,7 +6790,7 @@ function tracePending(strokes){
 var traceStrokes=[], currentStroke=null, traceSlot=null, traceFinalizeAt=0,
     trailLines=[], lastStrokeMoveAt=0, lastMovePos2=null, traceHand=null,
     tracePlane=null, traceAutoPaused=false, pauseAnchor2=null,
-    traceLiveAt=0, lastTraceSlot=null;
+    traceLiveAt=0, lastTraceSlot=null, anchorFrame=null;
 function candidateSummary(cands){
   return (cands||[]).slice(0,3).map(function(c,i){
     return (i+1)+' '+c.label.replace(/ form.*/,'')+' '+Math.round(c.score*100)+'%';
@@ -6590,15 +6813,105 @@ function clearTrails(){
   trailLines.forEach(function(t){ t.meshes.forEach(function(m){scene.remove(m);}); });
   trailLines=[];
 }
+/* Anchored drawing plane frame: a faint fill + edge glow lying exactly in
+   the locked plane, so the surface is visible in depth. Bounds start as a
+   42cm square around the anchor and only grow (with padding) to contain
+   the symbol; the plane itself never moves for that symbol. */
+function removeAnchorFrame(){
+  if(!anchorFrame) return;
+  scene.remove(anchorFrame.group);
+  anchorFrame.meshes.forEach(function(m){ m.geometry.dispose(); m.material.dispose(); });
+  anchorFrame=null;
+}
+function makeAnchorFrame(plane){
+  removeAnchorFrame();
+  var group=new THREE.Group();
+  group.position.copy(plane.origin);
+  var basis=new THREE.Matrix4().makeBasis(plane.right,plane.up,plane.normal);
+  group.quaternion.setFromRotationMatrix(basis);
+  group.renderOrder=14;
+  var fill=new THREE.Mesh(new THREE.PlaneGeometry(1,1),
+    new THREE.MeshBasicMaterial({color:0x7fe0d4,transparent:true,opacity:0.055,
+      depthWrite:false,side:THREE.DoubleSide}));
+  fill.renderOrder=14; group.add(fill);
+  var edges=[];
+  for(var i=0;i<4;i++){
+    var edge=new THREE.Mesh(new THREE.PlaneGeometry(1,1),
+      new THREE.MeshBasicMaterial({color:i%2?0xd8a94e:0x7fe0d4,transparent:true,
+        opacity:0.5,depthWrite:false,side:THREE.DoubleSide,
+        blending:THREE.AdditiveBlending}));
+    edge.renderOrder=14; group.add(edge); edges.push(edge);
+  }
+  var corners=[];
+  for(var c=0;c<4;c++){
+    var tick=new THREE.Mesh(new THREE.PlaneGeometry(1,1),
+      new THREE.MeshBasicMaterial({color:0xfff3c4,transparent:true,opacity:0.85,
+        depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));
+    tick.renderOrder=14; group.add(tick); corners.push(tick);
+  }
+  scene.add(group);
+  anchorFrame={group:group,fill:fill,edges:edges,corners:corners,
+    meshes:[fill].concat(edges).concat(corners),
+    bounds:{x0:-0.21,y0:-0.21,x1:0.21,y1:0.21},
+    target:{x0:-0.21,y0:-0.21,x1:0.21,y1:0.21},
+    fadeAt:0,fadeDur:900,opacity:1,anchor:plane.origin.clone()};
+  layoutAnchorFrame();
+}
+function layoutAnchorFrame(){
+  if(!anchorFrame) return;
+  var b=anchorFrame.bounds, w=Math.max(0.05,b.x1-b.x0), h=Math.max(0.05,b.y1-b.y0);
+  var cx=(b.x0+b.x1)/2, cy=(b.y0+b.y1)/2, t=0.006;
+  anchorFrame.fill.position.set(cx,cy,-0.002);
+  anchorFrame.fill.scale.set(w,h,1);
+  var e=anchorFrame.edges;
+  e[0].position.set(cx,b.y1,0); e[0].scale.set(w,t,1);
+  e[1].position.set(b.x1,cy,0); e[1].scale.set(t,h,1);
+  e[2].position.set(cx,b.y0,0); e[2].scale.set(w,t,1);
+  e[3].position.set(b.x0,cy,0); e[3].scale.set(t,h,1);
+  var tickLen=0.055;
+  [[b.x0,b.y1],[b.x1,b.y1],[b.x1,b.y0],[b.x0,b.y0]].forEach(function(pt,i){
+    var tick=anchorFrame.corners[i];
+    tick.position.set(pt[0]+(i===0||i===3?tickLen/2:-tickLen/2),pt[1],0.001);
+    tick.scale.set(tickLen,t*1.8,1);
+  });
+  var o=anchorFrame.opacity;
+  anchorFrame.fill.material.opacity=0.055*o;
+  anchorFrame.edges.forEach(function(m){ m.material.opacity=0.5*o; });
+  anchorFrame.corners.forEach(function(m){ m.material.opacity=0.85*o; });
+}
+function expandAnchorFrame(p2){
+  if(!anchorFrame) return;
+  var pad=0.085, cap=0.62, t=anchorFrame.target;
+  t.x0=Math.max(-cap,Math.min(t.x0,p2[0]-pad));
+  t.x1=Math.min(cap,Math.max(t.x1,p2[0]+pad));
+  t.y0=Math.max(-cap,Math.min(t.y0,p2[1]-pad));
+  t.y1=Math.min(cap,Math.max(t.y1,p2[1]+pad));
+}
+function fadeAnchorFrame(delayMs,durMs){
+  if(!anchorFrame||anchorFrame.fadeAt) return;
+  anchorFrame.fadeAt=performance.now()+(delayMs||0);
+  anchorFrame.fadeDur=durMs||900;
+}
+function updateAnchorFrame(dt){
+  if(!anchorFrame) return;
+  var b=anchorFrame.bounds,t=anchorFrame.target,k=Math.min(1,dt*11);
+  ['x0','y0','x1','y1'].forEach(function(key){ b[key]+=(t[key]-b[key])*k; });
+  if(anchorFrame.fadeAt&&performance.now()>=anchorFrame.fadeAt){
+    anchorFrame.opacity-=dt*1000/Math.max(1,anchorFrame.fadeDur);
+    if(anchorFrame.opacity<=0){ removeAnchorFrame(); return; }
+  }
+  layoutAnchorFrame();
+}
 function enterTrace(slot){
   var h=handOf(slot);
   if(h.gathering){ toast('Release that gather first, then trace a new mana type.',1500); return; }
   if(S.mode==='tracing'||S.mode==='confirm') return;
   traceHand=h; S.activeHand=h.key; S.mode='tracing';
   traceStrokes=[]; currentStroke=null; traceFinalizeAt=0; tracePlane=null;
+  removeAnchorFrame();   // new symbol re-anchors at its own first point
   traceAutoPaused=false; pauseAnchor2=null; clearTrails();
   S.traceStatus='✎ Fist = clear symbol · draw archetype for '+(h.key==='flat'?'flat (Esc clears)':h.key+' hand')+
-    ': △/▽ · ☆ · ○ · □ — pause, then accent; drop pose to finish';
+    ': △/▽ · ☆ · ○ · □ on the anchored plane — pause, then accent; drop pose to finish';
   toast(S.traceStatus,3000);
   tone(880,0.1,'triangle',0.05); redrawRunes(); refreshUI();
 }
@@ -6607,22 +6920,26 @@ function toggleTrace(slot){
   else if(S.mode==='confirm') dismissConfirm();
   else enterTrace(slot);
 }
-/* Lock a head-facing drawing plane at the first point of the symbol.
-   Points are projected onto it (depth noise removed) and expressed in
-   plane coordinates, so head movement during the symbol doesn't distort
-   the shape; the recognizer then normalizes scale/translation. */
+/* Anchor the drawing plane at the fingertip's starting position, oriented
+   facing the head at that moment (normal toward the head, right kept
+   horizontal so symbols stay upright), then fixed in world space for the
+   whole symbol — not head-locked, not following the hand. Points are
+   projected onto it (depth noise removed) and expressed in plane
+   coordinates; the recognizer then normalizes scale/translation. The
+   ribbon renders on this plane, at its real depth offset from the caster,
+   with a subtle frame showing the surface. */
 function lockTracePlane(p3){
-  if(!S.inVR){
-    tracePlane={origin:new THREE.Vector3(0,0,-1.55),
-      right:new THREE.Vector3(1,0,0),up:new THREE.Vector3(0,1,0),
-      normal:new THREE.Vector3(0,0,1)};
-    return;
-  }
-  var q=camera.getWorldQuaternion(new THREE.Quaternion());
-  var right=new THREE.Vector3(1,0,0).applyQuaternion(q);
-  var up=new THREE.Vector3(0,1,0).applyQuaternion(q);
-  var normal=new THREE.Vector3().crossVectors(right,up).normalize();
-  tracePlane={origin:p3.clone(),right:right,up:up,normal:normal};
+  var head=camera.getWorldPosition(new THREE.Vector3());
+  var normal=head.clone().sub(p3);
+  if(normal.lengthSq()<1e-8) normal.set(0,0,1);
+  normal.normalize();
+  var right=new THREE.Vector3(0,1,0).cross(normal);
+  if(right.lengthSq()<1e-8) right.set(1,0,0);
+  right.normalize();
+  var up=new THREE.Vector3().crossVectors(normal,right).normalize();
+  tracePlane={origin:p3.clone(),anchor:p3.clone(),right:right,up:up,normal:normal,
+              lockedAt:performance.now()};
+  makeAnchorFrame(tracePlane);
 }
 function projectTracePoint(p3){
   var rel=p3.clone().sub(tracePlane.origin);
@@ -6693,6 +7010,7 @@ function addStrokePoint(p3){
     if(Math.hypot(p2[0]-last2[0],p2[1]-last2[1])<0.0055) return;
   }
   currentStroke.pts2.push(p2);
+  expandAnchorFrame(p2);
   currentStroke.times.push(performance.now());
   var disp=tracePlane.origin.clone()
     .add(tracePlane.right.clone().multiplyScalar(p2[0]))
@@ -6778,6 +7096,7 @@ function clearTrace(source){
   traceStrokes=[]; currentStroke=null; traceSlot=null; traceFinalizeAt=0;
   traceAutoPaused=false; pauseAnchor2=null; tracePlane=null; traceHand=null;
   clearTrails();                       // trail vanishes now, no fade wait
+  fadeAnchorFrame(0,380);              // plane frame fades out on clear
   if(lastTraceSlot&&typeof lastTraceSlot==='object'&&lastTraceSlot.pose)
     lastTraceSlot.poseHoldOff=true;    // still-held pose won't restart a symbol
   S.mode='idle'; S.traceStatus=''; syncMode();
@@ -6794,6 +7113,8 @@ function finishTrace(){
   traceFinalizeAt=0; traceAutoPaused=false;
   var strokes=traceStrokes; traceStrokes=[];
   trailLines.forEach(function(t){t.fadeAt=performance.now()+2600;});
+  fadeAnchorFrame(2600,900);           // plane frame fades with the trail
+  tracePlane=null;                     // next symbol re-anchors at its start
   var h=traceHand||HANDS.flat; traceHand=null;
   /* if the pose is still held, don't immediately start a new symbol */
   if(lastTraceSlot&&typeof lastTraceSlot==='object'&&lastTraceSlot.pose)
@@ -6915,8 +7236,9 @@ function flatStepText(){
   var h=HANDS.flat;
   if(S.mode==='confirm'&&S.confirm) return 'Not sure — tap a candidate: '+candidateSummary(S.confirm.candidates)+' · or Keep previous.';
   if(S.mode==='tracing') return S.traceStatus||'Tracing a mana symbol — Esc = clear symbol · drag archetype shape, lift, then accent stroke: △ elemental · ☆ ethereal · ○ cosmic · □ order. Tap Finish trace when done.';
-  if(h.gathering) return 'Gathering '+TYPES[h.type].name+' — '+Math.round(h.charge)+' → '+FORMS[h.palmForm].name+' ('+FORMS[h.palmForm].palm+') @ '+gazeLabel()+'. Let go of Gather to release at ANY amount'+(h.charge>=100?' — FULL, release whenever':'')+(S.gazeEnabled?'. Move the mouse reticle to aim — preview follows.':'');
-  return 'Choose mana + palm orientation first, then hold Gather and let go to cast at any charge (Esc/C while gathering cancels, 95% returned). '+(S.gazeEnabled?'Mouse reticle = gaze: aim at a dummy or ground point ('+gazeLabel()+'). ':'Gaze off: click a dummy to target it. ')+'Quick Water Area, then bigger Lightning Bolt: Wet targets take +60% from Lightning.';
+  if(h.beaming) return 'Beam → '+(h.beamTarget?h.beamTarget.name:'target')+' — '+Math.round(h.charge)+' gathered + pool '+Math.floor(S.manaPool)+' · tier '+h.beamTier+' drain '+h.beamDrain+'/s · ramp ×'+h.beamRamp.toFixed(1)+'. Let go of Gather to stop (remainder held); Cancel refunds 95%.';
+  if(h.gathering) return (h.gatherActive?'Gathering ':'Holding ')+TYPES[h.type].name+' — '+Math.round(h.charge)+' → '+FORMS[h.palmForm].name+' ('+FORMS[h.palmForm].palm+') @ '+gazeLabel()+'. '+(h.palmForm==='beam'?('Beam start '+BEAM_START_COST+' + drain 12→21/s'+(h.charge<BEAM_AUTO_IGNITE?' — gather '+Math.ceil(BEAM_AUTO_IGNITE-h.charge)+' more, then it ignites while held.':' — hold Gather to beam.')):'Let go of Gather to release at ANY amount')+(h.charge>=100?' — FULL, release whenever':'')+(S.gazeEnabled?'. Move the mouse reticle to aim — preview follows.':'');
+  return 'Choose mana + palm orientation first, then hold Gather and let go to cast at any charge — or pick Beam and keep holding (start '+BEAM_START_COST+' + drain 12→21/s). Esc/C while gathering cancels, 95% returned. '+(S.gazeEnabled?'Mouse reticle = gaze: aim at a dummy or ground point ('+gazeLabel()+'). ':'Gaze off: click a dummy to target it. ')+'Quick Water Area, then bigger Lightning Bolt: Wet targets take +60% from Lightning.';
 }
 function refreshUI(){
   var h=HANDS[S.activeHand]||HANDS.flat, fh=HANDS.flat;
@@ -6940,7 +7262,7 @@ function refreshUI(){
       (HANDS.left.type===k?'L':'')+(HANDS.right.type===k?'R':'');
   });
   FORM_KEYS.forEach(function(k){ chipEls.form[k].classList.toggle('sel',fh.palmForm===k); });
-  $('drawBtn').textContent=fh.gathering?('Gathering '+TYPES[fh.type].name+' '+Math.round(fh.charge)+' — let go to cast'):('Hold · Gather '+TYPES[fh.type].name);
+  $('drawBtn').textContent=fh.beaming?('Beaming '+TYPES[fh.type].name+' — let go to stop'):(fh.gathering?((fh.gatherActive?'Gathering ':'Holding ')+TYPES[fh.type].name+' '+Math.round(fh.charge)+(fh.palmForm==='beam'?' — hold to beam':' — let go to cast')):('Hold · Gather '+TYPES[fh.type].name));
   $('gatherBtn').textContent='Cycle mana → '+TYPES[CYCLE_TYPES[(CYCLE_TYPES.indexOf(fh.type)+1)%CYCLE_TYPES.length]].name;
   $('gatherBtn').disabled=fh.gathering;
   $('castBtn').disabled=!(fh.gathering&&fh.charge>=MIN_CAST);
@@ -6958,13 +7280,15 @@ function refreshChargeBar(){
   sec.style.width=S.inVR?Math.min(100,other.charge)+'%':'0%';
   sec.style.background=TYPES[other.type].css;
   var lbl=$('chargeLabel');
-  if(h.gathering) lbl.textContent='Gathering '+TYPES[h.type].name+' — '+Math.round(h.charge)+
-    ' → '+FORMS[h.palmForm].name+
+  if(h.gathering) lbl.textContent=(h.beaming?'Beaming ':(h.gatherActive?'Gathering ':'Holding '))+
+    TYPES[h.type].name+' — '+Math.round(h.charge)+
+    ' → '+formLabel(h)+
     (h.palmForm==='arc'?' sweep '+Math.round(currentSweep(h).width)+'°':' ('+FORMS[h.palmForm].palm+')')+
-    ' @ '+gazeLabel()+' · open fingers / let go to release · Fist = cancel'+
-    (h.charge>=100?' · FULL':'');
+    ' @ '+gazeLabel()+' · '+clawLabel(h)+
+    (h.beaming?' · end stop-palm / let go to stop':' · open / let go to release')+
+    ' · Fist = cancel'+(h.charge>=100?' · FULL':'');
   else if(S.inVR) lbl.textContent='L '+TYPES[HANDS.left.type].name+' · R '+TYPES[HANDS.right.type].name+
-    ' — claw fingertips to gather, open to release at any amount';
+    ' — softball claw to gather, open to release, held stop-palm to Beam';
   else lbl.textContent=TYPES[h.type].name+' · '+FORMS[h.palmForm].name+' ('+FORMS[h.palmForm].palm+') ready — hold Gather, let go to cast';
 }
 function holdButton(el,start,stop,isActive){
@@ -7010,6 +7334,7 @@ window.addEventListener('keydown',function(e){
   else if(e.code==='KeyR') setForm('arc','flat');
   else if(e.code==='KeyY') setForm('rain','flat');
   else if(e.code==='KeyU') setForm('ring','flat');
+  else if(e.code==='KeyB') setForm('beam','flat');
 });
 window.addEventListener('keyup',function(e){
   if(e.code==='Space') releaseCast('flat',true);
@@ -7044,8 +7369,13 @@ function pointerRay(e){
   raycaster.setFromCamera(nd,camera); return raycaster;
 }
 function tracePlanePoint(e){
-  var ray=pointerRay(e).ray, plane=new THREE.Plane(new THREE.Vector3(0,0,1),1.55);
-  var p=new THREE.Vector3(); return ray.intersectPlane(plane,p)?p:null;
+  var ray=pointerRay(e).ray, p=new THREE.Vector3();
+  /* first point seeds the anchor on a fixed-depth plane; after that the
+     pointer ray intersects the anchored plane itself */
+  var plane=tracePlane
+    ? new THREE.Plane().setFromNormalAndCoplanarPoint(tracePlane.normal,tracePlane.origin)
+    : new THREE.Plane(new THREE.Vector3(0,0,1),1.55);
+  return ray.intersectPlane(plane,p)?p:null;
 }
 var flatTraceDown=false;
 renderer.domElement.addEventListener('pointerdown',function(e){
@@ -7121,7 +7451,7 @@ function makeSlot(side){
     pos:new THREE.Vector3(),rayOrigin:new THREE.Vector3(),dir:new THREE.Vector3(0,0,-1),
     vel:new THREE.Vector3(),prevPos:null,hoverRune:null,hoverDummy:null,pinchDist:1,
     metrics:null,palmNormal:new THREE.Vector3(0,0,-1),prevPalmNormal:null,
-    suppressGather:false,cycleLatch:false,triggerGather:false,pose:false,drawPos:new THREE.Vector3(),drawLight:drawLight,
+    suppressGather:false,cycleLatch:false,triggerGather:false,pose:false,clawSince:0,clawArmed:true,beamDropSince:0,drawPos:new THREE.Vector3(),drawLight:drawLight,
     joints:joints,bones:bones,laser:laser,ring:ring,ctrl:ctrl,jointMat:jointMat};
 }
 var slots={left:makeSlot('left'),right:makeSlot('right')};
@@ -7140,7 +7470,7 @@ function slotPinchStart(slot){
   if(slot.hoverRune){ slot.suppressGather=true; slot.hoverRune.userData.activate(slot); return; }
   if(slot.hoverDummy){ slot.suppressGather=true; setTarget(slot.hoverDummy.idx); return; }
   // Controllers: hold trigger to gather, release to cast. Hands: pinch alone
-  // does nothing — claw fingertips together gathers, opening releases.
+  // does nothing — softball claw gathers, opening releases, held stop-palm beams.
   if(slot.kind==='controller'){ slot.triggerGather=true; startGather(slot); }
 }
 function slotPinchEnd(slot){
@@ -7162,12 +7492,38 @@ function classifyPalm(normal,handY,headY){
   if(Math.abs(normal.dot(right))>0.55) return 'arc';
   return 'bolt';
 }
+/* Softball-claw geometry (all metres, from WebXR joint positions).
+   The gather pose is clutching an imaginary softball ~9-10cm across:
+   fingertips curled toward the palm but HELD APART on a sphere, thumb
+   opposed — explicitly NOT fingertips touching each other.
+   Thresholds (tuned from joint geometry, forgiving bands):
+   - finger straightness = |knuckle->tip| / chain length: open ~0.95,
+     relaxed ~0.85-0.92, softball claw ~0.55-0.78, fist ~0.25-0.45.
+   - fingertip-to-palm distance: claw ~0.082-0.122, fist <0.082, open >0.116.
+   - cage centre = knuckle line − 1.8cm toward wrist + 4.4cm out of palm;
+     fingertip/thumb radius to it ~0.043-0.057 (the softball surface).
+   - adjacent fingertip spacing: claw ~0.024-0.052 (apart), stop-palm
+     <=0.036 mean (touching side by side), spread-open >0.038.
+   - thumb opposed: tip on the cage sphere, in front of the palm plane,
+     0.03-0.11 from the index tip (opposed, not pinching).
+   Claw quality is a weighted band score; entering gather needs >=0.58,
+   staying gathered only >=0.42 (hysteresis), rate scales with quality. */
+function bandScore(x,lo,idealLo,idealHi,hi){
+  if(x<=lo||x>=hi) return 0;
+  if(x>=idealLo&&x<=idealHi) return 1;
+  if(x<idealLo) return (x-lo)/Math.max(1e-9,idealLo-lo);
+  return (hi-x)/Math.max(1e-9,hi-idealHi);
+}
+var FINGER_CHAINS=[[5,6,7,8,9],[10,11,12,13,14],[15,16,17,18,19],[20,21,22,23,24]];
 function handMetrics(positions,side){
   var tips=[9,14,19,24].map(function(i){return positions[i];});
   if(tips.some(function(t){return !t;})||!positions[0]||!positions[4]) return null;
   var palm=new THREE.Vector3();
   [0,5,10,15,20].forEach(function(i){ if(positions[i]) palm.add(positions[i]); });
   palm.multiplyScalar(0.2);
+  var palmSurface=new THREE.Vector3();
+  [5,10,15,20].forEach(function(i){ if(positions[i]) palmSurface.add(positions[i]); });
+  palmSurface.multiplyScalar(0.25);
   var centroid=new THREE.Vector3();
   tips.forEach(function(t){centroid.add(t);}); centroid.multiplyScalar(0.25);
   var spread=0,extension=0;
@@ -7180,14 +7536,87 @@ function handMetrics(positions,side){
     if(side==='left') normal.multiplyScalar(-1);
     if(normal.lengthSq()>1e-8) normal.normalize(); else normal.set(0,0,-1);
   }
-  return {spread:spread,extension:extension,palm:palm,centroid:centroid,normal:normal,
+  var fingerDir=(positions[10]||palmSurface).clone().sub(positions[0]);
+  fingerDir.add(normal.clone().multiplyScalar(-fingerDir.dot(normal)));
+  if(fingerDir.lengthSq()<1e-8) fingerDir.set(0,1,0);
+  fingerDir.normalize();
+  var across=(positions[5]||palmSurface).clone().sub(positions[20]||palmSurface);
+  across.add(normal.clone().multiplyScalar(-across.dot(normal)));
+  if(across.lengthSq()<1e-8) across.set(1,0,0);
+  across.normalize();
+  var cageCenter=palmSurface.clone()
+    .add(fingerDir.clone().multiplyScalar(-0.018))
+    .add(normal.clone().multiplyScalar(0.044));
+  /* per-finger curl */
+  var straight=[],curlAngles=[],tipExts=[];
+  FINGER_CHAINS.forEach(function(chain,fi){
+    var pts=chain.map(function(i){return positions[i];});
+    tipExts.push(tips[fi].distanceTo(palm));
+    if(pts.some(function(q){return !q;})){ straight.push(0.85); curlAngles.push(30); return; }
+    var chainLen=0,curl=0;
+    for(var i=1;i<pts.length;i++) chainLen+=pts[i].distanceTo(pts[i-1]);
+    for(var j=1;j<pts.length-1;j++){
+      var a=pts[j].clone().sub(pts[j-1]).normalize();
+      var b=pts[j+1].clone().sub(pts[j]).normalize();
+      curl+=Math.acos(Math.max(-1,Math.min(1,a.dot(b))))*180/Math.PI;
+    }
+    straight.push(chainLen>1e-6?pts[4].distanceTo(pts[0])/chainLen:0.85);
+    curlAngles.push(curl);
+  });
+  var avgStraight=straight.reduce(function(a,b){return a+b;},0)/4;
+  var minStraight=Math.min.apply(null,straight);
+  var avgCurl=curlAngles.reduce(function(a,b){return a+b;},0)/4;
+  var maxTipExt=Math.max.apply(null,tipExts);
+  /* fingertip spacing (held apart vs touching) */
+  var adj=[tips[0].distanceTo(tips[1]),tips[1].distanceTo(tips[2]),
+           tips[2].distanceTo(tips[3])];
+  var adjMean=(adj[0]+adj[1]+adj[2])/3;
+  var adjMin=Math.min.apply(null,adj), adjMax=Math.max.apply(null,adj);
+  /* sphere fit around the cage centre */
+  var radii=tips.map(function(t){return t.distanceTo(cageCenter);});
+  var thumbTip=positions[4], thumbRadius=thumbTip.distanceTo(cageCenter);
+  var allRadii=radii.concat([thumbRadius]);
+  var radiusMean=allRadii.reduce(function(a,b){return a+b;},0)/allRadii.length;
+  var radiusStd=Math.sqrt(allRadii.reduce(function(a,r){
+    return a+(r-radiusMean)*(r-radiusMean);},0)/allRadii.length);
+  var thumbNormalOff=thumbTip.clone().sub(palmSurface).dot(normal);
+  var thumbAcrossOff=thumbTip.clone().sub(palmSurface).dot(across);
+  var thumbIndex=thumbTip.distanceTo(tips[0]);
+  var curlScore=bandScore(avgStraight,0.36,0.52,0.78,0.92);
+  var sphereScore=bandScore(radiusMean,0.032,0.043,0.057,0.070)*
+    bandScore(radiusStd,0.030,0,0.012,0.030);
+  var tipPalmScore=bandScore(extension,0.060,0.082,0.122,0.145);
+  var spreadScore=bandScore(adjMean,0.014,0.024,0.052,0.070)*
+    bandScore(adjMin,0.006,0.016,0.060,0.090);
+  var thumbScore=bandScore(thumbRadius,0.028,0.040,0.060,0.082)*0.45+
+    bandScore(thumbNormalOff,-0.01,0.018,0.085,0.12)*0.25+
+    bandScore(thumbIndex,0.012,0.032,0.105,0.15)*0.30;
+  var clawQuality=curlScore*0.30+sphereScore*0.22+tipPalmScore*0.16+
+    spreadScore*0.14+thumbScore*0.18;
+  if(avgStraight>0.90) clawQuality*=0.35;       // straight fingers: not a claw
+  if(avgStraight<0.40) clawQuality*=0.30;       // fist-tight curl
+  if(extension<0.068) clawQuality*=0.35;        // fingertips at the palm
+  if(adjMean<0.017) clawQuality*=0.55;          // fingertips touching
+  var isFist=avgStraight<0.45&&extension<0.082&&maxTipExt<0.098;
+  var stopPose=avgStraight>0.86&&minStraight>0.78&&extension>0.108&&
+    adjMean<=0.037&&adjMax<=0.050;
+  var isOpen=(avgStraight>0.90&&extension>0.122&&adjMean>0.040)||
+    (extension>0.15&&avgStraight>0.86);
+  return {spread:spread,extension:extension,palm:palm,palmSurface:palmSurface,
+    centroid:centroid,normal:normal,fingerDir:fingerDir,across:across,
+    cageCenter:cageCenter,straightness:straight,avgStraight:avgStraight,
+    minStraight:minStraight,avgCurl:avgCurl,adjMean:adjMean,adjMin:adjMin,
+    adjMax:adjMax,radiusMean:radiusMean,radiusStd:radiusStd,
+    thumbRadius:thumbRadius,thumbNormalOff:thumbNormalOff,
+    thumbAcrossOff:thumbAcrossOff,clawQuality:clawQuality,
+    isFist:isFist,isOpen:isOpen,stopPose:stopPose,
+    beamOrigin:centroid.clone().multiplyScalar(0.55)
+      .add(palmSurface.clone().multiplyScalar(0.45))
+      .add(normal.clone().multiplyScalar(0.02)),
     thumbPinky:positions[4].distanceTo(positions[24]),
-    indexExt:positions[9].distanceTo(palm),
-    middleExt:positions[14].distanceTo(palm),
-    ringExt:positions[19].distanceTo(palm),
-    pinkyExt:positions[24].distanceTo(palm),
-    thumbExt:positions[4].distanceTo(palm),
-    thumbIndex:positions[4].distanceTo(positions[9]),
+    indexExt:tipExts[0],middleExt:tipExts[1],ringExt:tipExts[2],
+    pinkyExt:tipExts[3],thumbExt:thumbTip.distanceTo(palm),
+    thumbIndex:thumbIndex,
     indexMiddle:positions[9].distanceTo(positions[14]),
     drawPos:positions[9].clone().add(positions[14]).multiplyScalar(0.5)};
 }
@@ -7237,10 +7666,15 @@ function updateXRInput(frame,dt){
         if(slot.metrics){
           slot.palmNormal.copy(slot.metrics.normal);
           var hh=HANDS[side];
-          hh.origin=slot.metrics.centroid.clone();
+          hh.origin=slot.metrics.cageCenter.clone();
+          hh.clawQuality+=(slot.metrics.clawQuality-hh.clawQuality)*0.4;
+          hh.fingerSpacing=slot.metrics.adjMean;
+          hh.stopPose=slot.metrics.stopPose;
           var camY=camera.getWorldPosition(new THREE.Vector3()).y;
-          var predicted=classifyPalm(slot.palmNormal,slot.metrics.palm.y,camY);
-          if(predicted!==hh.palmForm){ hh.palmForm=predicted; hh.form=predicted; redrawRunes(); }
+          if(!hh.beaming&&hh.formLock!=='beam'){
+            var predicted=classifyPalm(slot.palmNormal,slot.metrics.palm.y,camY);
+            if(predicted!==hh.palmForm){ hh.palmForm=predicted; hh.form=predicted; redrawRunes(); }
+          }
         }
       }
       slot.squeeze=false;
@@ -7294,7 +7728,8 @@ function updateXRInput(frame,dt){
     } else { slot.laser.visible=false; slot.ring.visible=false; }
     if(slot.pinch&&!wasPinch) slotPinchStart(slot);
     if(!slot.pinch&&wasPinch) slotPinchEnd(slot);
-    if(HANDS[side].gathering) recordSweep(HANDS[side],slot.pos);
+    if(HANDS[side].gathering)
+      recordSweep(HANDS[side],slot.kind==='hand'&&slot.metrics?slot.metrics.cageCenter:slot.pos);
     if(slot.kind==='controller'){
       if(slot.squeeze&&!wasSqueeze){
         if(HANDS[side].gathering) cancelGather(HANDS[side],'grip');
@@ -7334,8 +7769,7 @@ function updateXRInput(frame,dt){
          hand (or the confirm hand) clears this way — a fist on a gathering
          hand still cancels that gather below. Short hold beats tracking
          glitches; it lands inside the pose-exit grace window. */
-      var fistDraw=m.extension<0.070&&m.spread<0.038&&
-        Math.max(m.indexExt,m.middleExt,m.ringExt,m.pinkyExt)<0.085;
+      var fistDraw=m.isFist;
       var fistClears=(S.mode==='tracing'&&traceHand===h)||
         (S.mode==='confirm'&&S.confirm&&S.confirm.handKey===h.key);
       if(fistClears&&fistDraw&&!h.gathering){
@@ -7365,35 +7799,163 @@ function updateXRInput(frame,dt){
         }
         slot.pose=false; slot.poseHoldOff=false;
       }
-      if(pose||(S.mode==='tracing'&&!(h.gathering&&traceHand!==h))){ /* drawing: skip claw/open/cycle */ }
-      else {
-      /* Gather/release with hysteresis: claw (fingertips close to touching,
-         curled toward palm) starts/continues gathering; only a clear open
-         (fingers extended + spread) releases — at whatever charge. */
-      var claw=(m.spread<0.040&&m.extension<0.108)||m.extension<0.078;
-      var opened=(m.extension>0.128&&m.spread>0.046)||m.extension>0.15;
-      if(opened) slot.suppressGather=false;
-      // thumb-tip to pinky-tip, other fingers extended = cycle mana type
-      if(!h.gathering&&m.thumbPinky<0.026&&m.indexExt>0.115&&m.extension>0.10){
-        if(!slot.cycleLatch){ slot.cycleLatch=true; slot.suppressGather=true; cycleType(slot); }
-      }
-      if(m.thumbPinky>0.045) slot.cycleLatch=false;
-      /* full fist held a beat while gathering = cancel (95% returned);
-         armed only after the gather is underway so clawing tight to start
-         doesn't self-cancel; never releases, never Ring/Nova */
-      var fist=m.extension<0.070&&m.spread<0.038&&
-        Math.max(m.indexExt,m.middleExt,m.ringExt,m.pinkyExt)<0.085;
-      if(h.gathering&&fist&&performance.now()-h.gatherStartedAt>650){
-        if(!h.fistSince) h.fistSince=performance.now();
-        else if(performance.now()-h.fistSince>380){
-          cancelGather(h,'fist'); slot.suppressGather=true;
+      var nowMs=performance.now(), fist=m.isFist;
+      /* Beam target: gazed dummy first, else the dummy the palm faces.
+         Stop-palm = all fingers extended + touching side by side, palm
+         facing that target. */
+      var gazeTarget=(S.gazeEnabled&&S.gazeDummy!=null)?dummies[S.gazeDummy]:null;
+      var palmTarget=null,palmAlign=-1,gazeAlign=-1;
+      dummies.forEach(function(d){
+        var dir=dummyChest(d).sub(m.palmSurface).normalize();
+        var align=m.normal.dot(dir);
+        if(d===gazeTarget) gazeAlign=align;
+        if(align>palmAlign){palmAlign=align;palmTarget=d;}
+      });
+      var beamTarget=null;
+      if(gazeTarget&&gazeAlign>0.42) beamTarget=gazeTarget;
+      else if(palmTarget&&palmAlign>0.62) beamTarget=palmTarget;
+      h.palmFacing=beamTarget?(beamTarget===gazeTarget?gazeAlign:palmAlign):palmAlign;
+      var stopTowardTarget=m.stopPose&&!!beamTarget&&h.palmFacing>0.52&&!pose;
+      if(h.beaming){
+        h.beamOrigin=m.beamOrigin.clone();
+        h.clawState='Beam (stop-palm)';
+        var curAlign=-1;
+        if(h.beamTarget){
+          var curDir=dummyChest(h.beamTarget).sub(m.palmSurface).normalize();
+          curAlign=m.normal.dot(curDir);
         }
-      }else h.fistSince=0;
-      if(h.gathering){
-        if(opened) releaseCast(slot);
-      } else if(claw&&!slot.suppressGather&&!slot.hoverRune){
-        startGather(slot);
+        var holdingStop=m.stopPose&&!fist&&!pose&&
+          (curAlign>0.32||gazeTarget===h.beamTarget);
+        /* switching target: head + palm both move to a new dummy and stay
+           there briefly — ramp/tier reset on the switch */
+        if(holdingStop&&beamTarget&&beamTarget!==h.beamTarget&&
+           gazeTarget===beamTarget&&h.palmFacing>0.62){
+          if(h.beamSwitchTarget!==beamTarget){
+            h.beamSwitchTarget=beamTarget; h.beamSwitchSince=nowMs;
+          }else if(nowMs-h.beamSwitchSince>180){
+            h.beamTarget=beamTarget; h.beamTime=0; h.beamRamp=0.75;
+            h.beamTier=1; h.beamDrain=BEAM_TIERS[0].drain;
+            h.beamSwitchTarget=null; h.beamArcAt=nowMs+1100;
+            toast('Beam → '+beamTarget.name+' · ramp reset',1500);
+          }
+        }else h.beamSwitchTarget=null;
+        if(fist){
+          stopBeam(h,'Beam stopped — fist cancels the remaining '+
+            Math.round(h.charge)+' mana (95% back).',false);
+          /* fall through to fist-cancel below */
+        }else if(holdingStop){
+          slot.beamDropSince=0;
+        }else{
+          if(!slot.beamDropSince) slot.beamDropSince=nowMs;
+          if(m.isOpen||pose||m.clawQuality>=0.5||
+             nowMs-slot.beamDropSince>170){
+            stopBeam(h,'Beam stopped — '+Math.round(h.charge)+
+              ' mana still held. Claw to gather, stop-palm to resume, fist to cancel.',false);
+            slot.suppressGather=true; slot.clawArmed=false;
+            h.holdPausedSince=nowMs;
+          }
+        }
       }
+      if(!h.beaming&&h.gathering&&stopTowardTarget&&
+         S.mode!=='tracing'&&S.mode!=='confirm'){
+        /* Pending Beam vs Shard: opening into a stop-palm does NOT cast
+           instantly. Hold ~250ms = Beam; exit sooner (flick/spread/close)
+           = Shard. Below startup cost a held stop-palm just holds. */
+        if(!h.pendingBeamSince){ h.pendingBeamSince=nowMs; h.beamDenied=false; }
+        h.gatherActive=false; h.holdPaused=true;
+        h.clawState=h.charge>=BEAM_START_COST?'stop-palm — hold for Beam':
+          'stop-palm — need +'+Math.ceil(BEAM_START_COST-h.charge)+' mana for Beam';
+        if(nowMs-h.pendingBeamSince>=BEAM_HOLD_MS){
+          if(h.charge>=BEAM_START_COST){
+            h.beamOrigin=m.beamOrigin.clone();
+            startBeam(h,beamTarget,'hand');
+          }else if(!h.beamDenied){
+            h.beamDenied=true;
+            toast('Beam needs '+BEAM_START_COST+' gathered mana — gather '+
+              Math.ceil(BEAM_START_COST-h.charge)+' more (claw), then stop-palm.',2100);
+          }
+        }
+      }else if(!h.beaming&&h.pendingBeamSince){
+        var heldMs=nowMs-h.pendingBeamSince;
+        h.pendingBeamSince=0;
+        if(h.gathering&&heldMs<BEAM_HOLD_MS&&!fist){
+          /* quick open-and-release/flick remains Shard (or the palm form
+             it rotated into) */
+          if(h.palmForm==='beam'){ h.palmForm='bolt'; h.form='bolt'; h.formLock=''; }
+          h.holdPaused=false;
+          releaseCast(slot);
+          slot.suppressGather=true; slot.clawArmed=false;
+        }else if(h.gathering){
+          h.holdPaused=true; h.gatherActive=false; h.holdPausedSince=nowMs;
+          h.clawState='charge held';
+        }
+      }
+      if(pose||(S.mode==='tracing'&&!(h.gathering&&traceHand!==h))){
+        /* drawing: skip claw/open/cycle; a held charge just pauses */
+        if(h.gathering&&!h.beaming){ h.gatherActive=false; h.holdPaused=true;
+          h.clawState='symbol pose'; }
+        slot.clawSince=0;
+      }else if(h.beaming){
+        /* beam continuation handled above */
+      }else{
+        var quality=h.clawQuality;
+        if(!h.gathering){
+          h.clawState=fist?'fist':(m.stopPose?'stop-palm':(m.isOpen?'open':
+            (quality>=0.58?'claw':(quality>=0.42?'loose claw':'relaxed'))));
+          if((m.isOpen||h.clawState==='relaxed')&&!fist){
+            slot.suppressGather=false; slot.clawArmed=true;
+          }
+          // thumb-tip to pinky-tip, other fingers extended = cycle mana type
+          if(m.thumbPinky<0.026&&m.indexExt>0.115&&m.extension>0.10&&!m.stopPose){
+            if(!slot.cycleLatch){ slot.cycleLatch=true; slot.suppressGather=true;
+              slot.clawArmed=false; cycleType(slot); }
+          }
+          if(m.thumbPinky>0.045) slot.cycleLatch=false;
+          /* softball claw starts gathering: quality gate + brief sustain so
+             passing through a claw shape while opening/closing doesn't fire */
+          if(quality>=0.58&&!fist&&slot.clawArmed&&!slot.suppressGather&&
+             !slot.hoverRune&&S.mode!=='confirm'){
+            if(!slot.clawSince) slot.clawSince=nowMs;
+            else if(nowMs-slot.clawSince>=90){
+              startGather(slot); h.clawState='claw'; slot.clawSince=0;
+            }
+          }else slot.clawSince=0;
+        }else{
+          /* full fist held a beat while gathering/holding = cancel the
+             remaining charge (95% returned); armed only after the gather
+             is underway so tightening the claw doesn't self-cancel */
+          if(fist&&nowMs-h.gatherStartedAt>650){
+            h.gatherActive=false; h.clawState='fist — cancelling';
+            if(!h.fistSince) h.fistSince=nowMs;
+            else if(nowMs-h.fistSince>380){
+              cancelGather(h,'fist');
+              slot.suppressGather=true; slot.clawArmed=false;
+            }
+          }else h.fistSince=0;
+          if(h.gathering){
+            if(h.holdPaused&&!m.isOpen&&quality<0.42&&!fist&&
+               h.holdPausedSince&&nowMs-h.holdPausedSince>700){
+              /* long-relaxed after a Beam stop / loose claw: next clear
+                 open releases the held charge as normal */
+              h.holdPaused=false;
+            }
+            if(m.isOpen&&!h.holdPaused&&!h.pendingBeamSince){
+              releaseCast(slot);
+              slot.suppressGather=true; slot.clawArmed=false;
+            }else if(quality>=0.42&&!fist){
+              /* claw held (hysteresis: looser than the entry gate) or
+                 resumed after a pause — gathering continues, rate follows
+                 quality; slight movement never drops the charge */
+              h.holdPaused=false; h.holdPausedSince=0;
+              h.gatherActive=true; h.gatherSource='hand';
+              h.clawState=quality>=0.58?'claw':'loose claw';
+            }else{
+              if(!h.holdPaused) h.holdPausedSince=nowMs;
+              h.gatherActive=false; h.holdPaused=true;
+              h.clawState=fist?'fist':(m.stopPose?'stop-palm':'held — relaxed');
+            }
+          }
+        }
       }
     }
   });
@@ -7602,7 +8164,7 @@ $('vrRetryBtn').addEventListener('click',enterVrNow);
 renderer.xr.addEventListener('sessionstart',function(){
   S.inVR=true; hideVrFail(); $('helpPanel').classList.remove('open');
   setVrStatus('VR running — immersive session live.','ok');
-  toast('In VR — head-gaze on: look at a dummy or ground point to target it. Choose mana, claw fingertips to gather, open fingers to release at any amount.',4200);
+  toast('In VR — head-gaze on: look at a dummy or ground point to target it. Choose mana, softball claw (fingertips apart) to gather, open to release, held stop-palm to Beam.',4600);
   refreshUI();
 });
 renderer.xr.addEventListener('sessionend',function(){
@@ -7690,13 +8252,24 @@ function tick(time,frame){
       dismissConfirm();
       toast('Kept '+keepType+' — no type change.',1800);
     }
-    // charge mechanics: each gathering hand accumulates continuously;
-    // no decay, no backlash — full is only an indicator, release anytime.
+    // charge mechanics: a held softball claw accumulates continuously, rate
+    // scaled by claw quality; a loose/relaxed hand only holds the charge.
+    // No decay, no backlash — full is only an indicator, release anytime.
     ['left','right','flat'].forEach(function(k){
       var h=HANDS[k];
-      if(h.gathering){
-        var rate=48*(h.type==='lightning'?1.3:(h.type==='water'?1.1:1));
+      if(h.gathering&&h.gatherActive&&!h.beaming){
+        var rate=48*(h.type==='lightning'?1.3:(h.type==='water'?1.1:1))*
+          clawRateScale(h);
         h.charge=Math.min(100,h.charge+rate*dt);
+      }
+      /* flat / controller Beam: holding Gather/trigger charges past the
+         startup cost to BEAM_AUTO_IGNITE (so drain mana remains after the
+         startup payment), then the beam ignites and runs while held */
+      if(h.gathering&&h.gatherActive&&!h.beaming&&h.palmForm==='beam'&&
+         (k==='flat'||h.gatherSource==='controller')&&h.charge>=BEAM_AUTO_IGNITE){
+        var bt=(S.gazeEnabled&&S.gazeDummy!=null)?dummies[S.gazeDummy]:dummies[S.target];
+        h.beamOrigin=(h.origin||flatAnchor).clone();
+        startBeam(h,bt,k==='flat'?'flat':'controller');
       }
     });
     // dummy effects + animation
@@ -7705,9 +8278,10 @@ function tick(time,frame){
       Object.keys(d.effects).forEach(function(k){
         var e=d.effects[k];
         if(t>=e.until){ delete d.effects[k]; return; }
-        if(TYPES[k].slow!=null) slow=Math.min(slow,TYPES[k].slow);
+        var effSlow=e.slowOverride!=null?e.slowOverride:TYPES[k].slow;
+        if(effSlow!=null) slow=Math.min(slow,effSlow);
         if(t>=e.nextTick){ e.nextTick=t+0.5;
-          applyHit(d,e.power*TYPES[k].dot/TYPES[k].dur*0.5,k,false); }
+          applyHit(d,e.power*TYPES[k].dot/TYPES[k].dur*0.5*(e.stacks||1),k,false); }
       });
       d.toppleV+=(-d.topple*30-d.toppleV*6)*dt;
       d.topple=Math.max(-0.15,Math.min(1.15,d.topple+d.toppleV*dt));
@@ -7775,13 +8349,17 @@ function tick(time,frame){
       var anchor=h.origin||flatAnchor;
       o.group.position.lerp(anchor,Math.min(1,dt*16));
       var full=h.charge>=100;
-      var sc=0.032+(h.charge/100)*0.105+Math.sin(t*7)*0.004+(full?Math.sin(t*18)*0.012:0);
+      /* orb sized to fit inside the softball claw: ~4.4cm across at a tap,
+         growing to ~9.4cm (softball) at full charge, centered in the cage */
+      var sc=0.022+(h.charge/100)*0.025+Math.sin(t*7)*0.0015+(full?Math.sin(t*18)*0.003:0);
       o.core.scale.setScalar(sc); o.glow.scale.setScalar(sc);
       var col=new THREE.Color(TYPES[h.type].color);
       if(full&&Math.sin(t*18)>0) col.lerp(new THREE.Color(0xffffff),0.65);
       o.core.material.color.copy(col); o.glow.material.color.copy(col);
       o.light.color.copy(col); o.light.intensity=3+h.charge*0.07;
     });
+    updateAnchorFrame(dt);
+    updateBeams(dt);
     // flames, banner, trails
     (window.__flames||[]).forEach(function(f,i){
       f.scale.set(1,1+Math.sin(t*11+i*1.7)*0.22,1); });
@@ -7829,8 +8407,14 @@ renderer.setAnimationLoop(tick);
 /* debug / verification hooks */
 window.__castingTest={
   getState:function(){
-    function hs(h){return {type:h.type,charge:Math.round(h.charge),gathering:h.gathering,
-      form:h.palmForm};}
+    function hs(h){return {type:h.type,charge:+h.charge.toFixed(1),gathering:h.gathering,
+      form:h.palmForm,formLabel:formLabel(h),gatherActive:h.gatherActive,
+      holdPaused:!!h.holdPaused,clawQuality:+h.clawQuality.toFixed(3),
+      clawState:h.clawState,fingerSpacing:+h.fingerSpacing.toFixed(3),
+      stopPose:!!h.stopPose,pendingBeam:!!h.pendingBeamSince,
+      beaming:h.beaming,beamTarget:h.beamTarget?h.beamTarget.name:null,
+      beamTier:h.beamTier,beamDrain:h.beamDrain,beamRamp:+h.beamRamp.toFixed(2),
+      beamTime:+h.beamTime.toFixed(2)};}
     return {mode:S.mode,activeHand:S.activeHand,
       hands:{left:hs(HANDS.left),right:hs(HANDS.right),flat:hs(HANDS.flat)},
       type:HANDS.flat.type,form:HANDS.flat.palmForm,charge:Math.round(HANDS.flat.charge),
@@ -7842,7 +8426,15 @@ window.__castingTest={
       lastCast:S.lastCast,manaPool:S.manaPool,lastCancel:S.lastCancel,lastClear:S.lastClear,
       trace:{strokes:traceStrokes.length,current:!!currentStroke,
         hand:traceHand?traceHand.key:null,
-        finalizeInMs:traceFinalizeAt?Math.max(0,Math.round(traceFinalizeAt-performance.now())):null},
+        finalizeInMs:traceFinalizeAt?Math.max(0,Math.round(traceFinalizeAt-performance.now())):null,
+        anchor:tracePlane?{x:+tracePlane.origin.x.toFixed(3),
+          y:+tracePlane.origin.y.toFixed(3),z:+tracePlane.origin.z.toFixed(3),
+          normal:{x:+tracePlane.normal.x.toFixed(3),y:+tracePlane.normal.y.toFixed(3),
+                  z:+tracePlane.normal.z.toFixed(3)}}:null,
+        frame:anchorFrame?{opacity:+anchorFrame.opacity.toFixed(2),
+          bounds:{x0:+anchorFrame.target.x0.toFixed(2),y0:+anchorFrame.target.y0.toFixed(2),
+                  x1:+anchorFrame.target.x1.toFixed(2),y1:+anchorFrame.target.y1.toFixed(2)},
+          fading:!!anchorFrame.fadeAt}:null},
       traceStatus:S.traceStatus,
       confirm:S.confirm?{handKey:S.confirm.handKey,
         candidates:S.confirm.candidates.map(function(c){
@@ -7869,11 +8461,32 @@ window.__castingTest={
     var h=HANDS[handKey]||HANDS.flat;
     h.type=type; h.palmForm=form; h.form=form; h.gathering=true; h.charge=charge;
     h.flick=1; h.flickAt=nowSec(); h.gatherStartedAt=performance.now()-1000;
+    h.gatherActive=true; h.gatherSource=h.key==='flat'?'flat':'hand';
+    h.holdPaused=false; h.formLock=form==='beam'?'beam':'';
     h.sweepSamples=[]; h.flatSweepDeg=0;
     S.activeHand=h.key; syncMode(); refreshUI(); },
   toggleGaze:toggleGaze,
   setGazeEnabled:function(v){ if(!!v!==S.gazeEnabled) toggleGaze(); },
   setGazeNDC:function(x,y){ flatGazeNDC.set(x,y); },
+  startBeam:function(handKey,targetIdx){
+    var h=HANDS[handKey]||HANDS.flat;
+    h.beamOrigin=(h.origin||new THREE.Vector3(0.45,1.15,-0.9)).clone();
+    return startBeam(h,dummies[targetIdx||0],'test'); },
+  stopBeam:function(handKey){ return stopBeam(HANDS[handKey]||HANDS.flat,'',false); },
+  setPool:function(n){ S.manaPool=n; refreshUI(); },
+  beamEconomy:{startCost:BEAM_START_COST,holdMs:BEAM_HOLD_MS,autoIgnite:BEAM_AUTO_IGNITE,tiers:BEAM_TIERS},
+  handMetrics:function(positions,side){
+    var pts=positions.map(function(q){
+      return q?new THREE.Vector3(q[0],q[1],q[2]):null; });
+    var m=handMetrics(pts,side||'right');
+    if(!m) return null;
+    return {clawQuality:+m.clawQuality.toFixed(3),avgStraight:+m.avgStraight.toFixed(3),
+      avgCurl:Math.round(m.avgCurl),extension:+m.extension.toFixed(3),
+      adjMean:+m.adjMean.toFixed(3),radiusMean:+m.radiusMean.toFixed(3),
+      radiusStd:+m.radiusStd.toFixed(3),thumbRadius:+m.thumbRadius.toFixed(3),
+      isFist:m.isFist,isOpen:m.isOpen,stopPose:m.stopPose,
+      cage:{x:+m.cageCenter.x.toFixed(3),y:+m.cageCenter.y.toFixed(3),
+            z:+m.cageCenter.z.toFixed(3)}}; },
   recognize:function(strokes){return recognizeStrokes(strokes);},
   decide:function(strokes){return decideRecognition(recognizeStrokes(strokes));},
   traceStroke:function(pts2){ if(S.mode!=='tracing') enterTrace('flat');
