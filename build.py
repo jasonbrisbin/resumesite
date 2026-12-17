@@ -44,14 +44,15 @@ def build():
         shutil.copytree(img_src, img_dst)
         print(f"Copied img/")
 
-    # Copy casting test directory if present
-    casting_src = os.path.join(SRC_DIR, "casting")
-    casting_dst = os.path.join(DIST_DIR, "casting")
-    if os.path.exists(casting_src):
-        if os.path.exists(casting_dst):
-            shutil.rmtree(casting_dst)
-        shutil.copytree(casting_src, casting_dst)
-        print(f"Copied casting/")
+    # Copy standalone WebXR test directories if present
+    for dirname in ("casting", "golf-drills"):
+        dir_src = os.path.join(SRC_DIR, dirname)
+        dir_dst = os.path.join(DIST_DIR, dirname)
+        if os.path.exists(dir_src):
+            if os.path.exists(dir_dst):
+                shutil.rmtree(dir_dst)
+            shutil.copytree(dir_src, dir_dst)
+            print(f"Copied {dirname}/")
 
 
 if __name__ == "__main__":
