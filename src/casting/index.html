@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>Hand-Tracking Casting Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin:0; height:100%; overflow:hidden; background:#0d1524; }
@@ -164,7 +166,7 @@
   <h2>Casting — Emberfall Vale test</h2>
   <ol>
     <li><b>1 · Choose mana BEFORE gathering (each hand separately):</b> pinch a type rune with that hand, trace its symbol, or tap <b>thumb-tip to pinky-tip</b> with the other fingers extended to cycle quick types (Water → Lightning → Fire → Frost → Nature → Air → Light → Gravity → Arcane → Shadow). Types are grouped by archetype — Elemental △ (Water, Fire, Frost, Nature, Air, Lightning, Acid), Ethereal ☆ (Spirit, Disease, Blood, Shadow, Death, Dream), Cosmic ○ (Light, Time, Gravity, Arcane, Space), Order □ (Sound, Metal, Seal, Force, Protection). The chosen type is <b>locked</b> for that gather and shown by the orb colour + HUD (left hand starts on Water, right on Lightning). <b>Water leaves targets Wet; Lightning hitting a Wet target deals +60% and chains harder</b> — so a quick small Water area cast, then a bigger Lightning bolt, stacks.</li>
-    <li><b>2 · Gather — fingertips together:</b> bring your <b>fingertips close/touching together</b> in front of your palm, fingers curled so the tips meet as one cluster. Mana gathers continuously while the fingertips stay together — the orb grows <b>centred in your palm</b> (just off the palm surface, not at the wrist), bigger as charge builds; a tighter fingertip cluster gathers a little faster and the HUD shows fingertips-together quality. Slight loosening only pauses/holds the charge — it does not drop it. A relaxed hand does nothing. <b>Close into a fist to cancel/dissipate</b> (95% returned, 5% lost). There is no decay and no backlash: full charge (flashing orb) is only an indicator, never a gate, and you may sit at full safely.</li>
+    <li><b>2 · Gather — fingertips together:</b> bring your <b>fingertips close/touching together</b> in front of your palm, fingers curled so the tips meet as one cluster. Mana gathers continuously while the fingertips stay together — the orb grows <b>centred in your palm</b> (just off the palm surface, not at the wrist), bigger as charge builds; a tighter fingertip cluster gathers a little faster and the HUD shows fingertips-together quality. Slight loosening only pauses/holds the charge — it does not drop it. A relaxed hand does nothing. <b>Keep the gathering hand in your field of view:</b> fingertips together out of view gathers nothing, and if a gathering hand leaves your view the orb dims and gathering pauses for a brief ~0.4s edge grace — bring it back into view to resume, or the charge <b>dissipates (lost, no refund</b> — unlike the fist cancel below). <b>Exception: overhead Rain</b> (hand above your head, palm to the sky) may gather and hold out of view without dissipating, since that form requires the overhead position; the HUD notes the exception while it is active. <b>Close into a fist to cancel/dissipate</b> (95% returned, 5% lost). There is no decay and no backlash: full charge (flashing orb) is only an indicator, never a gate, and you may sit at full safely.</li>
     <li><b>Beam (continuous, one target) — stop-palm:</b> while a hand is gathering/holding charge, open into a <b>“stop” palm toward the gazed dummy: all four fingers fully extended and touching side by side, palm facing the target — and HOLD it for about a quarter second</b>. A continuous beam then runs from your palm/fingertips to that dummy while the stop pose is held. Starting it costs <b>18 gathered mana</b> up front (below that it will not start and the HUD says how much more to gather), then it drains gathered mana first and your pool second — 12/s, rising to 16/s then 21/s as the beam heats through its tiers, with damage scaling by tier and ramping up the longer it stays on the same target; switching target resets the ramp. Ending the stop pose (relax, spread, or close) stops the beam and keeps any remaining charge held; a full fist cancels that remainder (95% returned). <b>Shard vs Beam:</b> palm-forward with fingers <b>spread</b>, or a quick open-and-flick, is still an instant Shard; palm-forward with fingers <b>together and held</b> becomes Beam — the HUD predicted form shows <b>Beam (hold)</b> vs <b>Shard</b> while you gather so you can see which will fire. Flat: pick the <b>Beam</b> chip and hold Gather (it charges to 50, pays the 18 startup, then beams while held). Controller: cycle to Beam and hold trigger (same charge-to-50 ignition).</li>
     <li><b>3 · Release at ANY amount:</b> <b>open / extend your fingers</b> and whatever you have gathered casts immediately — a tiny quick spell or a full one. Power, radius, effect duration and shard count scale with the amount. No thrust is needed. Bring the fingertips together again straight away to gather the next spell; there is no cooldown.</li>
     <li><b>Palm orientation at release = form</b> (predicted form is shown in the HUD while you gather): <b>palm facing the target + open fully = Shard/Bolt</b> projectile · <b>palm down + fingers opening down = Area</b> on the ground under the enemies · <b>palm up + fingers opening = rising Column</b> · <b>palm to the side + open your fingers while sweeping the hand horizontally = Arc</b>, a fan of individual horizontal shards side by side across the angle you sweep (up to ~150° in front of you; a wider/faster sweep spreads the shards wider, a short sweep concentrates them; shard count and damage scale with charge; HUD shows live sweep width while gathering) · <b>hand above your head, palm to the sky + fingers opening = Rain</b>, a top-down rain over the target area (radius/duration scale with charge; Water rain wets, Fire rain burns, Frost hail slows). Palm-up at normal height is still the rising Column — Rain is palm-to-sky <i>overhead</i> · <b>palm to your chest + fingers opening toward you = Ring/Nova</b>, energy emits from your center and explodes outward in an expanding ring (radius/damage scale with charge).</li>
@@ -174,7 +176,7 @@
   <p><b>Accent legend</b> (planetary glyph grammar): dot = source/light · crescent = shadow/dream · cross = matter/seal · arrow = force/direction · bar = bound/stable · bolt = discharge · rays = radiance/holy · X = death/negation · drop = blood · eye/centre circle = spirit. Historical basis: alchemy triangles, planetary glyph accents, Platonic solids, tattva/godai shapes, pentagram spirit/matter, wuxing blending cycles.</p>
   <li><b>Cancel a cast:</b> while gathering, <b>close that hand into a full fist</b> (all fingertips curled to your palm) and hold it a beat — the gathered mana fizzles out with no cast and no cooldown, and <b>95% returns to your pool</b> (5% lost; HUD shows “+N returned (5% lost)”). Fallbacks: pinch the <b>Cancel</b> rune, controller grip or B/Y while gathering, or flat <b>Esc / C</b> key or the Cancel charge button. Fist-cancel never triggers Ring/Nova or a release.</li>
   <li><b>Head-gaze targeting (Quest 3 has no eye-tracking hardware — this is head direction):</b> a subtle center reticle shows where your head is looking. The dummy under the reticle is highlighted and a marker sits at the gaze point on the ground. While you gather, the predicted form + target preview follow your gaze live until release: <b>Area / Rain / Column</b> show a radius ring centered on the gaze ground point, scaling with charge; <b>Shard/Bolt</b> aim-assists toward the gazed dummy; <b>Arc</b> centers on your gaze direction; <b>Ring</b> stays centered on you. Release uses the current gaze target/point, so look at the cluster, gather Water, open palm-down to wet them, then look again and bolt Lightning into them. Toggle it off with the <b>Gaze</b> rune (bottom panel), a controller thumbstick click, the flat <b>Gaze</b> button, or <b>G</b> — off falls back to pinch/click dummy targeting.</li>
-  <p><b>In VR:</b> floating rune panels sit left (types, badges show L/R hand selections) and right (orientation forms); pinch while pointing at a rune to select it for that hand. Bring fingertips close/touching together to gather (orb centred in the palm), open fingers to release, fist to cancel (95% back); while holding charge, open into a held stop-palm (fingers together, palm to target) for Beam; quick open/flick or spread fingers = Shard. Both hands gather independently, so you can hold Water in one and Lightning in the other. Controllers mirror it: hold trigger to gather, release trigger to cast at any charge (with Beam selected, holding trigger charges then beams, releasing stops and keeps the remainder), squeeze or B/Y cycles orientation form (Bolt/Area/Column/Arc/Rain/Ring/Beam) — or cancels the gather while gathering — A/X cycles mana type, thumbstick click toggles head-gaze targeting. For Arc on controllers, sweep the controller sideways while releasing the trigger. No walking needed — seated or standing.</p>
+  <p><b>In VR:</b> floating rune panels sit left (types, badges show L/R hand selections) and right (orientation forms); pinch while pointing at a rune to select it for that hand. Bring fingertips close/touching together to gather (orb centred in the palm) with the hand in your field of view — out of view gathers nothing, and a gathering hand that leaves your view dissipates its charge after a ~0.4s grace (no refund; overhead Rain palm-to-sky is exempt) — open fingers to release, fist to cancel (95% back); while holding charge, open into a held stop-palm (fingers together, palm to target) for Beam; quick open/flick or spread fingers = Shard. Both hands gather independently, so you can hold Water in one and Lightning in the other. Controllers mirror it: hold trigger to gather, release trigger to cast at any charge (with Beam selected, holding trigger charges then beams, releasing stops and keeps the remainder), squeeze or B/Y cycles orientation form (Bolt/Area/Column/Arc/Rain/Ring/Beam) — or cancels the gather while gathering — A/X cycles mana type, thumbstick click toggles head-gaze targeting. For Arc on controllers, sweep the controller sideways while releasing the trigger. No walking needed — seated or standing.</p>
   <p><b>On Quest:</b> WebXR needs a <b>secure (HTTPS) page running top-level</b> in the Quest Browser. A wrapper frame (e.g. muse.ai around this page) can withhold XR permission, and a <b>downloaded HTML file opened from storage (file://) may never show the hand-tracking permission prompt at all</b> — the session request is refused by the file origin before any prompt. If Enter VR fails, a large red banner stays on screen with the exact diagnosis: secure context, protocol/origin, navigator.xr, the isSessionSupported('immersive-vr') result, and the exact requestSession error from both attempts (first with hand-tracking/local-floor/bounded-floor as optional features, then a bare retry with no features). Recovery: open the <b>HTTPS-hosted copy directly / top-level in the Quest Browser address bar</b>, tap the gold <b>Enter VR</b> button, allow hand tracking, and put the controllers down. There is no Save/Open step on this page — a screen asking about experiencing something in MR, offering Save or Open, or saying it will open within 10 minutes is Meta's send-to-headset queue, before this page has loaded.</p>
   <p>Flat mirror: the <b>mouse pointer is the gaze reticle</b> — move it over the yard to aim (it locks cyan on a dummy; the ground marker + preview ring follow it). Pick a type chip + orientation chip (Bolt palm-forward · Area palm-down · Column palm-up · Arc palm-side · Rain overhead palm-to-sky · Ring palm-to-chest), then <b>hold Gather (or Space) and let go to cast at any charge</b> — while holding Space you can keep moving the mouse to aim; the reticle freezes while the pointer is over the panels so button presses don't steal your aim. Keys: Q/W/E/R/Y/U/B = Bolt/Area/Column/Arc/Rain/Ring/Beam · hold Space gather, release Space to cast · C cycle mana (while gathering: C cancels, 95% returned) · G toggle gaze · F release now · T trace / finish trace · Esc clears an in-progress symbol (while gathering: cancels the charge). Flat Arc: pick the Arc chip, hold Gather, drag the mouse sideways to sweep (or release for a fixed fan scaled by charge). With gaze off, click a dummy to target it.</p>
 </div>
@@ -204,7 +206,7 @@
     <button class="util" id="deckToggle" type="button">Hide runes</button>
   </div>
 </div>
-<div id="version">v1.4 · Dec 17, 2026</div>
+<div id="version">v1.5 · Dec 18, 2026</div>
 <div id="errBox"></div>
 
 <script>
@@ -4962,7 +4964,8 @@ function makeHandState(key,type){
           holdPaused:false,formLock:'',beaming:false,beamTarget:null,beamTime:0,
           beamRamp:1,beamDrain:12,beamTier:1,beamOrigin:null,beamDamageBuffer:0,
           beamEffectAt:0,beamArcAt:0,beamSplashAt:0,beamSwitchTarget:null,
-          beamSwitchSince:0,beamLostSince:0,pendingBeamSince:0,fingerSpacing:0.04,stopPose:false,palmFacing:0};
+          beamSwitchSince:0,beamLostSince:0,pendingBeamSince:0,fingerSpacing:0.04,stopPose:false,palmFacing:0,
+          inView:true,viewBlocked:false,outOfViewSince:0,rainOverhead:false,viewAngle:null};
 }
 var HANDS={
   left:makeHandState('left','water'),
@@ -4976,7 +4979,7 @@ var S = {
   inputLabel:'Flat preview · mouse / touch', inVR:false,
   traceReturn:'idle', lastRecognized:'', message:'',
   gazeEnabled:true, gazeDummy:null, gazePoint:null, gazeDir:null, gazeBlocked:false,
-  lastCast:null, manaPool:0, lastCancel:null, traceStatus:'', confirm:null, lastClear:null,
+  lastCast:null, manaPool:0, lastCancel:null, lastDissipate:null, traceStatus:'', confirm:null, lastClear:null,
   lastThumbSelect:null
 };
 function handOf(x){
@@ -5359,6 +5362,9 @@ function dpsNow(){ var t=nowSec();
   var span=Math.min(10,Math.max(1,t-S.dmgEvents[0].t));
   return sum/span; }
 function gatherLabel(h){
+  if(h.gathering&&h.viewBlocked) return 'Hand out of view — gathering paused';
+  if(h.gathering&&h.rainOverhead&&!h.inView)
+    return 'Rain overhead — out-of-view exception'+(h.gatherActive?' · rate ×'+gatherRateScale(h).toFixed(2):' · charge held');
   if(h.beaming) return 'Beam → '+(h.beamTarget?h.beamTarget.name:'target')+
     ' · tier '+h.beamTier+' drain '+h.beamDrain+'/s · ramp ×'+h.beamRamp.toFixed(1)+
     ' · pool '+Math.floor(S.manaPool);
@@ -5375,7 +5381,7 @@ function gatherLabel(h){
 }
 function handLine(h,label){
   return label+' '+TYPES[h.type].name+' '+Math.round(h.charge)+
-    (h.beaming?' beaming':(h.gathering?(h.gatherActive?' gathering':' held'):''))+' → '+formLabel(h)+
+    (h.beaming?' beaming':(h.gathering?(h.viewBlocked?' paused (out of view)':(h.gatherActive?' gathering':' held')):''))+' → '+formLabel(h)+
     (h.gathering&&h.palmForm==='arc'?' sweep '+Math.round(currentSweep(h).width)+'°':' ('+FORMS[h.palmForm].palm+')')+
     (gatherLabel(h)?' · '+gatherLabel(h):'')+
     (h.charge>=100?' FULL':'');
@@ -5386,8 +5392,13 @@ function stepText(){
   var g=[];
   if(HANDS.left.gathering) g.push(handLine(HANDS.left,'Left'));
   if(HANDS.right.gathering) g.push(handLine(HANDS.right,'Right'));
-  if(g.length) return g.join(' · ')+' @ '+gazeLabel()+'. Fingertips together gathers (orb in palm, quality sets rate); open fingers to release at any amount — palm forward Bolt, down Area, up Column, side+sweep Arc, overhead palm-to-sky Rain, palm-to-chest Ring; open into a held stop-palm (fingers together, palm to target) for Beam; quick open/flick or spread fingers = Shard. Fist = cancel (95% returned).'+(S.gazeEnabled?' Look to move the target — preview follows your gaze.':'');
-  return 'Choose mana first (pinch rune, symbol-drawing pose: thumb out + index/middle together + ring/pinky closed, draw, then thumb alongside index to select instantly — unknown symbol = no change — or thumb-to-pinky cycle), fingertips close/touching together to gather (orb centred in palm), open to release, fist to cancel. '+(S.gazeEnabled?'Head-gaze on: look at a dummy or ground point to target it ('+gazeLabel()+'). ':'Head-gaze off: pinch a dummy to target it. ')+'L='+TYPES[HANDS.left.type].name+' · R='+TYPES[HANDS.right.type].name+'.';
+  if(g.length) return g.join(' · ')+' @ '+gazeLabel()+'. '+
+    ((HANDS.left.viewBlocked&&HANDS.left.gathering)||(HANDS.right.viewBlocked&&HANDS.right.gathering)
+      ?'Hand out of view — gathering paused; bring it back into view within the grace or the mana dissipates (no refund). '
+      :'Fingertips together gathers (orb in palm, quality sets rate) while the hand stays in view; ')+'open fingers to release at any amount — palm forward Bolt, down Area, up Column, side+sweep Arc, overhead palm-to-sky Rain, palm-to-chest Ring; open into a held stop-palm (fingers together, palm to target) for Beam; quick open/flick or spread fingers = Shard. Fist = cancel (95% returned).'+(S.gazeEnabled?' Look to move the target — preview follows your gaze.':'');
+  return (S.lastDissipate&&performance.now()-S.lastDissipate.at<6000
+    ?'Hand out of view — mana dissipated (−'+S.lastDissipate.amount+', no refund). ':'')+
+    'Choose mana first (pinch rune, symbol-drawing pose: thumb out + index/middle together + ring/pinky closed, draw, then thumb alongside index to select instantly — unknown symbol = no change — or thumb-to-pinky cycle), fingertips close/touching together to gather (orb centred in palm), open to release, fist to cancel. Keep the gathering hand in view — out of view gathers nothing and dissipates held charge after a short grace (overhead Rain exempt). '+(S.gazeEnabled?'Head-gaze on: look at a dummy or ground point to target it ('+gazeLabel()+'). ':'Head-gaze off: pinch a dummy to target it. ')+'L='+TYPES[HANDS.left.type].name+' · R='+TYPES[HANDS.right.type].name+'.';
 }
 function drawVRHud(){
   var ctx=hudCanvas.getContext('2d'), W=1024,H=300;
@@ -5420,6 +5431,8 @@ function drawVRHud(){
   var hudNote;
   if(S.mode==='confirm'&&S.confirm) hudNote='Pinch candidate: '+candidateSummary(S.confirm.candidates);
   else if(S.mode==='tracing'&&S.traceStatus) hudNote=S.traceStatus;
+  else if(S.lastDissipate&&performance.now()-S.lastDissipate.at<6000)
+    hudNote='Hand out of view — mana dissipated (−'+S.lastDissipate.amount+', no refund)';
   else if(S.lastCancel&&performance.now()-S.lastCancel.at<5000)
     hudNote='Cancelled: +'+S.lastCancel.refund+' returned'+(S.lastCancel.lost?' (5% lost)':'')+' · pool '+S.manaPool;
   else hudNote=eff.length?('Effects: '+eff.join(' · ')):'Wet + Lightning = +60% · Fist = cancel (95% back)';
@@ -5446,13 +5459,13 @@ function redrawRunes(){
 function makeOrb(){
   var g=new THREE.Group(); scene.add(g);
   var core=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),
-    new THREE.MeshBasicMaterial({color:0xffffff}));
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true}));
   var glow=new THREE.Mesh(new THREE.SphereGeometry(1.18,20,14),
     new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.18,depthWrite:false}));
   var light=new THREE.PointLight(0xffffff,6,4,1.6);
   g.add(core); g.add(glow); g.add(light);
   g.visible=false; g.position.set(0.45,1.15,-0.9);
-  return {group:g,core:core,glow:glow,light:light};
+  return {group:g,core:core,glow:glow,light:light,fadeUntil:0,fadeCharge:0,fadeType:null};
 }
 var ORBS={left:makeOrb(),right:makeOrb(),flat:makeOrb()};
 
@@ -5923,6 +5936,9 @@ function startGather(slot){
   if(S.mode==='tracing'&&traceHand===h) return;
   if(h.beaming) return;
   var source=h.key==='flat'?'flat':(slot&&slot.kind==='controller'?'controller':'hand');
+  /* no gathering out of view (overhead Rain exempt): fingertips together
+     out of view does nothing until the hand enters the field of view */
+  if(source==='hand'&&h.viewBlocked) return;
   if(h.gathering){
     /* resume a held charge (after Beam stop / loosened fingertips) as-is */
     h.holdPaused=false; h.gatherActive=true; h.gatherSource=source;
@@ -5957,6 +5973,37 @@ function cancelGather(h,source,quiet){
   burst(origin,TYPES[h.type].color,20,0.45);
   tone(520,0.35,'sine',0.06,110);
   if(!quiet) toast('✕ Cancelled — +'+refund+' returned'+(lost?' (5% lost)':'')+' · pool '+S.manaPool,2200);
+  syncMode(); redrawRunes(); refreshUI();
+  return true;
+}
+/* Out-of-view dissipation (v1.5): a gathering hand that leaves the field
+   of view pauses for a ~0.4s edge grace (orb dimmed, charge held); if it
+   is still out after the grace the charge DISSIPATES — lost, NO refund,
+   distinct from the fist cancel's 95% return. Overhead Rain (hand above
+   head, palm to sky) is exempt. Flat/controller gathering is unaffected. */
+var VIEW_GRACE_MS=400;
+function dissipateGather(h){
+  if(!h||!h.gathering||h.beaming||h.key==='flat') return false;
+  var amount=Math.round(h.charge);
+  var origin=h.origin?h.origin.clone():
+    (ORBS[h.key].group.visible?ORBS[h.key].group.position.clone():new THREE.Vector3(0.45,1.15,-0.9));
+  var orb=ORBS[h.key];
+  orb.fadeUntil=performance.now()+450; orb.fadeCharge=h.charge; orb.fadeType=h.type;
+  orb.group.position.copy(origin);
+  h.gathering=false; h.charge=0; h.fistSince=0; h.sweepSamples=[];
+  h.gatherActive=false; h.holdPaused=false; h.formLock=''; h.pendingBeamSince=0;
+  h.gatherState='hand out of view — mana dissipated';
+  S.lastDissipate={hand:h.key,amount:amount,at:performance.now()};
+  burst(origin,0xb8c0c8,22,0.55);                       // dissipating wisps
+  burst(origin,TYPES[h.type].color,14,0.35);
+  tone(380,0.32,'sine',0.05,90);
+  toast('Hand out of view — mana dissipated'+(amount?' (−'+amount+', no refund)':''),2400);
+  /* fingertips still together: re-entering view may start a fresh gather;
+     while still out of view the start gate keeps it at nothing */
+  if(typeof slots!=='undefined'&&slots[h.key]){
+    slots[h.key].suppressGather=false; slots[h.key].gatherArmed=true;
+    slots[h.key].gatherSince=0;
+  }
   syncMode(); redrawRunes(); refreshUI();
   return true;
 }
@@ -7332,6 +7379,8 @@ function refreshUI(){
   $('effectsLine').textContent=
     (S.mode==='confirm'&&S.confirm)?('Candidates: '+candidateSummary(S.confirm.candidates)):
     (S.mode==='tracing'&&S.traceStatus)?S.traceStatus:
+    (S.lastDissipate&&performance.now()-S.lastDissipate.at<6000)?
+      ('Hand out of view — mana dissipated (−'+S.lastDissipate.amount+', no refund)'):
     (S.lastCancel&&performance.now()-S.lastCancel.at<6000)?
       ('Cancelled: +'+S.lastCancel.refund+' returned'+(S.lastCancel.lost?' (5% lost)':'')+' · pool '+S.manaPool):
     eff.length?('Effects: '+eff.join(' · ')):'';
@@ -7364,7 +7413,7 @@ function refreshChargeBar(){
     ' → '+formLabel(h)+
     (h.palmForm==='arc'?' sweep '+Math.round(currentSweep(h).width)+'°':' ('+FORMS[h.palmForm].palm+')')+
     ' @ '+gazeLabel()+' · '+gatherLabel(h)+
-    (h.beaming?' · end stop-palm / let go to stop':' · open / let go to release')+
+    (h.beaming?' · end stop-palm / let go to stop':(h.viewBlocked?' · bring hand back into view or it dissipates':' · open / let go to release'))+
     ' · Fist = cancel'+(h.charge>=100?' · FULL':'');
   else if(S.inVR) lbl.textContent='L '+TYPES[HANDS.left.type].name+' · R '+TYPES[HANDS.right.type].name+
     ' — fingertips together to gather, open to release, held stop-palm to Beam';
@@ -7740,9 +7789,81 @@ function handMetrics(positions,side){
     indexMiddle:positions[9].distanceTo(positions[14]),
     drawPos:positions[9].clone().add(positions[14]).multiplyScalar(0.5)};
 }
+/* Field of view (v1.5): is the gathering hand's palm inside what the
+   headset is actually showing? Primary test projects the palm centre
+   through each eye's real XR view frustum (viewer-pose views from the
+   frame, same reference space as the hand joints) — inside either eye's
+   NDC box counts as in view. Hysteresis: once in view the palm may stray
+   ~10% of NDC past the edge before it counts as out; re-entry needs the
+   true edge, so boundary flicker doesn't stutter gathering (the ~0.4s
+   dissipation grace in dissipateGather is the second guard). Fallback
+   when no viewer pose/views are available: a head-forward cone, 50°
+   half-angle to enter / 55° to stay (~100-110° total). */
+var headView=null;
+function captureHeadView(frame,refSpace){
+  headView=null;
+  try{
+    var pose=frame.getViewerPose?frame.getViewerPose(refSpace):null;
+    if(!pose) return;
+    var p=pose.transform.position, o=pose.transform.orientation;
+    var views=[];
+    (pose.views||[]).forEach(function(v){
+      if(!v.projectionMatrix||!v.transform) return;
+      var vp=v.transform.position, vo=v.transform.orientation;
+      var viewMat=new THREE.Matrix4().compose(
+        new THREE.Vector3(vp.x,vp.y,vp.z),
+        new THREE.Quaternion(vo.x,vo.y,vo.z,vo.w),
+        new THREE.Vector3(1,1,1)).invert();
+      views.push({proj:new THREE.Matrix4().fromArray(v.projectionMatrix),view:viewMat});
+    });
+    headView={pos:new THREE.Vector3(p.x,p.y,p.z),
+      quat:new THREE.Quaternion(o.x,o.y,o.z,o.w),views:views};
+  }catch(e){ headView=null; }
+}
+function handInView(h,palmPos){
+  var headPos=headView?headView.pos:camera.getWorldPosition(new THREE.Vector3());
+  var fwd=new THREE.Vector3(0,0,-1);
+  if(headView) fwd.applyQuaternion(headView.quat);
+  else camera.getWorldDirection(fwd);
+  var to=palmPos.clone().sub(headPos), dist=to.length();
+  h.viewAngle=dist>1e-4?Math.acos(Math.max(-1,Math.min(1,to.dot(fwd)/dist)))*180/Math.PI:null;
+  if(headView&&headView.views.length){
+    var margin=h.inView?0.10:0.0;   // hysteresis band past the frustum edge
+    for(var i=0;i<headView.views.length;i++){
+      var v=new THREE.Vector4(palmPos.x,palmPos.y,palmPos.z,1)
+        .applyMatrix4(headView.views[i].view);
+      if(v.z>=-0.02) continue;      // behind / at the eye plane
+      v.applyMatrix4(headView.views[i].proj);
+      if(v.w<=0) continue;
+      if(Math.abs(v.x/v.w)<=1+margin&&Math.abs(v.y/v.w)<=1+margin) return true;
+    }
+    return false;
+  }
+  if(dist<0.05) return true;
+  return h.viewAngle<=(h.inView?55:50);
+}
+/* Per-frame view state for one tracked hand. Overhead Rain (hand above
+   head, palm to sky — the Rain predicted form) is exempt: it may gather
+   and hold out of view. Anything else out of view is viewBlocked:
+   gathering pauses (charge held, orb dimmed) and the dissipation grace
+   clock runs; back in view clears it and gathering resumes if the
+   fingertips are still together. */
+function updateHandView(h,m,headY){
+  h.rainOverhead=m.normal.y>0.55&&m.palm.y>headY+0.12;
+  h.inView=handInView(h,m.palmCenter);
+  h.viewBlocked=!h.inView&&!h.rainOverhead;
+  if(h.viewBlocked){
+    if(!h.outOfViewSince) h.outOfViewSince=performance.now();
+    if(h.gathering&&!h.beaming){
+      h.gatherActive=false;
+      h.gatherState='hand out of view — gathering paused';
+    }
+  }else h.outOfViewSince=0;
+}
 function updateXRInput(frame,dt){
   var session=renderer.xr.getSession(); if(!session||!frame) return;
   var refSpace=renderer.xr.getReferenceSpace(); if(!refSpace) return;
+  captureHeadView(frame,refSpace);
   slots.left.seen=false; slots.right.seen=false;
   var kinds=[];
   session.inputSources.forEach(function(source){
@@ -7790,12 +7911,27 @@ function updateXRInput(frame,dt){
           hh.gatherQuality+=(slot.metrics.gatherQuality-hh.gatherQuality)*0.4;
           hh.fingerSpacing=slot.metrics.adjMean;
           hh.stopPose=slot.metrics.stopPose;
-          var camY=camera.getWorldPosition(new THREE.Vector3()).y;
+          var camY=(headView?headView.pos.y:camera.getWorldPosition(new THREE.Vector3()).y);
+          updateHandView(hh,slot.metrics,camY);
           if(!hh.beaming&&hh.formLock!=='beam'){
             var predicted=classifyPalm(slot.palmNormal,slot.metrics.palm.y,camY);
             if(predicted!==hh.palmForm){ hh.palmForm=predicted; hh.form=predicted; redrawRunes(); }
           }
         }
+      }else{
+        /* hand present but joints untracked (typically out of the tracking
+           cameras' view): treat as out of view — pause + grace clock,
+           never run gather logic on stale metrics */
+        slot.metrics=null;
+        var hh2=HANDS[side];
+        hh2.inView=false; hh2.viewBlocked=!hh2.rainOverhead;
+        if(hh2.viewBlocked){
+          if(!hh2.outOfViewSince) hh2.outOfViewSince=performance.now();
+          if(hh2.gathering&&!hh2.beaming){ hh2.gatherActive=false;
+            hh2.gatherState='hand out of view — gathering paused'; }
+        }
+        slot.joints.forEach(function(j){j.visible=false;});
+        slot.bones.visible=false; slot.drawLight.visible=false; slot.pose=false;
       }
       slot.squeeze=false;
     } else if(source.gamepad){
@@ -7818,6 +7954,8 @@ function updateXRInput(frame,dt){
       slot.btnB=!!(btns[5]&&btns[5].pressed);
       slot.btnStick=!!(btns[3]&&btns[3].pressed);
       HANDS[side].origin=slot.pos.clone();
+      HANDS[side].inView=true; HANDS[side].viewBlocked=false;
+      HANDS[side].outOfViewSince=0; HANDS[side].rainOverhead=false;
       slot.pinchDist=slot.pinch?0:1;
     } else { slot.kind='none'; }
     // velocity
@@ -7963,7 +8101,7 @@ function updateXRInput(frame,dt){
       if(gazeTarget&&gazeAlign>0.42) beamTarget=gazeTarget;
       else if(palmTarget&&palmAlign>0.62) beamTarget=palmTarget;
       h.palmFacing=beamTarget?(beamTarget===gazeTarget?gazeAlign:palmAlign):palmAlign;
-      var stopTowardTarget=m.stopPose&&!!beamTarget&&h.palmFacing>0.52&&!pose;
+      var stopTowardTarget=m.stopPose&&!!beamTarget&&h.palmFacing>0.52&&!pose&&!h.viewBlocked;
       if(h.beaming){
         h.beamOrigin=m.beamOrigin.clone();
         h.gatherState='Beam (stop-palm)';
@@ -8026,6 +8164,12 @@ function updateXRInput(frame,dt){
       }else if(!h.beaming&&h.pendingBeamSince){
         var heldMs=nowMs-h.pendingBeamSince;
         h.pendingBeamSince=0;
+        if(h.viewBlocked){
+          /* left view mid stop-palm: no Shard, no Beam — charge pauses
+             under the dissipation grace instead */
+          h.gatherActive=false; h.holdPaused=true;
+          h.gatherState='hand out of view — gathering paused';
+        }else
         if(h.gathering&&heldMs<BEAM_HOLD_MS&&!fist){
           /* quick open-and-release/flick remains Shard (or the palm form
              it rotated into) */
@@ -8041,7 +8185,7 @@ function updateXRInput(frame,dt){
       if(pose||(S.mode==='tracing'&&!(h.gathering&&traceHand!==h))){
         /* drawing: skip gather/open/cycle; a held charge just pauses */
         if(h.gathering&&!h.beaming){ h.gatherActive=false; h.holdPaused=true;
-          h.gatherState='symbol pose'; }
+          h.gatherState=h.viewBlocked?'hand out of view — gathering paused':'symbol pose'; }
         slot.gatherSince=0;
       }else if(h.beaming){
         /* beam continuation handled above */
@@ -8062,12 +8206,22 @@ function updateXRInput(frame,dt){
           /* fingertips together starts gathering: quality gate + brief
              sustain so passing through the shape opening/closing won't fire */
           if(quality>=0.58&&!fist&&slot.gatherArmed&&!slot.suppressGather&&
-             !slot.hoverRune&&S.mode!=='confirm'){
+             !slot.hoverRune&&S.mode!=='confirm'&&!h.viewBlocked){
             if(!slot.gatherSince) slot.gatherSince=nowMs;
             else if(nowMs-slot.gatherSince>=90){
               startGather(slot); h.gatherState='fingertips together'; slot.gatherSince=0;
             }
           }else slot.gatherSince=0;
+          if(h.viewBlocked&&quality>=0.42&&!fist)
+            h.gatherState='hand out of view';
+        }else if(h.viewBlocked){
+          /* out of view while gathering/holding: paused under the grace
+             clock — no release, no fist-refund, no accumulation; the
+             charge dissipates in tick() if the hand stays out, or
+             gathering resumes on re-entry if fingertips stay together */
+          h.gatherActive=false; h.fistSince=0;
+          h.gatherState='hand out of view — gathering paused';
+          slot.gatherSince=0;
         }else{
           /* full fist held a beat while gathering/holding = cancel the
              remaining charge (95% returned); armed only after the gather
@@ -8109,7 +8263,22 @@ function updateXRInput(frame,dt){
     }
   });
   ['left','right'].forEach(function(side){ var slot=slots[side];
-    if(!slot.seen&&slot.kind!=='none'){
+    if(!slot.seen&&slot.kind==='hand'&&HANDS[side].gathering&&
+       !HANDS[side].beaming&&!HANDS[side].rainOverhead){
+      /* hand tracking lost mid-gather (hand left the cameras' view):
+         same rule as leaving the field of view — pause under the grace
+         clock, dissipate in tick() if it stays gone, resume if it
+         reappears in view in time. No 95% refund. */
+      var hh3=HANDS[side];
+      hh3.inView=false; hh3.viewBlocked=true;
+      if(!hh3.outOfViewSince) hh3.outOfViewSince=performance.now();
+      hh3.gatherActive=false;
+      hh3.gatherState='hand out of view — gathering paused';
+      slot.pinch=false; slot.pose=false; slot.prevPos=null;
+      slot.joints.forEach(function(j){j.visible=false;});
+      slot.bones.visible=false; slot.laser.visible=false; slot.ring.visible=false;
+      slot.drawLight.visible=false;
+    }else if(!slot.seen&&slot.kind!=='none'){
       if(HANDS[side].gathering) cancelCharge(null,slot);
       slot.triggerGather=false; slot.metrics=null; slot.prevPalmNormal=null;
       slot.kind='none'; slot.pinch=false; slot.squeeze=false; slot.prevPos=null;
@@ -8314,7 +8483,7 @@ $('vrRetryBtn').addEventListener('click',enterVrNow);
 renderer.xr.addEventListener('sessionstart',function(){
   S.inVR=true; hideVrFail(); $('helpPanel').classList.remove('open');
   setVrStatus('VR running — immersive session live.','ok');
-  toast('In VR — head-gaze on: look at a dummy or ground point to target it. Choose mana, fingertips together to gather (orb in palm), open to release, fist to cancel, held stop-palm to Beam.',4600);
+  toast('In VR — head-gaze on: look at a dummy or ground point to target it. Choose mana, fingertips together to gather (orb in palm) with the hand in view — out of view dissipates after a short grace, overhead Rain exempt — open to release, fist to cancel, held stop-palm to Beam.',4600);
   refreshUI();
 });
 renderer.xr.addEventListener('sessionend',function(){
@@ -8399,12 +8568,19 @@ function tick(time,frame){
       dismissConfirm();
       toast('Kept '+keepType+' — no type change.',1800);
     }
+    // out-of-view dissipation: grace expired and still out -> charge lost
+    ['left','right'].forEach(function(k){
+      var h=HANDS[k];
+      if(h.gathering&&!h.beaming&&h.viewBlocked&&h.outOfViewSince&&
+         performance.now()-h.outOfViewSince>=VIEW_GRACE_MS)
+        dissipateGather(h);
+    });
     // charge mechanics: fingertips held together accumulate continuously,
     // rate scaled by cluster quality; a loosened/relaxed hand only holds.
     // No decay, no backlash — full is only an indicator, release anytime.
     ['left','right','flat'].forEach(function(k){
       var h=HANDS[k];
-      if(h.gathering&&h.gatherActive&&!h.beaming){
+      if(h.gathering&&h.gatherActive&&!h.beaming&&!h.viewBlocked){
         var rate=48*(h.type==='lightning'?1.3:(h.type==='water'?1.1:1))*
           gatherRateScale(h);
         h.charge=Math.min(100,h.charge+rate*dt);
@@ -8491,20 +8667,29 @@ function tick(time,frame){
     // flashing white at full is only an indicator — release anytime.
     ['left','right','flat'].forEach(function(k){
       var h=HANDS[k], o=ORBS[k];
-      o.group.visible=h.gathering;
-      if(!h.gathering) return;
+      var fading=!h.gathering&&o.fadeUntil>performance.now();
+      o.group.visible=h.gathering||fading;
+      if(!h.gathering&&!fading){ o.core.material.opacity=1; return; }
       var anchor=h.origin||flatAnchor;
-      o.group.position.lerp(anchor,Math.min(1,dt*16));
-      var full=h.charge>=100;
+      if(h.gathering) o.group.position.lerp(anchor,Math.min(1,dt*16));
+      var full=h.gathering&&h.charge>=100;
       /* orb centred in the palm (h.origin = palm centre offset along the
          palm normal, never the wrist): ~4.4cm across at a tap, growing
          to ~9.4cm at full charge, growing out of the palm */
-      var sc=0.022+(h.charge/100)*0.025+Math.sin(t*7)*0.0015+(full?Math.sin(t*18)*0.003:0);
+      var shownCharge=h.gathering?h.charge:o.fadeCharge;
+      var fadeF=fading?Math.max(0,(o.fadeUntil-performance.now())/450):1;
+      var sc=(0.022+(shownCharge/100)*0.025+Math.sin(t*7)*0.0015+(full?Math.sin(t*18)*0.003:0))
+        *(fading?(0.55+0.45*fadeF):1);
       o.core.scale.setScalar(sc); o.glow.scale.setScalar(sc);
-      var col=new THREE.Color(TYPES[h.type].color);
+      var col=new THREE.Color(TYPES[h.gathering?h.type:(o.fadeType||h.type)].color);
       if(full&&Math.sin(t*18)>0) col.lerp(new THREE.Color(0xffffff),0.65);
       o.core.material.color.copy(col); o.glow.material.color.copy(col);
-      o.light.color.copy(col); o.light.intensity=3+h.charge*0.07;
+      /* dimmed while out of view under the grace clock; fading out after
+         dissipation */
+      o.core.material.opacity=fading?fadeF:(h.viewBlocked?0.4:1);
+      o.glow.material.opacity=fading?0.18*fadeF:(h.viewBlocked?0.06:0.18);
+      o.light.color.copy(col);
+      o.light.intensity=(3+shownCharge*0.07)*(fading?fadeF:(h.viewBlocked?0.35:1));
     });
     updateAnchorFrame(dt);
     updateBeams(dt);
@@ -8559,6 +8744,9 @@ window.__castingTest={
       form:h.palmForm,formLabel:formLabel(h),gatherActive:h.gatherActive,
       holdPaused:!!h.holdPaused,gatherQuality:+h.gatherQuality.toFixed(3),
       gatherState:h.gatherState,fingerSpacing:+h.fingerSpacing.toFixed(3),
+      inView:h.inView,viewBlocked:h.viewBlocked,rainOverhead:h.rainOverhead,
+      viewAngle:h.viewAngle==null?null:+h.viewAngle.toFixed(1),
+      outOfViewMs:h.outOfViewSince?Math.round(performance.now()-h.outOfViewSince):0,
       stopPose:!!h.stopPose,pendingBeam:!!h.pendingBeamSince,
       beaming:h.beaming,beamTarget:h.beamTarget?h.beamTarget.name:null,
       beamTier:h.beamTier,beamDrain:h.beamDrain,beamRamp:+h.beamRamp.toFixed(2),
@@ -8571,7 +8759,7 @@ window.__castingTest={
       gaze:{enabled:S.gazeEnabled,dummy:S.gazeDummy!=null?dummies[S.gazeDummy].name:null,
         point:S.gazePoint?{x:+S.gazePoint.x.toFixed(2),z:+S.gazePoint.z.toFixed(2)}:null,
         blocked:S.gazeBlocked,label:gazeLabel()},
-      lastCast:S.lastCast,manaPool:S.manaPool,lastCancel:S.lastCancel,lastClear:S.lastClear,
+      lastCast:S.lastCast,manaPool:S.manaPool,lastCancel:S.lastCancel,lastDissipate:S.lastDissipate,lastClear:S.lastClear,
       lastThumbSelect:S.lastThumbSelect,
       trace:{strokes:traceStrokes.length,current:!!currentStroke,
         penDown:!!currentStroke,open:S.mode==='tracing',
@@ -8614,6 +8802,20 @@ window.__castingTest={
     h.holdPaused=false; h.formLock=form==='beam'?'beam':'';
     h.sweepSamples=[]; h.flatSweepDeg=0;
     S.activeHand=h.key; syncMode(); refreshUI(); },
+  dissipateGather:function(handKey){return dissipateGather(HANDS[handKey]||HANDS.left);},
+  viewGraceMs:VIEW_GRACE_MS,
+  /* simulate a hand's view state (flat synthetic tests): opts
+     {inView, rain, outMs} — tick() enforces pause/dissipate from it */
+  setViewState:function(handKey,opts){
+    var h=HANDS[handKey]||HANDS.left; opts=opts||{};
+    h.inView=!!opts.inView; h.rainOverhead=!!opts.rain;
+    h.viewBlocked=!h.inView&&!h.rainOverhead;
+    h.outOfViewSince=h.viewBlocked?performance.now()-(opts.outMs||0):0;
+    if(h.viewBlocked&&h.gathering&&!h.beaming){ h.gatherActive=false;
+      h.gatherState='hand out of view — gathering paused'; }
+    refreshUI(); },
+  handInView:function(handKey,x,y,z){
+    return handInView(HANDS[handKey]||HANDS.left,new THREE.Vector3(x,y,z)); },
   toggleGaze:toggleGaze,
   setGazeEnabled:function(v){ if(!!v!==S.gazeEnabled) toggleGaze(); },
   setGazeNDC:function(x,y){ flatGazeNDC.set(x,y); },
